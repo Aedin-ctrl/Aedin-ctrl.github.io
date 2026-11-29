@@ -335,16 +335,26 @@ export function generateCandidates(vocab){
   for(const [pid, list] of Object.entries(vocab)){
     for(const alias of list){
       if(/\s/.test(alias)) continue;               // a token of a phrase is not an alias
-      for(const w of oneEditBall(alias.toLowerCase())){
+      const a = alias.toLowerCase();
+      for(const w of oneEditBall(a)){
         let e = counts.get(w);
         if(!e){ e = { w, prompts: new Map() }; counts.set(w, e); }
-        if(!e.prompts.has(pid)) e.prompts.set(pid, alias);
+        // Prefer recording the EXACT alias when one exists: measured on the
+        // boden climb, a hit through an exact alias survived all 13 one-edit
+        // moves while every hit through a repair broke. An exact hit is a
+        // foothold; a repaired one is a ledge.
+        if(!e.prompts.has(pid) || (w === a && e.prompts.get(pid) !== a)) e.prompts.set(pid, a);
       }
     }
   }
   return [...counts.values()]
-    .map(e => ({ w: e.w, n: e.prompts.size, hits: [...e.prompts].map(([p, a]) => `${p}:${a}`) }))
-    .sort((a, b) => (b.n - a.n) || a.w.localeCompare(b.w));
+    .map(e => ({
+      w: e.w,
+      n: e.prompts.size,
+      exact: [...e.prompts.values()].filter(a => a === e.w).length,
+      hits: [...e.prompts].map(([p, a]) => `${p}:${a}${a === e.w ? '=' : ''}`),
+    }))
+    .sort((a, b) => (b.n - a.n) || (b.exact - a.exact) || a.w.localeCompare(b.w));
 }
 
 function intersect(vocabFile, poolFile, top, min, generate){
@@ -360,7 +370,7 @@ function intersect(vocabFile, poolFile, top, min, generate){
     source = `${words.length} pool words`;
   }
   console.error(`vocabulary ${sizes}; ${source}; ${out.length} reach ${min || 3}+ prompts`);
-  for(const x of out.slice(0, top || 40)) console.error(`  ${x.n}/7  ${x.w.padEnd(9)} ${x.hits.join('  ')}`);
+  for(const x of out.slice(0, top || 40)) console.error(`  ${x.n}/7 ${x.exact ? `(${x.exact} exact)` : '         '} ${x.w.padEnd(9)} ${x.hits.join('  ')}`);
   for(const x of out.slice(0, top || 40)) console.log(x.w);
 }
 
@@ -617,6 +627,13 @@ function selfcheck(){
   ok(gen.every(x => !x.hits.some(h => h.startsWith('p3'))), 'generate: a multi-word entry contributes no candidates');
   ok(gen.some(x => x.w === 'natrix') && gen.some(x => x.w === 'matrix'), 'generate: the aliases themselves are candidates');
   ok(gen.some(x => x.w === 'qatrix'), 'generate: proposes strings no dictionary holds');
+
+  const gex = generateCandidates({ p1:['natrix'], p2:['matrix'], p3:['matrik'] });
+  const mx = gex.find(x => x.w === 'matrix');
+  ok(mx.n === 3, 'generate: matrix reaches all three');
+  ok(mx.exact === 1, 'generate: matrix is EXACTLY the p2 alias, and a repair for the other two');
+  ok(mx.hits.includes('p2:matrix='), 'generate: an exact hit is marked with =');
+  ok(generateCandidates({ p1:['natrix'] }).find(x => x.w === 'qatrix').exact === 0, 'generate: a repair is not exact');
 
   console.log(`lab selfcheck: ${n} checks ok`);
 }

@@ -355,59 +355,25 @@ Why this is allowed to work, measured on the day files: **a one-edit move keeps
 theirs, and the neighbour gains a prompt often enough to walk. The landscape is
 smooth; nothing else in this routine walks it.
 
-**Start it from a word that already covers a lot, not from a word you like.**
-The gate's cost is one request per missing prompt, so climbing from 5/7 is three
-times cheaper per neighbour than climbing from 3/7, and the neighbourhood of a
-six-letter word is both bigger and sparser than a five-letter one. Climbing from
-`burton` (3/7) on 2026-11-29 spent 900 requests without a single gain.
+**An exact hit survives a move; a repaired hit does not.** This is the measured
+reason the walk stalls. Climbing from `boden` (4/7) tried its whole
+neighbourhood in 928 requests: thirteen neighbours gained a prompt and every
+single one lost more. `p4:Boden` -- the one prompt where `boden` **is** the
+alias, distance zero -- survived all thirteen moves. `Testicle`, `Lake
+Constance` and `Robert Borden`, all reached by a one-edit repair, broke the
+moment the word moved again, because a repair is already spending the whole
+budget. A word whose hits are repairs sits on a peak one step wide.
 
-### The alias web you write yourself: `intersect`
+**So climb only from a word that is EXACTLY an alias in several prompts**, which
+is what the `(N exact)` column in `intersect --generate` reports. Otherwise the
+walk cannot go anywhere and the requests are wasted.
 
-Every other ranking here needs the day's answers first, so none of them can
-propose a word nothing has tested. This one can, because **you** supply the
-vocabulary:
-
-```
-node scripts/krillion-lab.mjs intersect vocab.json scripts/krillion-pool.txt --top 40
-```
-
-`vocab.json` is `{"p1": ["natrix", "vipera", ...], "p2": [...], ...}` -- for each
-prompt, the **obscure single-token names you believe are in its alias list**.
-Not the answers a player would give: the names behind them. Scientific names
-and genus names, cultivar names, surnames, place names, nicknames, foreign
-spellings. Aim for 150 or more per prompt; this is the one step where writing a
-long list from world knowledge is the whole job, and the only reason a prompt
-comes back empty is usually that you did not think of its aliases.
-
-It then reports which candidates sit inside their own edit budget of an alias in
-several prompts at once. That is the "web of overlapping deep cuts" made exact:
-on 2026-11-29 it found `cara`, `sara`, `tara` and `zira` all bridging p1 and p4
-through `zara` -- *Hypnale zara* the viper and Zara the clothing retailer, the
-same four letters in two unrelated categories.
-
-Multi-word entries are kept but skipped when matching: `radiated` reaches nothing
-although "Radiated tortoise" is an answer, so a token of a multi-word alias is
-not itself an alias.
-
-### Build the candidates, do not look them up: `intersect --generate`
-
-```
-node scripts/krillion-lab.mjs intersect vocab.json --generate --min 3 --top 40
-```
-
-Without `--generate` the tool can only propose words that exist in
-`krillion-pool.txt`. **The words that won past days are in no dictionary** --
-`bonos` took 455 on 2026-11-27, `toses` 390 on 2026-11-28 -- so a pool file can
-never contain them and a ranking over one can never propose them.
-
-`--generate` builds the candidates instead: every string one edit from an alias
-in your vocabulary, five letters or longer, kept when it reaches several
-prompts at once. On 2026-11-29 it proposed `sking` (skink + Sing + skin) and
-`zaral` (*Hypnale zara* + Zara + Aral Sea) -- neither is a word, and `zaral` is
-exactly the bridge that `tara` failed to be, because five letters buy the edit
-that four do not.
-
-Use both: `--generate` for reach, the pool for words a human would believe.
+**Climbing is the weakest tool here; spend the budget on breadth instead.** Two
+climbs on 2026-11-29 cost 1,828 requests between them and improved nothing:
+`burton` (3/7) found one neighbour in 900, and `boden` (4/7) exhausted its
+neighbourhood for nothing. The same 1,828 requests would have screened about
+600 generated candidates at a three-prompt gate. **Generate widely, screen
+widely, and climb only when a word with several exact hits is already in hand.**
 
 ### `intersect` is the ranking that works -- validated live, 2026-11-29
 
@@ -453,8 +419,11 @@ Planktons.
    `bridge` asks which candidates could share an alias with a word already known
    to score, using the measured edit budget -- it is the only ranking built on
    the real mechanism rather than on a guess about it.
-4. **`across` both lists** to find the best starting coverage.
-5. **`climb` from the best** with everything left.
+4. **Screen the candidates widely with `hunt --words`**, not deeply. This is
+   where the budget belongs: a three-prompt gate costs about three requests per
+   dead word, so 6,000 requests screen roughly 2,000 candidates.
+5. **`climb` only if the best word has several `exact` hits**, and only with
+   what is left. It is the weakest tool here -- see above.
 6. **Publish, then re-grade later slots without hunting.**
 
 **Every candidate from step 2 onward must be five letters or more.** Four letters
