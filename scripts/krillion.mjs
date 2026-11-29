@@ -7,7 +7,7 @@
 //   node scripts/krillion.mjs try p1 cry umiak ...       what these inputs are worth, printed only
 //   node scripts/krillion.mjs sweep p7 krai [--limit N]  walk a seed's near-misses to find new answers
 //   node scripts/krillion.mjs across kray kris ...       one word against all 7, with coverage
-//   node scripts/krillion.mjs hunt SEED... [--words F] [--budget N]   a word covering several prompts
+//   node scripts/krillion.mjs hunt SEED... [--words F] [--budget N] [--gate-named]   a word covering several prompts
 //   node scripts/krillion.mjs rebuild                     rebuild docs/krillion/index.json from days/
 //   node scripts/krillion.mjs check                       validate every day file
 //   node scripts/krillion.mjs selfcheck                   run the scoring logic on fixtures, no network
@@ -580,7 +580,7 @@ function wordsFromFile(file){
     .filter(l => l && l.split(/\s+/).length <= 2 && !l.endsWith(':'));
 }
 
-async function hunt(seeds, budget, order, gateSize, listed){
+async function hunt(seeds, budget, order, gateSize, listed, gateNamed){
   if(!seeds.length && !listed.length) die('hunt needs seed answers or a --words file');
   const day = await getToday();
   const ids = order.length ? order : day.prompts.map(q => q.id);
@@ -604,7 +604,9 @@ async function hunt(seeds, budget, order, gateSize, listed){
       if(spent >= budget) break;
       // Cleared nothing in the gate: this one cannot be the word. Words you
       // named are exempt -- they get all seven either way.
-      if(i === gateSize && cov === 0 && !named.includes(w)) break;
+      // --gate-named screens a list you wrote the same way as the scavenged
+      // pool: at a thousand candidates, seven requests each is the whole day.
+      if(i === gateSize && cov === 0 && (gateNamed || !named.includes(w))) break;
       const r = await grade(day.date, ids[i], w);
       spent++;
       if(r === null) die(`krillion.io stopped answering after ${spent} requests`);
@@ -613,7 +615,7 @@ async function hunt(seeds, budget, order, gateSize, listed){
     }
     // Points, not coverage, are what the bar is in -- a 5/7 worth 400 beats a
     // 6/7 worth 325, and reporting on coverage alone hides it.
-    if(cov > best || pts > bestPts || named.includes(w)){
+    if(cov > best || pts > bestPts || (gateNamed ? pts > 0 : named.includes(w))){
       if(cov > best) best = cov;
       if(pts > bestPts) bestPts = pts;
       console.log(`${String(cov)}/7  ${String(pts).padStart(3)}pts  ${w.padEnd(12)} ${hits.join('  ') || '-'}`);
@@ -636,7 +638,7 @@ else if(cmd === 'probe') await probe(rest[0] || die('probe needs a FILE.json'), 
 else if(cmd === 'reprobe') await reprobe(dateFlag || (rest[0] && DAY_RE.test(rest[0]) ? rest[0] : null));
 else if(cmd === 'try') await tryWords(rest[0], rest.slice(1));
 else if(cmd === 'across') await across(rest);
-else if(cmd === 'hunt') await hunt(rest.filter(w => !w.startsWith('--') && w !== String(budgetFlag) && w !== orderFlag.join(',') && w !== String(gateFlag) && w !== wordsFlag), budgetFlag, orderFlag, gateFlag, wordsFlag ? wordsFromFile(wordsFlag) : []);
+else if(cmd === 'hunt') await hunt(rest.filter(w => !w.startsWith('--') && w !== String(budgetFlag) && w !== orderFlag.join(',') && w !== String(gateFlag) && w !== wordsFlag), budgetFlag, orderFlag, gateFlag, wordsFlag ? wordsFromFile(wordsFlag) : [], rest.includes('--gate-named'));
 else if(cmd === 'sweep') await sweep(rest[0], rest.slice(1).filter(w => !w.startsWith('--') && w !== String(limitFlag)), limitFlag);
 else if(cmd === 'rebuild') rebuild();
 else if(cmd === 'check') check();

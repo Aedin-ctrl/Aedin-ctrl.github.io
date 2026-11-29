@@ -168,6 +168,48 @@ Together that is ~84 + ~175 = ~259 requests. If you have to cut, cut the
 universal family first: a thin floor costs real points on every prompt, while a
 thin universal family only costs you the chance of beating today's champion.
 
+### Bank the best word before you keep looking
+
+**Publish as soon as you have a word that beats what is live, then keep hunting.**
+Probe is not the last step of the day, it is a save point you can repeat. On
+2026-11-28 a word worth 400 with four Deep Cuts was in hand at 6 PM and the
+dive reset at midnight with the morning's 390 and *zero* Deep Cuts still
+published, because the whole evening went into looking for a better one. The
+search is worth nothing that is not on the page when the day ends.
+
+Re-probing is cheap next to losing the day: write the file, let it publish, and
+spend what is left of the budget on top of a day that is already banked.
+
+### A prompt that looks capped is usually a weak list
+
+Before you call a prompt hard, spend one request per word on it. `try PROMPT
+w1 w2 ...` grades a word against a single prompt, so forty candidates cost
+forty requests instead of 280, and the answer comes back in under a minute.
+
+On 2026-11-28 p1 ("a green fruit or vegetable") had seventeen accepted answers
+and not one above Rare, which read exactly like a ceiling. It was not: `luffa`
+scored **100**, and twenty-two more answers scored 85. The published day led
+with Leek at 60. The prompt was never capped -- the list was thin. Same story
+on p3, which went from no Deep Cut at all to thirteen.
+
+Run this screen on any prompt whose best is still Rare before concluding
+anything about it, and before deciding a prompt is closed.
+
+### Sweep both shapes; the one that pays changes daily
+
+Every universal that has ever scored is **CVCVs** -- consonant, vowel,
+consonant, vowel, s. The second vowel is the part that moves:
+
+- 2026-11-27: the `-os` family won. `bonos` 455, `sonos`, `ronos`, `donos`.
+- 2026-11-28: the `-es` family won. `pikes` 400 with four Deep Cuts, `maces`
+  385 at 7/7, `doces` 340. A 5,291-word `-os` sweep that day topped out at
+  `babas` 375 -- it lost.
+
+So do not read one day's winning family as the answer. Build the grid across
+both and let the grader choose. `--gate-named` screens a list you wrote at two
+requests for a word that reaches nothing, which is what makes a few thousand
+candidates affordable at all.
+
 ## 5. Probe and publish
 
     node scripts/krillion.mjs probe krillion-today.json
@@ -178,6 +220,11 @@ writes `docs/krillion/days/$TODAY.json` and rebuilds `docs/krillion/index.json`.
 It stops without writing anything if krillion.io starts refusing requests --
 that is not a failure to work around, so do not retry it in a loop or lower
 the gap.
+
+**There is a daily ceiling of roughly 11,000-12,000 requests.** Measured on
+2026-11-28: the grader stopped answering 5,245 requests into a sweep that
+followed a 6,434-request one. Spend the budget like it runs out, because it
+does, and bank a publishable day well before you reach it.
 
 Then check it:
 
