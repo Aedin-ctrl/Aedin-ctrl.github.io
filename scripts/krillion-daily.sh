@@ -114,6 +114,7 @@ fi
 TOTAL=$(node -e "console.log(require('./docs/krillion/days/$TODAY.json').total)")
 WORD=$(node -e "const u=require('./docs/krillion/days/$TODAY.json').universal; console.log(u ? u.input + ' ' + u.total : '')")
 if [ "$MODE" = recheck ]; then MSG="Krillion: $TODAY re-graded ($WORD)"; else MSG="Krillion: $TODAY ($TOTAL/700)"; fi
+node scripts/krillion-archive.mjs >/dev/null || log "archive regen failed; publishing without it"
 git add docs/krillion
 git commit -q -m "$MSG" || { log "nothing to commit"; [ "$MODE" = recheck ] && exit 0 || exit 1; }
 # `git push` exiting 0 is not proof that today is on main. On 2026-11-28 the
@@ -140,6 +141,7 @@ for try in 1 2 3; do
   mkdir -p docs/krillion/days
   cp "$BASE/day.json" "docs/krillion/days/$TODAY.json"
   node scripts/krillion.mjs rebuild >/dev/null || { log "rebuild failed"; exit 1; }
+  node scripts/krillion-archive.mjs >/dev/null || log "archive regen failed; publishing without it"
   git add docs/krillion
   git commit -q -m "$MSG" || log "nothing new to commit"
   sleep 20
