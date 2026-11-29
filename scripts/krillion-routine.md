@@ -389,6 +389,26 @@ Multi-word entries are kept but skipped when matching: `radiated` reaches nothin
 although "Radiated tortoise" is an answer, so a token of a multi-word alias is
 not itself an alias.
 
+### Build the candidates, do not look them up: `intersect --generate`
+
+```
+node scripts/krillion-lab.mjs intersect vocab.json --generate --min 3 --top 40
+```
+
+Without `--generate` the tool can only propose words that exist in
+`krillion-pool.txt`. **The words that won past days are in no dictionary** --
+`bonos` took 455 on 2026-11-27, `toses` 390 on 2026-11-28 -- so a pool file can
+never contain them and a ranking over one can never propose them.
+
+`--generate` builds the candidates instead: every string one edit from an alias
+in your vocabulary, five letters or longer, kept when it reaches several
+prompts at once. On 2026-11-29 it proposed `sking` (skink + Sing + skin) and
+`zaral` (*Hypnale zara* + Zara + Aral Sea) -- neither is a word, and `zaral` is
+exactly the bridge that `tara` failed to be, because five letters buy the edit
+that four do not.
+
+Use both: `--generate` for reach, the pool for words a human would believe.
+
 ### `intersect` is the ranking that works -- validated live, 2026-11-29
 
 Eighteen `intersect` picks were graded across all seven prompts and compared
@@ -423,9 +443,11 @@ Planktons.
 1. **Probe the per-prompt lists.** Banks the floor, gets every prompt its own
    Deep Cut, and produces the hit sets everything below is ranked against.
    There is no ranking before a probe.
-2. **Write `vocab.json` and run `intersect`** -- 150+ obscure aliases per prompt,
-   then intersect them over the pool. This is where a word nothing has tested
-   can come from, and it costs no requests.
+2. **Write `vocab.json`, then run `intersect` twice** -- once with `--generate`
+   and once over `scripts/krillion-pool.txt`. 150+ obscure single-token aliases
+   per prompt; this is where a word nothing has tested comes from, and it costs
+   no requests. **The vocabulary is now the bottleneck: a prompt that comes back
+   empty usually means you did not think of its aliases.**
 3. **`node scripts/krillion-lab.mjs rank scripts/krillion-pool.txt --strategy bridge --top 20`**
    `krillion-pool.txt` is committed because the Pi has no `/usr/share/dict/words`.
    `bridge` asks which candidates could share an alias with a word already known
