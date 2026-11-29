@@ -234,18 +234,49 @@ for, `canes`, had been worth 465 at midnight and 85 by the time it was graded.
 Judge a word by what it was worth when it was found, and re-grade before
 publishing so the page tells a player what they would score now.
 
-### No way of PICKING a universal word has beaten a random control
+### The one ranking that works: the day's answer web
 
-Separate from the clock, and still true: `node scripts/krillion-lab.mjs eval`
-has yet to find a ranking rule that beats a random draw from the same pool.
-Shape rules (CVCVs, -es, -os, five letters), "near a known Deep Cut answer",
-and 66 hand-picked cross-domain real tokens all came out level or worse -- the
-bridges managed `burton` at 230 and two Deep Cuts on 2026-11-29.
+`scripts/krillion-lab.mjs` replays graded inputs offline and scores a ranking
+rule against a random draw from the same pool. Twelve rules were tried. One
+generalises, the `web` ensemble: a candidate scores by how many prompts hold an
+accepted answer with a token it can reach -- short tokens and nicknames within
+two edits, any token within two edits, and a length between four and six.
 
-Given the decay above, that now reads as the right answer rather than a
-failure: at midnight an ordinary word does well because *everything* does, so
-there is little for a clever rule to add. Spend the effort on being early, not
-on being clever, and read `picks seen` before believing any rule.
+Mean coverage of its top twenty, against the control's 95th percentile:
+
+| | 2026-11-27 | 2026-11-28 | 2026-11-29 |
+| --- | --- | --- | --- |
+| `web` | **4.13** | **1.68** | **1.40** |
+| random control | 3.05 | 1.40 | 1.20 |
+
+Then tested live and out of sample on 2026-11-29: twenty `web` picks against
+twenty randomly drawn five-letter words, interleaved so the day's decay hit both
+equally. Mean coverage **1.45 against 0.45**, eighteen of twenty covering at
+least one prompt against eight of twenty, **permutation p = 0.00008**.
+
+**Score coverage, not Deep Cuts.** Ranking on Deep Cuts fails on any day that is
+not fresh, because Deep Cuts are coverage multiplied by how new the board is.
+Coverage is the stable thing to hunt, and the reset converts it.
+
+So the order of the night is:
+
+1. **Probe the per-prompt lists first.** This banks the floor *and* builds the
+   answer web that everything below is ranked against. There is no ranking
+   before a probe.
+2. **`node scripts/krillion-lab.mjs rank POOL.txt --top 60`**, where POOL is
+   five-letter dictionary words plus CVCVs stems. Take what it gives you.
+3. **Probe those as universals**, in all seven lists, spelled identically.
+4. Publish, then re-grade later slots without hunting.
+
+**Keep the pool five letters.** The bench validates a *ranking over a plausible
+pool*, not a *generator over open string space*. Pointed at 38,765 arbitrary
+strings it degenerated instantly -- 38,046 of them "reached the web", and the
+top picks were three-letter fragments like `boa` and `aer`, which sit within two
+edits of nearly any token. The corpus holds six three-letter words, so the bench
+was blind to it. The edit budget is now a share of word length as well as an
+absolute, and the fix cost `nicknameWeb`, `overlapWeb2` and `shortToken` their
+individual generality -- only the ensemble survived re-validation. Re-run `eval`
+after touching any of this, and read `picks seen` before believing a row.
 
 ### Check whether a bridge can exist before hunting one
 

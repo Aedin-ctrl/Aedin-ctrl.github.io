@@ -5,7 +5,7 @@
 //
 //   node scripts/krillion-lab.mjs eval [--logs DIR]      score every strategy against a random control
 //   node scripts/krillion-lab.mjs mechanism [--logs DIR] exact-token hits vs repaired hits
-//   node scripts/krillion-lab.mjs rank FILE [--day D] rank a candidate file by the best strategy
+//   node scripts/krillion-lab.mjs rank FILE [--top N] [--strategy S]  rank candidates by the day's answer web
 //   node scripts/krillion-lab.mjs selfcheck           fixtures, no files read
 //
 // What this can and cannot settle. It only scores words the grader has already
@@ -83,7 +83,11 @@ export function loadCorpus(logsDir, logsDay){
       }
     }
   }
-  return [...rows.values()].map(r => ({ ...r, deepcuts: Object.values(r.scores).filter(s => s >= DEEPCUT).length }));
+  return [...rows.values()].map(r => ({
+    ...r,
+    deepcuts: Object.values(r.scores).filter(s => s >= DEEPCUT).length,
+    covered: Object.values(r.scores).filter(s => s > 0).length,
+  }));
 }
 
 // The deep-cut vocabulary of a day: prompt id -> set of tokens of its 85+ answers.
@@ -103,6 +107,43 @@ export function deepCutVocab(rows, day, exclude){
   return vocab;
 }
 
+// Every token of every ACCEPTED answer, deep cut or not. The web a candidate has
+// to land in: nicknames, short forms and the plain words the grader will repair to.
+export function answerWeb(rows, day, exclude){
+  const web = {};
+  for(const r of rows){
+    if(r.day !== day) continue;
+    if(exclude !== undefined && r.word === exclude) continue;
+    for(const [pid, s] of Object.entries(r.scores)){
+      if(!s) continue;
+      (web[pid] ??= new Set());
+      for(const t of tokens(r.answers[pid])) web[pid].add(t);
+    }
+  }
+  return web;
+}
+
+// A short string is within two edits of almost everything, so an absolute edit
+// budget lets "boa" claim to reach every prompt. Require the difference to be a
+// small SHARE of the word too: three letters then get one edit, not two.
+export function reaches(w, t, maxEdits){
+  const d = editDistance(w, t);
+  if(d > maxEdits) return false;
+  return d / Math.max(w.length, t.length) <= 0.34;
+}
+
+let DICT = null;
+function dict(){
+  if(DICT) return DICT;
+  DICT = new Set();
+  for(const f of ['/usr/share/dict/words', '/usr/dict/words']){
+    if(!existsSync(f)) continue;
+    for(const w of readFileSync(f, 'utf8').split('\n')) if(w) DICT.add(w.trim().toLowerCase());
+    break;
+  }
+  return DICT;
+}
+
 const VOWELS = new Set([...'aeiou']);
 const isCVCVs = w => /^[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz][aeiou]s$/.test(w);
 
@@ -120,7 +161,7 @@ export const STRATEGIES = {
     const vocab = deepCutVocab(rows, day, w);
     let n = 0;
     for(const set of Object.values(vocab)){
-      for(const t of set){ if(editDistance(w, t) <= 1){ n++; break; } }
+      for(const t of set){ if(reaches(w, t, 1)){ n++; break; } }
     }
     return n;
   },
@@ -129,9 +170,59 @@ export const STRATEGIES = {
     const vocab = deepCutVocab(rows, day, w);
     let n = 0;
     for(const set of Object.values(vocab)){
-      for(const t of set){ if(editDistance(w, t) <= 2){ n++; break; } }
+      for(const t of set){ if(reaches(w, t, 2)){ n++; break; } }
     }
     return n;
+  },
+  // The web: prompts holding ANY accepted answer within one edit, deep cut or
+  // not. Coverage is what you want at the reset, and a common answer still counts.
+  overlapWeb: (rows, day) => w => {
+    const web = answerWeb(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(web)){
+      for(const t of set){ if(reaches(w, t, 1)){ n++; break; } }
+    }
+    return n;
+  },
+  overlapWeb2: (rows, day) => w => {
+    const web = answerWeb(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(web)){
+      for(const t of set){ if(reaches(w, t, 2)){ n++; break; } }
+    }
+    return n;
+  },
+  // Nicknames and short forms: the stubby tokens an answer gets shortened to are
+  // what a five-letter input can actually reach. Weighted to short web entries.
+  nicknameWeb: (rows, day) => w => {
+    const web = answerWeb(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(web)){
+      for(const t of set){ if(t.length <= 5 && reaches(w, t, 2)){ n++; break; } }
+    }
+    return n;
+  },
+  // An abstract everyday word, not a proper noun or a stem: it is in the
+  // dictionary and it is short, so its misspellings are other real words.
+  abstractWord: () => w => (dict().has(w.toLowerCase()) && w.length >= 4 && w.length <= 6 ? 1 : 0),
+  // Vowel-heavy strings sit one edit from the most real words.
+  vowelHeavy: () => w => {
+    const v = [...w.toLowerCase()].filter(c => VOWELS.has(c)).length;
+    return w.length ? v / w.length : 0;
+  },
+  shortToken: () => w => (w.length >= 4 && w.length <= 6 ? 1 : 0),
+  // The three that generalised, added together. Each counts prompts, so the sum
+  // is still "how many prompts can this word plausibly reach", weighted toward
+  // words that reach them by more than one route.
+  web: (rows, day) => {
+    const a = STRATEGIES.nicknameWeb(rows, day), b = STRATEGIES.overlapWeb2(rows, day), c = STRATEGIES.shortToken();
+    return w => a(w) + b(w) + c(w);
+  },
+  // The same web, but restricted to everyday dictionary words -- the "abstract
+  // word that applies to many deep cuts" idea, which failed on its own.
+  abstractWeb: (rows, day) => {
+    const a = STRATEGIES.nicknameWeb(rows, day), b = STRATEGIES.overlapWeb2(rows, day), d = STRATEGIES.abstractWord();
+    return w => (d(w) ? a(w) + b(w) : 0);
   },
 };
 
@@ -171,7 +262,7 @@ function mechanism(logsDir, logsDay){
   console.log('A day where exact beats repaired badly is a tight day: only real tokens score.');
 }
 
-function meanTopK(rows, scoreFn, k, trials = 1){
+function meanTopK(rows, scoreFn, k, trials = 1, field = 'deepcuts'){
   let total = 0;
   // Score once per word: the function is deterministic, and nearDeepCut rebuilds
   // a vocabulary on every call, which is minutes of work if a trial repeats it.
@@ -181,46 +272,51 @@ function meanTopK(rows, scoreFn, k, trials = 1){
     const scored = rows.map(r => ({ r, s: cache.get(r.word), j: Math.random() }));
     scored.sort((a, b) => (b.s - a.s) || (a.j - b.j));
     const top = scored.slice(0, k);
-    total += top.reduce((acc, x) => acc + x.r.deepcuts, 0) / (top.length || 1);
+    total += top.reduce((acc, x) => acc + x.r[field], 0) / (top.length || 1);
   }
   return total / trials;
 }
 
-function evaluate(logsDir, logsDay){
+function evaluate(logsDir, logsDay, field = 'deepcuts'){
   const rows = loadCorpus(logsDir, logsDay);
   const days = [...new Set(rows.map(r => r.day))].sort();
   const K = 20, TRIALS = 400;
-  console.log(`corpus ${rows.length} graded inputs over ${days.length} days; top-K = ${K}\n`);
+  console.log(`corpus ${rows.length} graded inputs over ${days.length} days; top-K = ${K}; objective = ${field}\n`);
   for(const day of days){
     const dayRows = rows.filter(r => r.day === day);
     if(dayRows.length < K) { console.log(`${day}: only ${dayRows.length} rows, skipped\n`); continue; }
     // Null: the same measurement under random ranking, so a strategy is read
     // against what the pool hands out for free rather than against zero.
-    const nulls = Array.from({length: TRIALS}, () => meanTopK(dayRows, () => Math.random(), K)).sort((a, b) => a - b);
+    const nulls = Array.from({length: TRIALS}, () => meanTopK(dayRows, () => Math.random(), K, 1, field)).sort((a, b) => a - b);
     const nullMean = nulls.reduce((a, b) => a + b, 0) / TRIALS;
     const p95 = nulls[Math.floor(TRIALS * 0.95)];
-    console.log(`${day}  (${dayRows.length} rows)   random control ${nullMean.toFixed(2)} deep cuts, 95th pct ${p95.toFixed(2)}`);
+    console.log(`${day}  (${dayRows.length} rows)   random control ${nullMean.toFixed(2)} ${field}, 95th pct ${p95.toFixed(2)}`);
     for(const [name, make] of Object.entries(STRATEGIES)){
       if(name === 'random') continue;
       const fn = make(rows, day);
       const scored = dayRows.map(r => ({ r, s: fn(r.word) }));
       const seen = scored.filter(x => x.s > 0).length;
-      const m = meanTopK(dayRows, fn, K, TRIALS);
+      const m = meanTopK(dayRows, fn, K, TRIALS, field);
       const verdict = m > p95 ? 'BEATS control' : 'no better than random';
-      console.log(`   ${name.padEnd(13)} ${m.toFixed(2)} deep cuts in top ${K}   picks seen ${String(seen).padStart(4)}   ${verdict}`);
+      console.log(`   ${name.padEnd(13)} ${m.toFixed(2)} in top ${K}   picks seen ${String(seen).padStart(4)}   ${verdict}`);
     }
     console.log('');
   }
 }
 
-function rank(file, day, logsDir, logsDay){
+// `web` is the only ranking that beat a random control on every day measured,
+// so it is the default. Run this AFTER a probe has banked the day's answers:
+// the ranking is built out of them.
+function rank(file, day, logsDir, logsDay, strategy, top){
   const rows = loadCorpus(logsDir, logsDay);
   const d = day || [...new Set(rows.map(r => r.day))].sort().pop();
-  const fn = STRATEGIES.nearDeepCut(rows, d);
-  const words = readFileSync(file, 'utf8').split('\n').map(s => s.trim()).filter(s => s && s.split(/\s+/).length <= 2);
-  const scored = words.map(w => ({ w, s: fn(w) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
-  console.log(`ranked against ${d}: ${scored.length} of ${words.length} candidates reach a known deep cut`);
-  for(const x of scored.slice(0, 60)) console.log(`  ${String(x.s)} prompts  ${x.w}`);
+  const make = STRATEGIES[strategy || 'web'] || die(`no strategy "${strategy}"`);
+  const fn = make(rows, d);
+  const words = readFileSync(file, 'utf8').split('\n').map(s => s.trim())
+    .filter(s => s && s.split(/\s+/).length <= 2 && !s.endsWith(':'));
+  const scored = words.map(w => ({ w, s: fn(w) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s || a.w.length - b.w.length);
+  console.error(`ranked ${words.length} candidates against ${d} by "${strategy || 'web'}"; ${scored.length} reach the web`);
+  for(const x of scored.slice(0, top || 60)) console.log(x.w);
 }
 
 function selfcheck(){
@@ -284,6 +380,39 @@ function selfcheck(){
   ok(matchKind('vega', 'La Vega') === 'exact', 'exact token inside a longer answer');
   ok(matchKind('x', null) === null, 'no answer is no verdict');
 
+  // The web is every accepted answer, not just the deep cuts: a common answer
+  // still gives coverage, which is what the objective is at the reset.
+  const web = answerWeb(rows, 'd1');
+  ok(web.p3 && web.p3.has('sixtyish'), 'web keeps Rare answers that vocab drops');
+  ok(!deepCutVocab(rows, 'd1').p3, 'vocab still drops them');
+  ok(!answerWeb(rows, 'd1', 'delta').p3, 'web honours leave-one-out');
+
+  const ow = STRATEGIES.overlapWeb(rows, 'd1');
+  ok(ow('sixtyis') === 1, 'overlapWeb reaches a Rare answer one edit away');
+  ok(ow('zzzzzzz') === 0, 'overlapWeb ignores the unreachable');
+  ok(STRATEGIES.overlapWeb2(rows, 'd1')('sixtyi') === 1, 'overlapWeb2 reaches two edits');
+
+  const nw = STRATEGIES.nicknameWeb(rows, 'd1');
+  ok(nw('zebra') === 1, 'nicknameWeb reaches a short token');
+  ok(nw('sixtyish') === 0, 'nicknameWeb ignores long tokens');
+
+  ok(STRATEGIES.shortToken()('pikes') === 1 && STRATEGIES.shortToken()('theodolite') === 0, 'shortToken');
+  ok(STRATEGIES.shortToken()('boa') === 0, 'shortToken rejects three letters');
+  ok(reaches('canes', 'cane', 1), 'a five-letter word reaches its four-letter token');
+  ok(!reaches('boa', 'zebra', 2), 'a three-letter word does NOT reach a five-letter token');
+  ok(!reaches('aer', 'water', 2), 'short fragments cannot claim long tokens');
+  ok(reaches('zebrr', 'zebra', 1), 'one edit in five is still a reach');
+  ok(STRATEGIES.vowelHeavy()('aeiou') === 1 && STRATEGIES.vowelHeavy()('bcdfg') === 0, 'vowelHeavy');
+  const aw = STRATEGIES.abstractWord();
+  ok(aw('water') === 1, 'abstractWord accepts a real short word');
+  ok(aw('qqqqq') === 0, 'abstractWord rejects a non-word');
+  ok(aw('extraordinary') === 0, 'abstractWord rejects a long word');
+
+  ok(loadCorpus(null).every(r => r.covered >= r.deepcuts), 'covered counts at least the deep cuts');
+
+  ok(STRATEGIES.web(rows, 'd1')('zebra') >= STRATEGIES.nicknameWeb(rows, 'd1')('zebra'), 'web sums its parts');
+  ok(STRATEGIES.abstractWeb(rows, 'd1')('zzzzz') === 0, 'abstractWeb drops non-words');
+
   ok(isCVCVs('bonos') && isCVCVs('pikes') && isCVCVs('vega') === false, 'cvcvs shape test');
   ok(STRATEGIES.endsOs()('bonos') === 1 && STRATEGIES.endsOs()('pikes') === 0, 'endsOs');
   ok(STRATEGIES.fiveLetters()('pikes') === 1 && STRATEGIES.fiveLetters()('vega') === 0, 'fiveLetters');
@@ -298,9 +427,11 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
   const logsFlag = (() => { const i = rest.indexOf('--logs'); return i < 0 ? null : rest[i + 1]; })();
   const dayFlag = (() => { const i = rest.indexOf('--day'); return i < 0 ? null : rest[i + 1]; })();
   const logsDayFlag = (() => { const i = rest.indexOf('--logs-day'); return i < 0 ? null : rest[i + 1]; })();
-  if(cmd === 'eval') evaluate(logsFlag, logsDayFlag);
+  if(cmd === 'eval') evaluate(logsFlag, logsDayFlag, rest.includes('--coverage') ? 'covered' : 'deepcuts');
   else if(cmd === 'mechanism') mechanism(logsFlag, logsDayFlag);
-  else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag, logsDayFlag);
+  else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag, logsDayFlag,
+    (() => { const i = rest.indexOf('--strategy'); return i < 0 ? null : rest[i + 1]; })(),
+    (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })());
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }
