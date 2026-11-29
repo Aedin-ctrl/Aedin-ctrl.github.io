@@ -302,12 +302,64 @@ export function intersectVocab(vocab, words){
   return out.sort((a, b) => (b.n - a.n) || a.w.localeCompare(b.w));
 }
 
-function intersect(vocabFile, poolFile, top, min){
+// Every string a FIVE-letter-or-longer candidate could use to reach this alias:
+// the alias itself plus everything one edit from it. One edit is the whole
+// interesting range -- five to seven letters buy exactly one, and an eight-letter
+// candidate that is only one edit away is inside its budget of two anyway.
+// Two-edit balls are not generated: around a 150-word vocabulary they run to
+// millions of strings and the extra reach is not worth the memory.
+export function oneEditBall(alias){
+  const a = 'abcdefghijklmnopqrstuvwxyz';
+  const out = new Set();
+  if(alias.length >= 5) out.add(alias);
+  for(let i = 0; i < alias.length; i++){
+    const del = alias.slice(0, i) + alias.slice(i + 1);
+    if(del.length >= 5) out.add(del);
+    for(const c of a){
+      const sub = alias.slice(0, i) + c + alias.slice(i + 1);
+      if(sub !== alias && sub.length >= 5) out.add(sub);
+    }
+  }
+  for(let i = 0; i <= alias.length; i++) for(const c of a){
+    const ins = alias.slice(0, i) + c + alias.slice(i);
+    if(ins.length >= 5) out.add(ins);
+  }
+  return out;
+}
+
+// Candidates BUILT from the vocabulary rather than looked up in a word list.
+// The words that have won past days -- bonos, toses -- are in no dictionary, so
+// a pool file cannot contain them and a ranking over one cannot propose them.
+export function generateCandidates(vocab){
+  const counts = new Map();
+  for(const [pid, list] of Object.entries(vocab)){
+    for(const alias of list){
+      if(/\s/.test(alias)) continue;               // a token of a phrase is not an alias
+      for(const w of oneEditBall(alias.toLowerCase())){
+        let e = counts.get(w);
+        if(!e){ e = { w, prompts: new Map() }; counts.set(w, e); }
+        if(!e.prompts.has(pid)) e.prompts.set(pid, alias);
+      }
+    }
+  }
+  return [...counts.values()]
+    .map(e => ({ w: e.w, n: e.prompts.size, hits: [...e.prompts].map(([p, a]) => `${p}:${a}`) }))
+    .sort((a, b) => (b.n - a.n) || a.w.localeCompare(b.w));
+}
+
+function intersect(vocabFile, poolFile, top, min, generate){
   const vocab = JSON.parse(readFileSync(vocabFile, 'utf8'));
-  const words = readFileSync(poolFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
   const sizes = Object.entries(vocab).map(([k, v]) => `${k}:${v.length}`).join(' ');
-  const out = intersectVocab(vocab, words).filter(x => x.n >= (min || 3));
-  console.error(`vocabulary ${sizes}; ${words.length} candidates; ${out.length} reach ${min || 3}+ prompts`);
+  let out, source;
+  if(generate){
+    out = generateCandidates(vocab).filter(x => x.n >= (min || 3));
+    source = 'built from the vocabulary itself';
+  } else {
+    const words = readFileSync(poolFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
+    out = intersectVocab(vocab, words).filter(x => x.n >= (min || 3));
+    source = `${words.length} pool words`;
+  }
+  console.error(`vocabulary ${sizes}; ${source}; ${out.length} reach ${min || 3}+ prompts`);
   for(const x of out.slice(0, top || 40)) console.error(`  ${x.n}/7  ${x.w.padEnd(9)} ${x.hits.join('  ')}`);
   for(const x of out.slice(0, top || 40)) console.log(x.w);
 }
@@ -552,6 +604,20 @@ function selfcheck(){
   ok(by.zara && by.zara.n === 1, 'intersect: an exact four-letter alias still counts');
   ok(intersectVocab(voc, ['zara']).find(x => x.w === 'zara').n === 1, 'intersect: an exact alias counts');
 
+  // generate: candidates built from the vocabulary, not looked up in a list.
+  const ball = oneEditBall('zara');
+  ok(!ball.has('zara'), 'ball: a four-letter alias is not itself a candidate, it earns no edit');
+  ok(ball.has('zaras') && ball.has('zarak'), 'ball: a five-letter insertion IS a candidate');
+  ok([...ball].every(w => w.length >= 5), 'ball: nothing under five letters, which could never repair');
+  ok(oneEditBall('natrix').has('natrix'), 'ball: a six-letter alias is its own candidate');
+  ok(oneEditBall('natrix').has('matrix'), 'ball: one substitution is in the ball');
+  const gen = generateCandidates({ p1:['natrix'], p2:['matrix'], p3:['radiated tortoise'] });
+  const top = gen[0];
+  ok(top.n === 2 && top.hits.length === 2, 'generate: natrix and matrix share candidates across two prompts');
+  ok(gen.every(x => !x.hits.some(h => h.startsWith('p3'))), 'generate: a multi-word entry contributes no candidates');
+  ok(gen.some(x => x.w === 'natrix') && gen.some(x => x.w === 'matrix'), 'generate: the aliases themselves are candidates');
+  ok(gen.some(x => x.w === 'qatrix'), 'generate: proposes strings no dictionary holds');
+
   console.log(`lab selfcheck: ${n} checks ok`);
 }
 
@@ -567,9 +633,11 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
   else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag, logsDayFlag,
     (() => { const i = rest.indexOf('--strategy'); return i < 0 ? null : rest[i + 1]; })(),
     (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })());
-  else if(cmd === 'intersect') intersect(rest[0] || die('intersect needs VOCAB.json'), rest[1] || die('intersect needs a POOL file'),
+  else if(cmd === 'intersect') intersect(rest[0] || die('intersect needs VOCAB.json'),
+    rest.includes('--generate') ? null : (rest[1] || die('intersect needs a POOL file, or --generate')),
     (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })(),
-    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })());
+    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })(),
+    rest.includes('--generate'));
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }
