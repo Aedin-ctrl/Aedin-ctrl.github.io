@@ -419,9 +419,19 @@ Planktons.
    `bridge` asks which candidates could share an alias with a word already known
    to score, using the measured edit budget -- it is the only ranking built on
    the real mechanism rather than on a guess about it.
-4. **Screen the candidates widely with `hunt --words`**, not deeply. This is
-   where the budget belongs: a three-prompt gate costs about three requests per
-   dead word, so 6,000 requests screen roughly 2,000 candidates.
+4. **Screen the candidates widely with `hunt --words --gate-named`**, not deeply,
+   in the order `intersect` printed them -- most prompts reached first.
+
+   **The real limit is the clock, not the request ceiling.** `krillion-daily.sh`
+   kills the run at `MAX_SECONDS=3600` and the prober sleeps `GAP_MS=700`
+   between requests, so the whole night is about **4,000 requests**, of which
+   the per-prompt probe takes ~300. That leaves roughly **3,500 for screening,
+   or about 1,100 candidates at a three-prompt gate** -- not the 11,000 the
+   daily ceiling would allow. Budget against the hour.
+
+   And every minute spent searching costs tier: the universal is graded at the
+   moment you find it, and the board is decaying the whole time. A good word at
+   00:30 beats a better one at 01:30.
 5. **`climb` only if the best word has several `exact` hits**, and only with
    what is left. It is the weakest tool here -- see above.
 6. **Publish, then re-grade later slots without hunting.**

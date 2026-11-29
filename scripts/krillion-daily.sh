@@ -97,11 +97,11 @@ fi
 
 if [ "$MODE" = probe ]; then
 log "probing $TODAY with $MODEL"
-PROMPT="You find the day's best Krillion answers for aedinlai.com, started by the Mac runner. Today is $TODAY (America/New_York). Read scripts/krillion-routine.md and follow it through step 5 (running node scripts/krillion.mjs probe krillion-today.json until it succeeds). Do not run git; the runner commits and pushes. Finish with the seven winning answers, their tiers, and the day's total."
+PROMPT="You find the day's best Krillion answers for aedinlai.com, started by the Mac runner. Today is $TODAY (America/New_York). Read scripts/krillion-routine.md and follow it through step 5 (running node scripts/krillion.mjs probe krillion-today.json until it succeeds). The universal word comes from the 'night's order' section: write a vocab.json of 150+ obscure single-token aliases per prompt, run scripts/krillion-lab.mjs intersect on it both with --generate and over scripts/krillion-pool.txt, then screen the candidates widely rather than climbing. Do not run git; the runner commits and pushes. Finish with the seven winning answers, their tiers, and the day's total."
 perl -e 'alarm shift; exec @ARGV' "$MAX_SECONDS" \
   claude -p "$PROMPT" --model "$MODEL" \
     --allowedTools "Read" "Write" "Edit" "Glob" "Grep" \
-      "Bash(node scripts/krillion.mjs:*)" "Bash(node -e:*)" "Bash(TZ=America/New_York date:*)" "Bash(date:*)" "Bash(ls:*)" "Bash(test:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(wc:*)"
+      "Bash(node scripts/krillion.mjs:*)" "Bash(node scripts/krillion-lab.mjs:*)" "Bash(node -e:*)" "Bash(TZ=America/New_York date:*)" "Bash(date:*)" "Bash(ls:*)" "Bash(test:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(wc:*)"
 log "claude exited with $?"
 fi
 
