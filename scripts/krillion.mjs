@@ -443,7 +443,7 @@ function selfcheck(){
   if(nbrs.some(w => lev('canes', w) > 2)){ bad++; console.error('FAIL climb: a neighbour is more than one move away'); }
   if(nbrs.includes('canes')){ bad++; console.error('FAIL climb: the word is its own neighbour, so the walk can stall'); }
   if(!nbrs.includes('canet') || !nbrs.includes('cane') || !nbrs.includes('caness')){ bad++; console.error('FAIL climb: substitution, deletion and insertion must all be moves'); }
-  if(nbrs.filter(w => w.length >= 4).some(w => w.length < 4)){ bad++; console.error('FAIL climb: the length filter leaked a short word'); }
+  if(nbrs.filter(w => w.length >= 5).some(w => w.length < 5)){ bad++; console.error('FAIL climb: the length filter leaked a word the grader will not repair'); }
   if(!edits('abcd').every(w => w.length > 2)){ bad++; console.error('FAIL climb: edits produced a two-letter word'); }
   if(bad) die(`${bad} check(s) failed`);
   console.log(`selfcheck: ${cases.length + 34} checks ok`);
@@ -657,7 +657,7 @@ const wordsFlag = (() => { const i = rest.indexOf('--words'); return i < 0 ? nul
 // The gate is what makes it affordable: a neighbour is first graded ONLY on the
 // prompts the current word misses. Gaining none of them means it cannot beat the
 // current word on coverage, so it costs that many requests instead of seven.
-// Neighbours under four characters are dropped -- at that length the grader
+// Neighbours of four characters or fewer are dropped -- at that length the grader
 // repairs nothing at all, so they cannot reach an alias they do not already equal.
 async function climb(startWord, budget){
   if(!startWord) die('climb needs a word to start from');
@@ -693,7 +693,7 @@ async function climb(startWord, budget){
   while(spent < budget){
     const missing = ids.filter(p => !cur.hits[p]);
     if(!missing.length){ console.log('7/7 reached; stopping'); break; }
-    const pool = shuffled(edits(cur.w).filter(w => w.length >= 4 && !tried.has(w)), 0x51e3);
+    const pool = shuffled(edits(cur.w).filter(w => w.length >= 5 && !tried.has(w)), 0x51e3);
     let moved = false;
     for(const n of pool){
       if(spent >= budget) break;
@@ -716,7 +716,15 @@ async function climb(startWord, budget){
       }
       show(cand, 'gained a prompt but lost more; rejected');
     }
-    if(!moved){ console.log(`no neighbour of ${cur.w} improves it; local maximum`); break; }
+    // Running out of budget mid-neighbourhood is NOT a local maximum, and
+    // saying so would tell the next run the hill had been searched when most of
+    // it never was. Say which one actually happened.
+    if(!moved){
+      console.log(spent >= budget
+        ? `budget spent with ${cur.w} still improvable; raise --budget to keep climbing`
+        : `no neighbour of ${cur.w} improves it; local maximum`);
+      break;
+    }
   }
   console.log('');
   show(cur, 'BEST');

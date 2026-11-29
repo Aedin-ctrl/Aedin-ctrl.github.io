@@ -18,8 +18,8 @@ export function buildArchive(days){
   L.push('`node scripts/krillion-archive.mjs` from `docs/krillion/days/*.json` — edit those, not this.');
   L.push('');
   L.push('`input` is what you type; `answer` is what the grader repairs it to and scores.');
-  L.push('A repair is Levenshtein-bounded by the length of YOUR input: 0 edits under 4');
-  L.push('characters, 1 edit at 4-7, 2 edits at 8 or more, per whitespace token. See');
+  L.push('A repair is Levenshtein-bounded by the length of YOUR input: 0 edits at four');
+  L.push('characters or fewer, 1 edit at 5-7, 2 edits at 8 or more, per whitespace token. See');
   L.push('`scripts/krillion-routine.md` for how that is exploited.');
   L.push('');
   L.push('Scores decay through the day: the same answer is worth more at 00:05 ET than at');

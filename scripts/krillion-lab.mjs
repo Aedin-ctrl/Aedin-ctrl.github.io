@@ -134,12 +134,14 @@ export function reaches(w, t, maxEdits){
 
 // The grader's repair rule, MEASURED not guessed (2026-11-29, previewCorrection
 // probes on p1, p5 and p7). Levenshtein against a per-prompt alias list, with a
-// budget set by the length of YOUR INPUT, per whitespace token: 0 edits under 4
-// characters, 1 at 4-7, 2 at 8 or more. Transpositions cost 2, the first letter
+// by the length of YOUR INPUT, per whitespace token: 0 edits at FOUR characters
+// or fewer, 1 at 5-7, 2 at 8 or more. Transpositions cost 2, the first letter is
+// not privileged, case and diacritics are folded. The alias list is not the list
+// of answers shown: "matrix" repairs via Natrix onto "Grass snake". Transpositions cost 2, the first letter
 // is not privileged, case and diacritics are folded. The alias list is not the
 // list of answers shown: "matrix" repairs via Natrix onto "Grass snake".
 export function editBudget(word){
-  return word.trim().split(/\s+/).reduce((n, t) => n + (t.length < 4 ? 0 : t.length < 8 ? 1 : 2), 0);
+  return word.trim().split(/\s+/).reduce((n, t) => n + (t.length < 5 ? 0 : t.length < 8 ? 1 : 2), 0);
 }
 
 // Inputs KNOWN to have scored on a prompt. Unlike an answer's display text, a
@@ -510,12 +512,14 @@ function selfcheck(){
   // The measured repair budget. These are live observations, not a model: each
   // was confirmed against krillion.io on 2026-11-29 with previewCorrection on.
   // If the grader ever changes, these are the checks that should fail first.
-  ok(editBudget('boa') === 0, 'under four characters earns no edit (bqa did not reach Boa)');
-  ok(editBudget('gecko') === 1 && editBudget('tuatara') === 1, 'four to seven characters earn one edit');
+  ok(editBudget('boa') === 0, 'three characters earn no edit (bqa did not reach Boa)');
+  ok(editBudget('zara') === 0 && editBudget('naja') === 0, 'FOUR characters earn no edit either: tara, cara, sara, naya and najb all reach nothing');
+  ok(editBudget('gecko') === 1 && editBudget('tuatara') === 1, 'five to seven characters earn one edit (zaras and najas DO reach, where zarb does not)');
   ok(editBudget('matamata') === 2 && editBudget('crocodile') === 2, 'eight or more earn two (maxamaxa reached Matamata)');
   ok(editBudget('geckoqq') === 1, 'seven characters still earn only one (geckoqq did not reach Gecko)');
   ok(editBudget('pythonqq') === 2, 'the budget comes from the INPUT, not the alias (pythonqq reached Python)');
   ok(editBudget('black sea') === 1 + 0, 'budget is per token, so a three-letter token adds nothing');
+  ok(editBudget('bone') === 0, 'a four-letter token adds nothing either');
   // Only ONE edit per token was ever observed inside a phrase (radixted
   // tortoixe scored); two-per-token in a phrase is the rule's prediction, untested.
   ok(editBudget('radiated tortoise') === 4, 'a phrase budget is the sum of its tokens');
@@ -537,14 +541,15 @@ function selfcheck(){
 
   // intersect: whole aliases only, budget from the candidate's own length.
   const voc = { p1:['natrix','radiated tortoise'], p2:['coco'], p3:['bone'], p4:['zara'] };
-  const got = intersectVocab(voc, ['natrux', 'radiated', 'zarb', 'bon', 'qqqqqqqqq', 'cocp']);
+  const got = intersectVocab(voc, ['natrux', 'radiated', 'zarb', 'bon', 'qqqqqqqqq', 'cocp', 'zara']);
   const by = Object.fromEntries(got.map(x => [x.w, x]));
   ok(by.natrux && by.natrux.n === 1, 'intersect: one edit at six letters reaches natrix');
   ok(!by.radiated, 'intersect: a token of a multi-word alias is NOT an alias (radiated reaches nothing)');
-  ok(by.zarb && by.zarb.hits[0] === 'p4:zara', 'intersect: one edit at four letters reaches zara');
+  ok(!by.zarb, 'intersect: four letters earn NO edit, so zarb does not reach zara');
   ok(!by.bon, 'intersect: three letters earn no edit, so bon does not reach bone');
   ok(!by.qqqqqqqqq, 'intersect: a far word reaches nothing even with two edits');
-  ok(by.cocp && by.cocp.n === 1, 'intersect: four letters, one edit, reaches coco');
+  ok(!by.cocp, 'intersect: cocp is four letters, so one edit does not reach coco');
+  ok(by.zara && by.zara.n === 1, 'intersect: an exact four-letter alias still counts');
   ok(intersectVocab(voc, ['zara']).find(x => x.w === 'zara').n === 1, 'intersect: an exact alias counts');
 
   console.log(`lab selfcheck: ${n} checks ok`);

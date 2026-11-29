@@ -139,15 +139,19 @@ edit budget comes from the length of **your input**, per whitespace token:
 
 | your token's length | edits allowed |
 |---|---|
-| 1-3 | **0** |
-| 4-7 | **1** |
+| 1-4 | **0** |
+| 5-7 | **1** |
 | 8+ | **2** |
 
 Measured with preview probes on p1, p5 and p7 on 2026-11-29. The evidence, each
 line a request that was actually made:
 
 - `bqa` reaches nothing; `boa` is exact. Three letters buy no repair.
-- `gecqo` -> Gecko, `geqqo` -> nothing. `lizaxd` -> Lizard, `lixaxd` -> nothing.
+- **Four letters buy no repair either.** `zara` scores and `naja` scores, but
+  `tara`, `cara`, `sara`, `zarb`, `naya` and `najb` -- every one of them a single
+  edit away -- reach nothing at all. Add a letter and the budget appears:
+  `zaras` and `najas` both land.
+- `gecqo` -> Gecko, `geqqo` -> nothing. `pythqn` -> Python, `pyyhqn` -> nothing.
   `tuataqa` -> Tuatara, `tuataqq` -> nothing. Five, six and seven letters all
   get exactly one edit.
 - `maxamaxa` -> Matamata, `crocoqilq` -> Crocodile, `rattlesnqkq` -> Rattlesnake.
@@ -155,12 +159,23 @@ line a request that was actually made:
 - `geckoqq` (7) reaches nothing but `pythonqq` (8) reaches Python, though both
   are two edits from a six-letter alias. **The budget is set by what you type,
   not by the answer.**
-- `antrix` reaches nothing while `xatrix` reaches Grass snake: a transposition
-  costs two, and the first letter is not privileged.
+- The first letter is **not** privileged: `bdder` and `edder` reach Adder,
+  `tecko` reaches Gecko, `akink` reaches Skink, `xatrix` reaches Grass snake.
+- `antrix` reaches nothing: a transposition costs two edits, not one.
 - `  GeCKo  ` and `géckò` are exact: case folds, diacritics fold, the ends are
   trimmed. `gec-ko` is a repair, so inner punctuation costs an edit.
 - `blaqk sea` -> Black Sea but `blaqk seq` -> nothing: the budget is **per
   token**, and `seq` is three letters, so it gets none.
+
+**The four-letter cliff is the one that will cost you.** A four-letter candidate
+can only ever score by being an alias *exactly*. On 2026-11-29 eight four-letter
+candidates were probed across all seven prompts: every single point they scored
+came from an exact hit (`Mara` River, `Tara` River, `Kamisese Mara`) and not one
+came from a repair. **Keep candidates at five letters or more.**
+
+One unexplained exception, recorded rather than explained away: `azara` is five
+letters and one insertion from `zara`, and it reaches nothing, while `zaras` --
+the same length, the same single insertion -- lands. Everything else fits.
 
 This retro-explains the old notes. `cry` and `oak` repaired to nothing because
 they are three letters, not because the grader is strict. `folk` is two edits
