@@ -271,6 +271,45 @@ export const STRATEGIES = {
   },
 };
 
+// Rank a pool against a VOCABULARY you wrote: for each prompt, the obscure
+// single-token names you believe are in its alias list -- scientific names,
+// cultivars, surnames, place names, nicknames, the foreign spelling. A candidate
+// scores the number of prompts holding an alias inside the edit budget its own
+// length earns.
+//
+// This is the only ranking that does not need the day's answers first, so it is
+// the one that can propose a word nothing has tested. Its weakness is that it
+// only knows the aliases you thought of: a miss is as likely to be a gap in the
+// vocabulary as a real one.
+//
+// Whole aliases only. "radiated" reaches nothing although "Radiated tortoise"
+// is an answer, so a token of a multi-word alias is not itself an alias;
+// multi-word entries are kept for the record and skipped when matching.
+export function intersectVocab(vocab, words){
+  const single = {};
+  for(const [pid, list] of Object.entries(vocab)) single[pid] = list.filter(a => !/\s/.test(a)).map(a => a.toLowerCase());
+  const out = [];
+  for(const w of words){
+    const b = editBudget(w);
+    const hits = [];
+    for(const [pid, list] of Object.entries(single)){
+      for(const a of list) if(editDistance(w, a) <= b){ hits.push(`${pid}:${a}`); break; }
+    }
+    if(hits.length) out.push({ w, n: hits.length, hits });
+  }
+  return out.sort((a, b) => (b.n - a.n) || a.w.localeCompare(b.w));
+}
+
+function intersect(vocabFile, poolFile, top, min){
+  const vocab = JSON.parse(readFileSync(vocabFile, 'utf8'));
+  const words = readFileSync(poolFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
+  const sizes = Object.entries(vocab).map(([k, v]) => `${k}:${v.length}`).join(' ');
+  const out = intersectVocab(vocab, words).filter(x => x.n >= (min || 3));
+  console.error(`vocabulary ${sizes}; ${words.length} candidates; ${out.length} reach ${min || 3}+ prompts`);
+  for(const x of out.slice(0, top || 40)) console.error(`  ${x.n}/7  ${x.w.padEnd(9)} ${x.hits.join('  ')}`);
+  for(const x of out.slice(0, top || 40)) console.log(x.w);
+}
+
 // Ties are broken at random and the whole measurement is averaged, because a
 // 0/1 strategy leaves hundreds of words tied and the corpus is stored best-first:
 // an order-stable sort would score the list's own ordering, not the strategy.
@@ -496,6 +535,18 @@ function selfcheck(){
   ok(STRATEGIES.bridge(brows, 'd1')('canes') === 1, 'bridge does not score a word on its own hits');
   ok(STRATEGIES.bridgeTight(brows, 'd1')('qqqqqqqq') === 0, 'bridgeTight: a far word bridges nothing');
 
+  // intersect: whole aliases only, budget from the candidate's own length.
+  const voc = { p1:['natrix','radiated tortoise'], p2:['coco'], p3:['bone'], p4:['zara'] };
+  const got = intersectVocab(voc, ['natrux', 'radiated', 'zarb', 'bon', 'qqqqqqqqq', 'cocp']);
+  const by = Object.fromEntries(got.map(x => [x.w, x]));
+  ok(by.natrux && by.natrux.n === 1, 'intersect: one edit at six letters reaches natrix');
+  ok(!by.radiated, 'intersect: a token of a multi-word alias is NOT an alias (radiated reaches nothing)');
+  ok(by.zarb && by.zarb.hits[0] === 'p4:zara', 'intersect: one edit at four letters reaches zara');
+  ok(!by.bon, 'intersect: three letters earn no edit, so bon does not reach bone');
+  ok(!by.qqqqqqqqq, 'intersect: a far word reaches nothing even with two edits');
+  ok(by.cocp && by.cocp.n === 1, 'intersect: four letters, one edit, reaches coco');
+  ok(intersectVocab(voc, ['zara']).find(x => x.w === 'zara').n === 1, 'intersect: an exact alias counts');
+
   console.log(`lab selfcheck: ${n} checks ok`);
 }
 
@@ -511,6 +562,9 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
   else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag, logsDayFlag,
     (() => { const i = rest.indexOf('--strategy'); return i < 0 ? null : rest[i + 1]; })(),
     (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })());
+  else if(cmd === 'intersect') intersect(rest[0] || die('intersect needs VOCAB.json'), rest[1] || die('intersect needs a POOL file'),
+    (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })(),
+    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })());
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }

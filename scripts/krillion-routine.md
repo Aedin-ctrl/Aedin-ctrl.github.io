@@ -346,19 +346,50 @@ times cheaper per neighbour than climbing from 3/7, and the neighbourhood of a
 six-letter word is both bigger and sparser than a five-letter one. Climbing from
 `burton` (3/7) on 2026-11-29 spent 900 requests without a single gain.
 
+### The alias web you write yourself: `intersect`
+
+Every other ranking here needs the day's answers first, so none of them can
+propose a word nothing has tested. This one can, because **you** supply the
+vocabulary:
+
+```
+node scripts/krillion-lab.mjs intersect vocab.json scripts/krillion-pool.txt --top 40
+```
+
+`vocab.json` is `{"p1": ["natrix", "vipera", ...], "p2": [...], ...}` -- for each
+prompt, the **obscure single-token names you believe are in its alias list**.
+Not the answers a player would give: the names behind them. Scientific names
+and genus names, cultivar names, surnames, place names, nicknames, foreign
+spellings. Aim for 150 or more per prompt; this is the one step where writing a
+long list from world knowledge is the whole job, and the only reason a prompt
+comes back empty is usually that you did not think of its aliases.
+
+It then reports which candidates sit inside their own edit budget of an alias in
+several prompts at once. That is the "web of overlapping deep cuts" made exact:
+on 2026-11-29 it found `cara`, `sara`, `tara` and `zira` all bridging p1 and p4
+through `zara` -- *Hypnale zara* the viper and Zara the clothing retailer, the
+same four letters in two unrelated categories.
+
+Multi-word entries are kept but skipped when matching: `radiated` reaches nothing
+although "Radiated tortoise" is an answer, so a token of a multi-word alias is
+not itself an alias.
+
 ### The night's order
 
 1. **Probe the per-prompt lists.** Banks the floor, gets every prompt its own
    Deep Cut, and produces the hit sets everything below is ranked against.
    There is no ranking before a probe.
-2. **`node scripts/krillion-lab.mjs rank scripts/krillion-pool.txt --strategy bridge --top 20`**
+2. **Write `vocab.json` and run `intersect`** -- 150+ obscure aliases per prompt,
+   then intersect them over the pool. This is where a word nothing has tested
+   can come from, and it costs no requests.
+3. **`node scripts/krillion-lab.mjs rank scripts/krillion-pool.txt --strategy bridge --top 20`**
    `krillion-pool.txt` is committed because the Pi has no `/usr/share/dict/words`.
    `bridge` asks which candidates could share an alias with a word already known
    to score, using the measured edit budget -- it is the only ranking built on
    the real mechanism rather than on a guess about it.
-3. **`across` those 20** to find the best starting coverage. 140 requests.
-4. **`climb` from the best** with everything left.
-5. **Publish, then re-grade later slots without hunting.**
+4. **`across` both lists** to find the best starting coverage.
+5. **`climb` from the best** with everything left.
+6. **Publish, then re-grade later slots without hunting.**
 
 ### Check whether a bridge can exist before hunting one
 
