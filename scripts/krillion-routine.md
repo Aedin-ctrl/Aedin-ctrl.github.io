@@ -195,45 +195,57 @@ on p3, which went from no Deep Cut at all to thirteen.
 Run this screen on any prompt whose best is still Rare before concluding
 anything about it, and before deciding a prompt is closed.
 
-### No way of picking a universal word has beaten a random control yet
+### The tiers decay through the day, and that is the whole game
 
-This is the honest state of it, and it is worth more than a rule that sounds good.
+Rarity is scored against the players who have answered **so far today**. At the
+reset almost nobody has, so almost everything is a Deep Cut; by evening the
+common answers have been submitted thousands of times and have collapsed to
+Plankton. The same word, the same prompt, the same day:
 
-`node scripts/krillion-lab.mjs mechanism` compares hits where the input was
-already a token of the answer against hits the grader repaired. On day files
-alone -- a full probe, every candidate graded on every prompt -- there is no
-difference on any day measured:
+| 2026-11-28 | best universal |
+| --- | --- |
+| 00:14 | `canes` **465 pts, 7/7, five Deep Cuts** |
+| 06:15 | `toses` 390, zero Deep Cuts |
+| 18:08 | `panes` 235 |
 
-| day | exact token | repaired |
-| --- | --- | --- |
-| 2026-11-27 | 67% Deep Cut | 74% Deep Cut |
-| 2026-11-28 | 6% | 7% |
-| 2026-11-29 | 23% | 27% |
+| 2026-11-29 | |
+| --- | --- |
+| 00:10 | `races` 320 |
+| 09:09 | `races` 235 |
 
-An earlier version of this file claimed exact tokens win three to one on a tight
-day. That came from feeding gated **hunt logs** into the same comparison, and a
-gated hunt is a selected sample: a word only reaches a later prompt by scoring
-on an earlier one, so the words that survive to be counted are not the words you
-would have picked. Pass `--logs` only with `--logs-day`, and do not read a
-mechanism split off gated data.
+Nothing about the grader changed. An earlier version of this file, and of
+krillion-seeds.txt, explained the 11-28 collapse as the repair "tightening" and
+told you to change the shape of your candidates. That was wrong and is
+withdrawn: a fourteen-minute-old board gives five Deep Cuts to an ordinary word.
 
-What the clean numbers do say is that the *day* varies enormously -- 11-27 put
-roughly three quarters of all hits at Deep Cut, 11-28 one in fifteen. That is
-the grader, not the candidate list, and it is the single biggest term in the
-score. Measure it before deciding how much budget the day deserves.
+**So the search budget belongs in the 00:05 run and nowhere else.** A sweep that
+starts in the afternoon is grading a board whose Deep Cuts are already gone --
+11,700 requests were spent that way on 2026-11-28 and the word it was looking
+for, `canes`, had been worth 465 at midnight and 85 by the time it was graded.
 
-Tested and not better:
+- **00:05 slot:** this is the only slot that can find a six-Deep-Cut word. Spend
+  the universal budget here, immediately, before anything else.
+- **Later slots:** re-grade and bank only. Do not hunt. A later slot cannot beat
+  what midnight found, and the requests are better kept.
+- **Per-prompt answers are the exception.** Genuinely obscure answers stay rare
+  all day -- the 2026-11-29 floor was all seven prompts at Deep Cut probed at
+  15:23. If you are running late, build the floor and skip the universal.
 
-- every shape rule (CVCVs, -es, -os, five letters) -- level with the control
-- "near a known Deep Cut answer" -- level with the control
-- **cross-domain real tokens**, tried on 2026-11-29 as 66 hand-picked bridges
-  (victoria, amazon, nile, python, monitor, lincoln, ...). Best was `burton` at
-  230 points and two Deep Cuts, beaten by the nonsense stems `pikes` and `vega`
-  at four the day before. The idea was reasonable and it lost.
+Judge a word by what it was worth when it was found, and re-grade before
+publishing so the page tells a player what they would score now.
 
-So do not promise Deep Cut counts from a word-picking method. Secure the
-per-prompt floor first, which is reliable and was worth 595 with all seven at
-Deep Cut on 2026-11-29, and treat the universal as upside.
+### No way of PICKING a universal word has beaten a random control
+
+Separate from the clock, and still true: `node scripts/krillion-lab.mjs eval`
+has yet to find a ranking rule that beats a random draw from the same pool.
+Shape rules (CVCVs, -es, -os, five letters), "near a known Deep Cut answer",
+and 66 hand-picked cross-domain real tokens all came out level or worse -- the
+bridges managed `burton` at 230 and two Deep Cuts on 2026-11-29.
+
+Given the decay above, that now reads as the right answer rather than a
+failure: at midnight an ordinary word does well because *everything* does, so
+there is little for a clever rule to add. Spend the effort on being early, not
+on being clever, and read `picks seen` before believing any rule.
 
 ### Check whether a bridge can exist before hunting one
 
