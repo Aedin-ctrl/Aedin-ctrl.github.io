@@ -195,6 +195,44 @@ on p3, which went from no Deep Cut at all to thirteen.
 Run this screen on any prompt whose best is still Rare before concluding
 anything about it, and before deciding a prompt is closed.
 
+### Exact tokens beat repaired ones, and on a tight day it is three to one
+
+Measured over 2,366 scoring hits with `node scripts/krillion-lab.mjs mechanism`:
+
+| day | input matched a token outright | input was repaired |
+| --- | --- | --- |
+| 2026-11-27 | 67% reached Deep Cut | 74% reached Deep Cut |
+| 2026-11-28 | **59% reached Deep Cut** | **19% reached Deep Cut** |
+
+On 11-27 the repair itself landed on Deep Cuts, so any plausible stem worked and
+the choice of word was not what was doing the work. On 11-28 the repair started
+resolving a fuzzy input onto the *common* answer instead, and from then on only
+inputs that were already a real token of a real answer reached Deep Cut.
+
+So the universal candidate you want is **a real word that is genuinely a token in
+several of today's answer sets**, not a stem hoping to be repaired. The two best
+words of 11-28 were both of that kind: `vega` matched Vega avocado, La Vega, Vega
+Jane and Vega outright, and `pikes` matched Pike, Barnabas Pike, Martin Pike and
+Pitrikaraka. Every one of 5,291 nonsense stems swept that day failed.
+
+Run `mechanism` early. If repaired beats exact, it is a loose day and stems are
+worth sweeping. If exact beats repaired, stop sweeping stems entirely and spend
+the budget on cross-domain real tokens -- a name that is at once a place, a
+surname, a brand and a species is the only thing that reaches several prompts.
+
+### Do not trust a shape strategy that has not beaten a random control
+
+`node scripts/krillion-lab.mjs eval` ranks every strategy against a random draw
+from the same pool. On 2026-11-28 **every** shape rule -- CVCVs, -es, -os, five
+letters -- came out no better than random, and so did the obvious smart one,
+"near a known Deep Cut answer". The 11-27 numbers that looked like proof of a
+shape were the grader being loose, not the shape being right.
+
+The bench is also where the strategy bug was found: with 0/1 scores, hundreds of
+words tie, and sorting a best-first corpus made every rule look like it beat the
+control. Ties are broken at random now. Re-run `eval` before believing any new
+rule, and read `picks seen` -- a rule judged on four words has not been tested.
+
 ### Sweep both shapes; the one that pays changes daily
 
 Every universal that has ever scored is **CVCVs** -- consonant, vowel,

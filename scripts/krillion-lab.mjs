@@ -1,0 +1,296 @@
+#!/usr/bin/env node
+// Offline bench for Krillion candidate-picking strategies. No network: it
+// replays inputs already graded in docs/krillion/days/ and asks which way of
+// ranking candidates puts the deep cuts on top.
+//
+//   node scripts/krillion-lab.mjs eval [--logs DIR]      score every strategy against a random control
+//   node scripts/krillion-lab.mjs mechanism [--logs DIR] exact-token hits vs repaired hits
+//   node scripts/krillion-lab.mjs rank FILE [--day D] rank a candidate file by the best strategy
+//   node scripts/krillion-lab.mjs selfcheck           fixtures, no files read
+//
+// What this can and cannot settle. It only scores words the grader has already
+// graded, so a strategy is measured on the slice of its picks that happen to be
+// in the corpus -- it ranks known words, it cannot prove an unseen word is good.
+// Read `picks seen` on every row: a strategy judged on four words has not been
+// tested. The random control is drawn from the same pool so both carry the same
+// bias, and `nearDeepCut` is scored leave-one-out, with the scored word's own
+// results removed from the vocabulary first, or it would be reading its answer.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DAYS = join(ROOT, 'docs/krillion/days');
+const DEEPCUT = 85;
+
+function die(m){ console.error('error: ' + m); process.exit(1); }
+
+export function editDistance(a, b){
+  if(a === b) return 0;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for(let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for(let j = 1; j <= b.length; j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+// "Lin (Shantaram)" -> ["lin","shantaram"]. Answers are mostly proper nouns and
+// the repair matches a token, not the whole string: "lanes" reached "Gordon Lane".
+export function tokens(answer){
+  return String(answer || '').toLowerCase().split(/[^a-z]+/).filter(t => t.length >= 3);
+}
+
+// One row per (day, input): what it scored on each prompt it was graded on.
+export function loadCorpus(logsDir){
+  const rows = new Map();
+  const key = (d, w) => d + '\u0000' + w;
+  if(!existsSync(DAYS)) die(`no day files at ${DAYS}`);
+  const days = [];
+  for(const f of readdirSync(DAYS).filter(f => f.endsWith('.json'))){
+    const day = JSON.parse(readFileSync(join(DAYS, f), 'utf8'));
+    days.push(day);
+    for(const p of day.prompts || []){
+      for(const t of p.tried || []){
+        if(!t.input) continue;                     // files written before inputs were kept
+        const k = key(day.date, t.input);
+        if(!rows.has(k)) rows.set(k, { day: day.date, word: t.input, scores: {}, answers: {} });
+        rows.get(k).scores[p.id] = t.accepted ? (t.score || 0) : 0;
+        rows.get(k).answers[p.id] = t.accepted ? t.answer : null;
+      }
+    }
+  }
+  if(logsDir && existsSync(logsDir)){
+    for(const f of readdirSync(logsDir).filter(f => f.endsWith('.log'))){
+      for(const line of readFileSync(join(logsDir, f), 'utf8').split('\n')){
+        const m = line.match(/^(\d)\/7\s+(\d+)pts\s+(\S+)\s+(.*)$/);
+        if(!m) continue;
+        // A hunt log has no date of its own; it belongs to whichever day it ran on,
+        // and the only day it can be is one whose prompt ids it names.
+        const day = days.map(d => d.date).sort().pop();
+        const k = key(day, m[3]);
+        if(!rows.has(k)) rows.set(k, { day, word: m[3], scores: {}, answers: {} });
+        for(const h of m[4].matchAll(/(p\d):(\d+)\(([^)]*)\)/g)){
+          rows.get(k).scores[h[1]] = Number(h[2]);
+          rows.get(k).answers[h[1]] = h[3];
+        }
+      }
+    }
+  }
+  return [...rows.values()].map(r => ({ ...r, deepcuts: Object.values(r.scores).filter(s => s >= DEEPCUT).length }));
+}
+
+// The deep-cut vocabulary of a day: prompt id -> set of tokens of its 85+ answers.
+// `exclude` drops one word's own contributions so a word cannot be ranked by
+// the very answers it produced.
+export function deepCutVocab(rows, day, exclude){
+  const vocab = {};
+  for(const r of rows){
+    if(r.day !== day) continue;
+    if(exclude !== undefined && r.word === exclude) continue;
+    for(const [pid, s] of Object.entries(r.scores)){
+      if(s < DEEPCUT) continue;
+      (vocab[pid] ??= new Set());
+      for(const t of tokens(r.answers[pid])) vocab[pid].add(t);
+    }
+  }
+  return vocab;
+}
+
+const VOWELS = new Set([...'aeiou']);
+const isCVCVs = w => /^[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz][aeiou]s$/.test(w);
+
+export const STRATEGIES = {
+  // The control. Everything below has to beat this to have earned any budget.
+  random: () => () => Math.random(),
+  cvcvs: () => w => (isCVCVs(w) ? 1 : 0),
+  endsEs: () => w => (w.endsWith('es') ? 1 : 0),
+  endsOs: () => w => (w.endsWith('os') ? 1 : 0),
+  fiveLetters: () => w => (w.length === 5 ? 1 : 0),
+  // The proposal: a word is worth testing when it is one edit from a token of a
+  // KNOWN deep-cut answer in many prompts at once, and that is the only thing
+  // that can put it on a deep cut rather than a common answer.
+  nearDeepCut: (rows, day) => w => {
+    const vocab = deepCutVocab(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(vocab)){
+      for(const t of set){ if(editDistance(w, t) <= 1){ n++; break; } }
+    }
+    return n;
+  },
+  // Same idea at distance 2, to see whether the repair reaches further than a letter.
+  nearDeepCut2: (rows, day) => w => {
+    const vocab = deepCutVocab(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(vocab)){
+      for(const t of set){ if(editDistance(w, t) <= 2){ n++; break; } }
+    }
+    return n;
+  },
+};
+
+// Ties are broken at random and the whole measurement is averaged, because a
+// 0/1 strategy leaves hundreds of words tied and the corpus is stored best-first:
+// an order-stable sort would score the list's own ordering, not the strategy.
+// Did the input match a token of the answer outright, or did the grader repair
+// it onto something else? Plural either way: "lanes" IS the token in "Gordon Lane".
+export function matchKind(word, answer){
+  if(!answer) return null;
+  const lw = String(word).toLowerCase(), bare = lw.replace(/s$/, '');
+  return tokens(answer).some(t => t === lw || t === bare || t.replace(/s$/, '') === bare) ? 'exact' : 'repaired';
+}
+
+// The one comparison that explains which days the universal trick works on.
+function mechanism(logsDir){
+  const rows = loadCorpus(logsDir);
+  console.log('of the scoring hits on each day, what share reached Deep Cut:\n');
+  for(const day of [...new Set(rows.map(r => r.day))].sort()){
+    const tally = { exact:{n:0,dc:0}, repaired:{n:0,dc:0} };
+    for(const r of rows.filter(r => r.day === day)){
+      for(const [pid, s] of Object.entries(r.scores)){
+        if(!s) continue;
+        const k = matchKind(r.word, r.answers[pid]);
+        if(!k) continue;
+        tally[k].n++; if(s >= DEEPCUT) tally[k].dc++;
+      }
+    }
+    const pct = b => b.n ? (100 * b.dc / b.n).toFixed(0) + '%' : '  -';
+    console.log(`  ${day}   exact-token ${String(tally.exact.n).padStart(4)} hits -> ${pct(tally.exact).padStart(4)} deep cut` +
+                `    repaired ${String(tally.repaired.n).padStart(4)} hits -> ${pct(tally.repaired).padStart(4)} deep cut`);
+  }
+  console.log('\nA day where repaired beats exact is a loose-repair day and any stem will do.');
+  console.log('A day where exact beats repaired badly is a tight day: only real tokens score.');
+}
+
+function meanTopK(rows, scoreFn, k, trials = 1){
+  let total = 0;
+  // Score once per word: the function is deterministic, and nearDeepCut rebuilds
+  // a vocabulary on every call, which is minutes of work if a trial repeats it.
+  const cache = new Map();
+  for(const r of rows) if(!cache.has(r.word)) cache.set(r.word, scoreFn(r.word));
+  for(let t = 0; t < trials; t++){
+    const scored = rows.map(r => ({ r, s: cache.get(r.word), j: Math.random() }));
+    scored.sort((a, b) => (b.s - a.s) || (a.j - b.j));
+    const top = scored.slice(0, k);
+    total += top.reduce((acc, x) => acc + x.r.deepcuts, 0) / (top.length || 1);
+  }
+  return total / trials;
+}
+
+function evaluate(logsDir){
+  const rows = loadCorpus(logsDir);
+  const days = [...new Set(rows.map(r => r.day))].sort();
+  const K = 20, TRIALS = 400;
+  console.log(`corpus ${rows.length} graded inputs over ${days.length} days; top-K = ${K}\n`);
+  for(const day of days){
+    const dayRows = rows.filter(r => r.day === day);
+    if(dayRows.length < K) { console.log(`${day}: only ${dayRows.length} rows, skipped\n`); continue; }
+    // Null: the same measurement under random ranking, so a strategy is read
+    // against what the pool hands out for free rather than against zero.
+    const nulls = Array.from({length: TRIALS}, () => meanTopK(dayRows, () => Math.random(), K)).sort((a, b) => a - b);
+    const nullMean = nulls.reduce((a, b) => a + b, 0) / TRIALS;
+    const p95 = nulls[Math.floor(TRIALS * 0.95)];
+    console.log(`${day}  (${dayRows.length} rows)   random control ${nullMean.toFixed(2)} deep cuts, 95th pct ${p95.toFixed(2)}`);
+    for(const [name, make] of Object.entries(STRATEGIES)){
+      if(name === 'random') continue;
+      const fn = make(rows, day);
+      const scored = dayRows.map(r => ({ r, s: fn(r.word) }));
+      const seen = scored.filter(x => x.s > 0).length;
+      const m = meanTopK(dayRows, fn, K, TRIALS);
+      const verdict = m > p95 ? 'BEATS control' : 'no better than random';
+      console.log(`   ${name.padEnd(13)} ${m.toFixed(2)} deep cuts in top ${K}   picks seen ${String(seen).padStart(4)}   ${verdict}`);
+    }
+    console.log('');
+  }
+}
+
+function rank(file, day, logsDir){
+  const rows = loadCorpus(logsDir);
+  const d = day || [...new Set(rows.map(r => r.day))].sort().pop();
+  const fn = STRATEGIES.nearDeepCut(rows, d);
+  const words = readFileSync(file, 'utf8').split('\n').map(s => s.trim()).filter(s => s && s.split(/\s+/).length <= 2);
+  const scored = words.map(w => ({ w, s: fn(w) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  console.log(`ranked against ${d}: ${scored.length} of ${words.length} candidates reach a known deep cut`);
+  for(const x of scored.slice(0, 60)) console.log(`  ${String(x.s)} prompts  ${x.w}`);
+}
+
+function selfcheck(){
+  let n = 0;
+  const ok = (cond, what) => { n++; if(!cond) die(`selfcheck failed: ${what}`); };
+
+  ok(editDistance('lane', 'lanes') === 1, 'insert is one edit');
+  ok(editDistance('lines', 'lins') === 1, 'delete is one edit');
+  ok(editDistance('pike', 'poke') === 1, 'substitute is one edit');
+  ok(editDistance('abc', 'abc') === 0, 'identity is zero');
+  ok(editDistance('', 'abc') === 3, 'empty to three');
+  ok(editDistance('ioses', 'io') === 3, 'far pairs are far');
+
+  ok(JSON.stringify(tokens('Lin (Shantaram)')) === '["lin","shantaram"]', 'tokens split punctuation');
+  ok(JSON.stringify(tokens('Gordon Lane')) === '["gordon","lane"]', 'tokens split spaces');
+  ok(tokens('Io').length === 0, 'two-letter tokens dropped');
+  ok(tokens(null).length === 0, 'null answer is no tokens');
+
+  const rows = [
+    { day:'d1', word:'alpha', scores:{p1:85}, answers:{p1:'Mongoose'}, deepcuts:1 },
+    { day:'d1', word:'beta',  scores:{p1:85, p2:85}, answers:{p1:'Zebra', p2:'Quark'}, deepcuts:2 },
+    { day:'d2', word:'gamma', scores:{p1:85}, answers:{p1:'Other'}, deepcuts:1 },
+    { day:'d1', word:'delta', scores:{p3:60}, answers:{p3:'Sixtyish'}, deepcuts:0 },
+  ];
+  const v = deepCutVocab(rows, 'd1');
+  ok(v.p1.has('mongoose') && v.p1.has('zebra'), 'vocab collects same-day deep cuts');
+  ok(!v.p1.has('other'), 'vocab is per day');
+  ok(v.p2.has('quark'), 'vocab keeps every prompt');
+  // Pins the tier: Rare is not a deep cut, so a 60 answer must not enter the
+  // vocabulary and must not count towards any strategy's score.
+  ok(!v.p3, 'a 60 answer is not deep-cut vocabulary');
+  ok(DEEPCUT === 85, 'deep cut is 85, not Rare');
+  ok(STRATEGIES.nearDeepCut(rows, 'd1')('sixtyish') === 0, 'a word near a Rare answer scores nothing');
+  const vx = deepCutVocab(rows, 'd1', 'beta');
+  ok(!vx.p1.has('zebra') && !vx.p2, 'leave-one-out removes that word\'s own answers');
+  ok(vx.p1.has('mongoose'), 'leave-one-out keeps the others');
+
+  // A word scores only via OTHER words' answers: "zebrr" is one edit from Zebra,
+  // which beta found, so it reads 1 -- but beta itself must not read its own.
+  const near = STRATEGIES.nearDeepCut(rows, 'd1');
+  ok(near('zebrr') === 1, 'near a known deep-cut token counts');
+  ok(near('qqqqq') === 0, 'far from everything counts nothing');
+  ok(near('beta') === 0, 'a word cannot score off its own answers');
+
+  // Planted signal: the ranker must find it, and must not find one that is absent.
+  const planted = [];
+  for(let i = 0; i < 40; i++) planted.push({ day:'s', word:'junk' + i, scores:{p1:10}, answers:{p1:'Common'}, deepcuts:0 });
+  planted.push({ day:'s', word:'sharp', scores:{p1:85,p2:85,p3:85}, answers:{p1:'Sharpe',p2:'Sharq',p3:'Shark'}, deepcuts:3 });
+  planted.push({ day:'s', word:'shart', scores:{p1:85,p2:85}, answers:{p1:'Sharpe',p2:'Sharq'}, deepcuts:2 });
+  const pf = STRATEGIES.nearDeepCut(planted, 's');
+  ok(pf('shark') >= 2, 'planted multi-prompt signal is visible to the ranker');
+  ok(pf('junk3') === 0, 'noise words score nothing');
+  ok(meanTopK(planted, pf, 2, 200) > meanTopK(planted, () => 0, 2, 200), 'ranking beats a flat score on planted data');
+
+  ok(matchKind('lanes', 'Gordon Lane') === 'exact', 'plural input matches singular token');
+  ok(matchKind('lane', 'Gordon Lanes') === 'exact', 'singular input matches plural token');
+  ok(matchKind('toses', 'Soursop') === 'repaired', 'a leap is a repair, not a match');
+  ok(matchKind('vega', 'La Vega') === 'exact', 'exact token inside a longer answer');
+  ok(matchKind('x', null) === null, 'no answer is no verdict');
+
+  ok(isCVCVs('bonos') && isCVCVs('pikes') && isCVCVs('vega') === false, 'cvcvs shape test');
+  ok(STRATEGIES.endsOs()('bonos') === 1 && STRATEGIES.endsOs()('pikes') === 0, 'endsOs');
+  ok(STRATEGIES.fiveLetters()('pikes') === 1 && STRATEGIES.fiveLetters()('vega') === 0, 'fiveLetters');
+
+  console.log(`lab selfcheck: ${n} checks ok`);
+}
+
+// Only run the CLI when this file IS the command; otherwise importing it to
+// reuse loadCorpus() runs the parser and exits.
+if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
+  const [cmd, ...rest] = process.argv.slice(2);
+  const logsFlag = (() => { const i = rest.indexOf('--logs'); return i < 0 ? null : rest[i + 1]; })();
+  const dayFlag = (() => { const i = rest.indexOf('--day'); return i < 0 ? null : rest[i + 1]; })();
+  if(cmd === 'eval') evaluate(logsFlag);
+  else if(cmd === 'mechanism') mechanism(logsFlag);
+  else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag);
+  else if(cmd === 'selfcheck') selfcheck();
+  else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
+}
