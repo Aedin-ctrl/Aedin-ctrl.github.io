@@ -195,30 +195,56 @@ on p3, which went from no Deep Cut at all to thirteen.
 Run this screen on any prompt whose best is still Rare before concluding
 anything about it, and before deciding a prompt is closed.
 
-### Exact tokens beat repaired ones, and on a tight day it is three to one
+### No way of picking a universal word has beaten a random control yet
 
-Measured over 2,366 scoring hits with `node scripts/krillion-lab.mjs mechanism`:
+This is the honest state of it, and it is worth more than a rule that sounds good.
 
-| day | input matched a token outright | input was repaired |
+`node scripts/krillion-lab.mjs mechanism` compares hits where the input was
+already a token of the answer against hits the grader repaired. On day files
+alone -- a full probe, every candidate graded on every prompt -- there is no
+difference on any day measured:
+
+| day | exact token | repaired |
 | --- | --- | --- |
-| 2026-11-27 | 67% reached Deep Cut | 74% reached Deep Cut |
-| 2026-11-28 | **59% reached Deep Cut** | **19% reached Deep Cut** |
+| 2026-11-27 | 67% Deep Cut | 74% Deep Cut |
+| 2026-11-28 | 6% | 7% |
+| 2026-11-29 | 23% | 27% |
 
-On 11-27 the repair itself landed on Deep Cuts, so any plausible stem worked and
-the choice of word was not what was doing the work. On 11-28 the repair started
-resolving a fuzzy input onto the *common* answer instead, and from then on only
-inputs that were already a real token of a real answer reached Deep Cut.
+An earlier version of this file claimed exact tokens win three to one on a tight
+day. That came from feeding gated **hunt logs** into the same comparison, and a
+gated hunt is a selected sample: a word only reaches a later prompt by scoring
+on an earlier one, so the words that survive to be counted are not the words you
+would have picked. Pass `--logs` only with `--logs-day`, and do not read a
+mechanism split off gated data.
 
-So the universal candidate you want is **a real word that is genuinely a token in
-several of today's answer sets**, not a stem hoping to be repaired. The two best
-words of 11-28 were both of that kind: `vega` matched Vega avocado, La Vega, Vega
-Jane and Vega outright, and `pikes` matched Pike, Barnabas Pike, Martin Pike and
-Pitrikaraka. Every one of 5,291 nonsense stems swept that day failed.
+What the clean numbers do say is that the *day* varies enormously -- 11-27 put
+roughly three quarters of all hits at Deep Cut, 11-28 one in fifteen. That is
+the grader, not the candidate list, and it is the single biggest term in the
+score. Measure it before deciding how much budget the day deserves.
 
-Run `mechanism` early. If repaired beats exact, it is a loose day and stems are
-worth sweeping. If exact beats repaired, stop sweeping stems entirely and spend
-the budget on cross-domain real tokens -- a name that is at once a place, a
-surname, a brand and a species is the only thing that reaches several prompts.
+Tested and not better:
+
+- every shape rule (CVCVs, -es, -os, five letters) -- level with the control
+- "near a known Deep Cut answer" -- level with the control
+- **cross-domain real tokens**, tried on 2026-11-29 as 66 hand-picked bridges
+  (victoria, amazon, nile, python, monitor, lincoln, ...). Best was `burton` at
+  230 points and two Deep Cuts, beaten by the nonsense stems `pikes` and `vega`
+  at four the day before. The idea was reasonable and it lost.
+
+So do not promise Deep Cut counts from a word-picking method. Secure the
+per-prompt floor first, which is reliable and was worth 595 with all seven at
+Deep Cut on 2026-11-29, and treat the universal as upside.
+
+### Check whether a bridge can exist before hunting one
+
+Before spending anything on a universal, tokenise the Deep Cut answers you
+already have and count the tokens appearing in more than one prompt's set. On
+2026-11-29 exactly one did (`sea`), because the day's domains were reptiles,
+film series, donatable organs, clothing shops, international waters, gadgets and
+banknote people -- nothing is a species and a shop and a lake at once.
+
+A day with no overlapping tokens cannot produce a six-prompt word no matter how
+many candidates you grade. Say so and keep the budget.
 
 ### Do not trust a shape strategy that has not beaten a random control
 

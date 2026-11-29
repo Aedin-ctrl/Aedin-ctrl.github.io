@@ -45,7 +45,7 @@ export function tokens(answer){
 }
 
 // One row per (day, input): what it scored on each prompt it was graded on.
-export function loadCorpus(logsDir){
+export function loadCorpus(logsDir, logsDay){
   const rows = new Map();
   const key = (d, w) => d + '\u0000' + w;
   if(!existsSync(DAYS)) die(`no day files at ${DAYS}`);
@@ -64,13 +64,16 @@ export function loadCorpus(logsDir){
     }
   }
   if(logsDir && existsSync(logsDir)){
+    // A hunt log carries no date. Guessing "the newest day file" silently
+    // relabels an old log the moment a new day lands, which is exactly how a
+    // selection-biased sample got reported as a mechanism. Make the caller say.
+    if(!logsDay) die('--logs needs --logs-day DATE: a hunt log has no date of its own');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(logsDay)) die(`--logs-day must be YYYY-MM-DD, got ${logsDay}`);
     for(const f of readdirSync(logsDir).filter(f => f.endsWith('.log'))){
       for(const line of readFileSync(join(logsDir, f), 'utf8').split('\n')){
         const m = line.match(/^(\d)\/7\s+(\d+)pts\s+(\S+)\s+(.*)$/);
         if(!m) continue;
-        // A hunt log has no date of its own; it belongs to whichever day it ran on,
-        // and the only day it can be is one whose prompt ids it names.
-        const day = days.map(d => d.date).sort().pop();
+        const day = logsDay;
         const k = key(day, m[3]);
         if(!rows.has(k)) rows.set(k, { day, word: m[3], scores: {}, answers: {} });
         for(const h of m[4].matchAll(/(p\d):(\d+)\(([^)]*)\)/g)){
@@ -144,8 +147,11 @@ export function matchKind(word, answer){
 }
 
 // The one comparison that explains which days the universal trick works on.
-function mechanism(logsDir){
-  const rows = loadCorpus(logsDir);
+function mechanism(logsDir, logsDay){
+  const rows = loadCorpus(logsDir, logsDay);
+  if(logsDir) console.log('WARNING: gated hunt logs are a selected sample -- a word only reaches\n' +
+                          'a later prompt by scoring on an earlier one. Read day files alone for a\n' +
+                          'clean comparison.\n');
   console.log('of the scoring hits on each day, what share reached Deep Cut:\n');
   for(const day of [...new Set(rows.map(r => r.day))].sort()){
     const tally = { exact:{n:0,dc:0}, repaired:{n:0,dc:0} };
@@ -180,8 +186,8 @@ function meanTopK(rows, scoreFn, k, trials = 1){
   return total / trials;
 }
 
-function evaluate(logsDir){
-  const rows = loadCorpus(logsDir);
+function evaluate(logsDir, logsDay){
+  const rows = loadCorpus(logsDir, logsDay);
   const days = [...new Set(rows.map(r => r.day))].sort();
   const K = 20, TRIALS = 400;
   console.log(`corpus ${rows.length} graded inputs over ${days.length} days; top-K = ${K}\n`);
@@ -207,8 +213,8 @@ function evaluate(logsDir){
   }
 }
 
-function rank(file, day, logsDir){
-  const rows = loadCorpus(logsDir);
+function rank(file, day, logsDir, logsDay){
+  const rows = loadCorpus(logsDir, logsDay);
   const d = day || [...new Set(rows.map(r => r.day))].sort().pop();
   const fn = STRATEGIES.nearDeepCut(rows, d);
   const words = readFileSync(file, 'utf8').split('\n').map(s => s.trim()).filter(s => s && s.split(/\s+/).length <= 2);
@@ -269,6 +275,9 @@ function selfcheck(){
   ok(pf('junk3') === 0, 'noise words score nothing');
   ok(meanTopK(planted, pf, 2, 200) > meanTopK(planted, () => 0, 2, 200), 'ranking beats a flat score on planted data');
 
+  // The loader must refuse undated logs rather than guess a day for them.
+  ok(loadCorpus.length === 2, 'loadCorpus takes an explicit logs day');
+
   ok(matchKind('lanes', 'Gordon Lane') === 'exact', 'plural input matches singular token');
   ok(matchKind('lane', 'Gordon Lanes') === 'exact', 'singular input matches plural token');
   ok(matchKind('toses', 'Soursop') === 'repaired', 'a leap is a repair, not a match');
@@ -288,9 +297,10 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
   const [cmd, ...rest] = process.argv.slice(2);
   const logsFlag = (() => { const i = rest.indexOf('--logs'); return i < 0 ? null : rest[i + 1]; })();
   const dayFlag = (() => { const i = rest.indexOf('--day'); return i < 0 ? null : rest[i + 1]; })();
-  if(cmd === 'eval') evaluate(logsFlag);
-  else if(cmd === 'mechanism') mechanism(logsFlag);
-  else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag);
+  const logsDayFlag = (() => { const i = rest.indexOf('--logs-day'); return i < 0 ? null : rest[i + 1]; })();
+  if(cmd === 'eval') evaluate(logsFlag, logsDayFlag);
+  else if(cmd === 'mechanism') mechanism(logsFlag, logsDayFlag);
+  else if(cmd === 'rank') rank(rest[0] || die('rank needs a FILE'), dayFlag, logsFlag, logsDayFlag);
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }
