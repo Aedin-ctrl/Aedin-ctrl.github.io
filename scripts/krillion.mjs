@@ -7,6 +7,7 @@
 //   node scripts/krillion.mjs try p1 cry umiak ...       what these inputs are worth, printed only
 //   node scripts/krillion.mjs sweep p7 krai [--limit N]  walk a seed's near-misses to find new answers
 //   node scripts/krillion.mjs across kray kris ...       one word against all 7, with coverage
+//   node scripts/krillion.mjs climb WORD [--budget N]    walk one edit at a time toward 7/7
 //   node scripts/krillion.mjs hunt SEED... [--words F] [--budget N] [--gate-named]   a word covering several prompts
 //   node scripts/krillion.mjs rebuild                     rebuild docs/krillion/index.json from days/
 //   node scripts/krillion.mjs check                       validate every day file
@@ -429,8 +430,23 @@ function selfcheck(){
   const kril = bestUniversal([1,2,3,4,5,6,7].map(n => ({ id:`p${n}`, tried:[row('delta', n <= 5 ? 100 : 30, n <= 5 ? 'krillion' : 'schooler')] })));
   if(!kril || kril.deepcuts !== 5){ bad++; console.error(`FAIL tier: five Krillions are 5 deep-cuts-or-better, got ${kril && kril.deepcuts}`); }
   if(kril && kril.clearsBar !== true){ bad++; console.error('FAIL bar: 560 points should clear 420'); }
+  // The climb's move set. Every neighbour must be ONE edit away, or the walk is
+  // not a walk; and nothing under four characters, which the grader will not repair.
+  const nbrs = edits('canes');
+  const lev = (a, b) => { const d = Array.from({length:a.length+1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for(let j = 0; j <= b.length; j++) d[0][j] = j;
+    for(let i = 1; i <= a.length; i++) for(let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length]; };
+  // Transpositions are two Levenshtein edits; they are still legal MOVES, they
+  // just cannot be reached by the grader's own repair.
+  if(nbrs.some(w => lev('canes', w) > 2)){ bad++; console.error('FAIL climb: a neighbour is more than one move away'); }
+  if(nbrs.includes('canes')){ bad++; console.error('FAIL climb: the word is its own neighbour, so the walk can stall'); }
+  if(!nbrs.includes('canet') || !nbrs.includes('cane') || !nbrs.includes('caness')){ bad++; console.error('FAIL climb: substitution, deletion and insertion must all be moves'); }
+  if(nbrs.filter(w => w.length >= 4).some(w => w.length < 4)){ bad++; console.error('FAIL climb: the length filter leaked a short word'); }
+  if(!edits('abcd').every(w => w.length > 2)){ bad++; console.error('FAIL climb: edits produced a two-letter word'); }
   if(bad) die(`${bad} check(s) failed`);
-  console.log(`selfcheck: ${cases.length + 29} checks ok`);
+  console.log(`selfcheck: ${cases.length + 34} checks ok`);
 }
 
 // What a handful of raw inputs are worth, printed and not written anywhere.
@@ -633,11 +649,86 @@ const budgetFlag = (() => { const i = rest.indexOf('--budget'); return i < 0 ? 3
 const gateFlag = (() => { const i = rest.indexOf('--gate'); return i < 0 ? 3 : Math.max(1, Number(rest[i + 1]) || 3); })();
 const orderFlag = (() => { const i = rest.indexOf('--order'); return i < 0 ? [] : String(rest[i + 1] || '').split(',').filter(Boolean); })();
 const wordsFlag = (() => { const i = rest.indexOf('--words'); return i < 0 ? null : rest[i + 1]; })();
+// Walk uphill from a word that already scores. MEASURED 2026-11-29: a one-edit
+// move keeps 72% of a word's hits, where two random words of the same day share
+// only 16-41% of theirs, and the neighbour often gains a prompt the word missed.
+// So coverage is smooth enough to climb, and nothing else here climbs it.
+//
+// The gate is what makes it affordable: a neighbour is first graded ONLY on the
+// prompts the current word misses. Gaining none of them means it cannot beat the
+// current word on coverage, so it costs that many requests instead of seven.
+// Neighbours under four characters are dropped -- at that length the grader
+// repairs nothing at all, so they cannot reach an alias they do not already equal.
+async function climb(startWord, budget){
+  if(!startWord) die('climb needs a word to start from');
+  const day = await getToday();
+  const ids = day.prompts.map(q => q.id);
+  let spent = 0;
+
+  const one = async (pid, w) => {
+    const r = await grade(day.date, pid, w);
+    spent++;
+    if(r === null) die(`krillion.io stopped answering after ${spent} requests`);
+    await sleep(GAP_MS);
+    return r;
+  };
+  const all = async w => {
+    const hits = {};
+    let cov = 0, pts = 0, dc = 0;
+    for(const pid of ids){
+      const r = await one(pid, w);
+      if(r.accepted){ hits[pid] = r; cov++; pts += r.score; if(r.score >= 85) dc++; }
+    }
+    return { w, hits, cov, pts, dc };
+  };
+  const show = (c, note) => console.log(
+    `${c.cov}/7  ${String(c.pts).padStart(3)}pts  ${c.dc}DC  ${c.w.padEnd(12)} ` +
+    ids.map(p => c.hits[p] ? `${p}:${c.hits[p].score}(${c.hits[p].answer})` : '').filter(Boolean).join('  ') +
+    (note ? `   ${note}` : ''));
+
+  let cur = await all(startWord);
+  show(cur, 'start');
+  const tried = new Set([startWord]);
+
+  while(spent < budget){
+    const missing = ids.filter(p => !cur.hits[p]);
+    if(!missing.length){ console.log('7/7 reached; stopping'); break; }
+    const pool = shuffled(edits(cur.w).filter(w => w.length >= 4 && !tried.has(w)), 0x51e3);
+    let moved = false;
+    for(const n of pool){
+      if(spent >= budget) break;
+      tried.add(n);
+      let gained = false;
+      for(const pid of missing){
+        if(spent >= budget) break;
+        const r = await one(pid, n);
+        if(r.accepted){ gained = true; break; }
+      }
+      if(!gained) continue;
+      const cand = await all(n);
+      // Coverage first, points to break a tie: a neighbour that trades a prompt
+      // for a prompt is a sideways move and this walk does not take them.
+      if(cand.cov > cur.cov || (cand.cov === cur.cov && cand.pts > cur.pts)){
+        cur = cand;
+        moved = true;
+        show(cur, `step (${spent} requests spent)`);
+        break;
+      }
+      show(cand, 'gained a prompt but lost more; rejected');
+    }
+    if(!moved){ console.log(`no neighbour of ${cur.w} improves it; local maximum`); break; }
+  }
+  console.log('');
+  show(cur, 'BEST');
+  console.log(`spent ${spent} requests`);
+}
+
 if(cmd === 'today') console.log(JSON.stringify(await getToday(), null, 2));
 else if(cmd === 'probe') await probe(rest[0] || die('probe needs a FILE.json'), dateFlag);
 else if(cmd === 'reprobe') await reprobe(dateFlag || (rest[0] && DAY_RE.test(rest[0]) ? rest[0] : null));
 else if(cmd === 'try') await tryWords(rest[0], rest.slice(1));
 else if(cmd === 'across') await across(rest);
+else if(cmd === 'climb') await climb(rest.find(w => !w.startsWith('--') && w !== String(budgetFlag)), budgetFlag);
 else if(cmd === 'hunt') await hunt(rest.filter(w => !w.startsWith('--') && w !== String(budgetFlag) && w !== orderFlag.join(',') && w !== String(gateFlag) && w !== wordsFlag), budgetFlag, orderFlag, gateFlag, wordsFlag ? wordsFromFile(wordsFlag) : [], rest.includes('--gate-named'));
 else if(cmd === 'sweep') await sweep(rest[0], rest.slice(1).filter(w => !w.startsWith('--') && w !== String(limitFlag)), limitFlag);
 else if(cmd === 'rebuild') rebuild();

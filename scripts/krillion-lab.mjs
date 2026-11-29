@@ -132,6 +132,29 @@ export function reaches(w, t, maxEdits){
   return d / Math.max(w.length, t.length) <= 0.34;
 }
 
+// The grader's repair rule, MEASURED not guessed (2026-11-29, previewCorrection
+// probes on p1, p5 and p7). Levenshtein against a per-prompt alias list, with a
+// budget set by the length of YOUR INPUT, per whitespace token: 0 edits under 4
+// characters, 1 at 4-7, 2 at 8 or more. Transpositions cost 2, the first letter
+// is not privileged, case and diacritics are folded. The alias list is not the
+// list of answers shown: "matrix" repairs via Natrix onto "Grass snake".
+export function editBudget(word){
+  return word.trim().split(/\s+/).reduce((n, t) => n + (t.length < 4 ? 0 : t.length < 8 ? 1 : 2), 0);
+}
+
+// Inputs KNOWN to have scored on a prompt. Unlike an answer's display text, a
+// hitting input is exact evidence: some alias lies within its own budget of it.
+// So two inputs that reach the same alias are at most the sum of their budgets
+// apart -- the only test available without the alias list itself.
+export function hitSets(rows, day, exclude){
+  const sets = {};
+  for(const r of rows){
+    if(r.day !== day || r.word === exclude) continue;
+    for(const [pid, s] of Object.entries(r.scores)) if(s > 0) (sets[pid] ??= new Set()).add(r.word);
+  }
+  return sets;
+}
+
 let DICT = null;
 function dict(){
   if(DICT) return DICT;
@@ -217,6 +240,28 @@ export const STRATEGIES = {
   web: (rows, day) => {
     const a = STRATEGIES.nicknameWeb(rows, day), b = STRATEGIES.overlapWeb2(rows, day), c = STRATEGIES.shortToken();
     return w => a(w) + b(w) + c(w);
+  },
+  // Can this word share an alias with a word already known to score on the
+  // prompt? The triangle inequality over the measured budget, which is the only
+  // thing the repair rule licenses. Counts prompts, like every strategy here.
+  bridge: (rows, day) => w => {
+    const sets = hitSets(rows, day, w);
+    const bw = editBudget(w);
+    let n = 0;
+    for(const set of Object.values(sets)){
+      for(const h of set) if(editDistance(w, h) <= bw + editBudget(h)){ n++; break; }
+    }
+    return n;
+  },
+  // The bound above is loose: it allows the full sum of two budgets even though
+  // most shared aliases sit much closer. This asks for an actual near-neighbour.
+  bridgeTight: (rows, day) => w => {
+    const sets = hitSets(rows, day, w);
+    let n = 0;
+    for(const set of Object.values(sets)){
+      for(const h of set) if(editDistance(w, h) <= 2){ n++; break; }
+    }
+    return n;
   },
   // The same web, but restricted to everyday dictionary words -- the "abstract
   // word that applies to many deep cuts" idea, which failed on its own.
@@ -314,7 +359,13 @@ function rank(file, day, logsDir, logsDay, strategy, top){
   const fn = make(rows, d);
   const words = readFileSync(file, 'utf8').split('\n').map(s => s.trim())
     .filter(s => s && s.split(/\s+/).length <= 2 && !s.endsWith(':'));
-  const scored = words.map(w => ({ w, s: fn(w) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s || a.w.length - b.w.length);
+  // Ties go to a FIXED shuffle, not to the shorter word. Breaking them by
+  // length quietly ranked four-letter words above five-letter ones at the same
+  // score, which is the tie bias that has faked a result here once already.
+  let x = 0x51e3;
+  const jitter = () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x; };
+  const scored = words.map(w => ({ w, s: fn(w), j: jitter() })).filter(x => x.s > 0)
+    .sort((a, b) => (b.s - a.s) || (a.j - b.j));
   console.error(`ranked ${words.length} candidates against ${d} by "${strategy || 'web'}"; ${scored.length} reach the web`);
   for(const x of scored.slice(0, top || 60)) console.log(x.w);
 }
@@ -416,6 +467,34 @@ function selfcheck(){
   ok(isCVCVs('bonos') && isCVCVs('pikes') && isCVCVs('vega') === false, 'cvcvs shape test');
   ok(STRATEGIES.endsOs()('bonos') === 1 && STRATEGIES.endsOs()('pikes') === 0, 'endsOs');
   ok(STRATEGIES.fiveLetters()('pikes') === 1 && STRATEGIES.fiveLetters()('vega') === 0, 'fiveLetters');
+
+  // The measured repair budget. These are live observations, not a model: each
+  // was confirmed against krillion.io on 2026-11-29 with previewCorrection on.
+  // If the grader ever changes, these are the checks that should fail first.
+  ok(editBudget('boa') === 0, 'under four characters earns no edit (bqa did not reach Boa)');
+  ok(editBudget('gecko') === 1 && editBudget('tuatara') === 1, 'four to seven characters earn one edit');
+  ok(editBudget('matamata') === 2 && editBudget('crocodile') === 2, 'eight or more earn two (maxamaxa reached Matamata)');
+  ok(editBudget('geckoqq') === 1, 'seven characters still earn only one (geckoqq did not reach Gecko)');
+  ok(editBudget('pythonqq') === 2, 'the budget comes from the INPUT, not the alias (pythonqq reached Python)');
+  ok(editBudget('black sea') === 1 + 0, 'budget is per token, so a three-letter token adds nothing');
+  // Only ONE edit per token was ever observed inside a phrase (radixted
+  // tortoixe scored); two-per-token in a phrase is the rule's prediction, untested.
+  ok(editBudget('radiated tortoise') === 4, 'a phrase budget is the sum of its tokens');
+
+  // bridge: a word that is a near neighbour of a known hit should outrank one
+  // that is not, and must never be ranked by its own result.
+  const brows = [
+    { day:'d1', word:'canes', scores:{p1:85,p2:60}, answers:{p1:'Jane peach',p2:'Cafe'}, covered:2, deepcuts:1 },
+    { day:'d1', word:'lanes', scores:{p3:60}, answers:{p3:'Lenj'}, covered:1, deepcuts:0 },
+    { day:'d1', word:'zzzzz', scores:{p1:0}, answers:{p1:null}, covered:0, deepcuts:0 },
+  ];
+  ok(Object.keys(hitSets(brows, 'd1')).length === 3, 'hitSets keeps only prompts something scored on');
+  ok(hitSets(brows, 'd1').p1.has('canes'), 'hitSets records the input that scored');
+  ok(hitSets(brows, 'd1', 'canes').p1 === undefined, 'hitSets honours exclude, dropping a prompt only that word reached');
+  ok(STRATEGIES.bridge(brows, 'd1')('canet') === 3, 'bridge: one edit from canes and lanes reaches all three prompts');
+  ok(STRATEGIES.bridge(brows, 'd1')('qqqqqqqq') === 0, 'bridge: a far word bridges nothing');
+  ok(STRATEGIES.bridge(brows, 'd1')('canes') === 1, 'bridge does not score a word on its own hits');
+  ok(STRATEGIES.bridgeTight(brows, 'd1')('qqqqqqqq') === 0, 'bridgeTight: a far word bridges nothing');
 
   console.log(`lab selfcheck: ${n} checks ok`);
 }

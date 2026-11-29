@@ -123,28 +123,70 @@ Aim for **about 12 universal candidates**. At seven requests each that is
 headline, but it cannot be bought with the total out of 700, so the per-prompt
 floor in step 4 keeps the larger half.
 
-### What the spelling repair does and does not do
+### How the repair actually works -- MEASURED, 2026-11-29
 
 `POST /api/submit` carries a `previewCorrection` flag, and it changes the
 meaning of the call:
 
-- **off** (what `probe` and `try` send) — a near-miss is repaired silently and
+- **off** (what `probe` and `try` send) -- a near-miss is repaired silently and
   scored at the repaired answer's full value. `kray` scores 85 as Krai.
-- **on** (what the site's own page sends) — the same near-miss comes back
-  `{accepted:false, correction:"Krai"}`: no score, just the suggestion the page
-  shows you before you commit.
+- **on** (what the site's own page sends) -- the same near-miss comes back
+  `{accepted:false, correction:"Krai"}`: no score, just the suggestion. **This
+  is a free oracle**: it names the answer behind a near-miss without spending it.
 
-The repair is fuzzy *spelling* matching against real answers, roughly a letter
-out, and since 2026-11-28 it is strict about that letter. It is not a dictionary
-of synonyms and not a way to funnel an easy word onto a hard one: `kray`,
-`filke` and `okrugg` repair to Krai, Fylke and Okrug, while `cry`, `folk` and
-`oak` repair to nothing at all. A word with no match comes back
-`{accepted:false, checkSpelling:true}` -- no suggestion at all -- which is the
-dead end you want to recognise early.
+The repair is a **Levenshtein match against a per-prompt alias list**, and the
+edit budget comes from the length of **your input**, per whitespace token:
 
-It is still worth knowing for one reason: `try` reports the suggestion behind
-every rejection, and a rejected word that suggests something real has handed you
-a new answer to test. `krei` was rejected and suggested Kreis, which scores 85.
+| your token's length | edits allowed |
+|---|---|
+| 1-3 | **0** |
+| 4-7 | **1** |
+| 8+ | **2** |
+
+Measured with preview probes on p1, p5 and p7 on 2026-11-29. The evidence, each
+line a request that was actually made:
+
+- `bqa` reaches nothing; `boa` is exact. Three letters buy no repair.
+- `gecqo` -> Gecko, `geqqo` -> nothing. `lizaxd` -> Lizard, `lixaxd` -> nothing.
+  `tuataqa` -> Tuatara, `tuataqq` -> nothing. Five, six and seven letters all
+  get exactly one edit.
+- `maxamaxa` -> Matamata, `crocoqilq` -> Crocodile, `rattlesnqkq` -> Rattlesnake.
+  Eight or more gets two.
+- `geckoqq` (7) reaches nothing but `pythonqq` (8) reaches Python, though both
+  are two edits from a six-letter alias. **The budget is set by what you type,
+  not by the answer.**
+- `antrix` reaches nothing while `xatrix` reaches Grass snake: a transposition
+  costs two, and the first letter is not privileged.
+- `  GeCKo  ` and `géckò` are exact: case folds, diacritics fold, the ends are
+  trimmed. `gec-ko` is a repair, so inner punctuation costs an edit.
+- `blaqk sea` -> Black Sea but `blaqk seq` -> nothing: the budget is **per
+  token**, and `seq` is three letters, so it gets none.
+
+This retro-explains the old notes. `cry` and `oak` repaired to nothing because
+they are three letters, not because the grader is strict. `folk` is two edits
+from `fylke` at a one-edit length. **Nothing ever "tightened" on 2026-11-28.**
+
+**The alias list is not the list of answers you see.** `matrix` -> *Natrix* ->
+"Grass snake"; `zara` -> *Hypnale zara* -> "Lowland Hump-nosed Viper"; `boats`
+-> *boab* -> "Australian baobab fruit". Scientific names, cultivar names and
+foreign names are all aliases, and they are where the Deep Cuts live -- on
+2026-11-27 a dozen nonsense `-os` stems landed on obscure peach cultivars
+(UFV Deno, UFV Arano, BuenOs, Jones, Fords) and every one was a Deep Cut.
+
+Two things follow, and the second is the one that pays:
+
+1. **A rejected word that suggests something real has handed you a new answer.**
+   `krei` was rejected, suggested Kreis, and Kreis scores 85.
+2. **A hit is evidence about a region, not about a word.** If `h` scored on a
+   prompt, an alias sits within `h`'s budget of `h`. Any word within your budget
+   plus `h`'s budget of `h` may reach the same alias. That is what
+   `krillion-lab.mjs`'s `bridge` ranking tests and what `climb` walks.
+
+**Do not read this as "type longer words".** An eight-letter input gets twice the
+radius, but a random long word sits in empty space: tested live on 2026-11-29,
+18 random five-letter words averaged **0.28** coverage and 18 random eight-letter
+words **0.11**. A bigger ball around nothing is still nothing. Length helps only
+when you aim it at a known alias.
 
 ## 4. Fill the rest with per-prompt answers
 
@@ -277,6 +319,46 @@ was blind to it. The edit budget is now a share of word length as well as an
 absolute, and the fix cost `nicknameWeb`, `overlapWeb2` and `shortToken` their
 individual generality -- only the ensemble survived re-validation. Re-run `eval`
 after touching any of this, and read `picks seen` before believing a row.
+
+### Walking uphill: `climb`
+
+Ranking picks a starting point. It does not improve one. `climb` does:
+
+```
+node scripts/krillion.mjs climb WORD --budget 4000
+```
+
+It grades WORD on all seven, then tries one-edit neighbours, grading each
+**only on the prompts WORD misses**. A neighbour that gains none of them cannot
+beat WORD on coverage, so it costs two or three requests instead of seven. A
+neighbour that gains one is then graded on all seven and adopted only if total
+coverage went up (points break a tie). It stops at 7/7, at the budget, or when
+no neighbour improves.
+
+Why this is allowed to work, measured on the day files: **a one-edit move keeps
+72% of a word's hits**, where two random words of the same day share 16-41% of
+theirs, and the neighbour gains a prompt often enough to walk. The landscape is
+smooth; nothing else in this routine walks it.
+
+**Start it from a word that already covers a lot, not from a word you like.**
+The gate's cost is one request per missing prompt, so climbing from 5/7 is three
+times cheaper per neighbour than climbing from 3/7, and the neighbourhood of a
+six-letter word is both bigger and sparser than a five-letter one. Climbing from
+`burton` (3/7) on 2026-11-29 spent 900 requests without a single gain.
+
+### The night's order
+
+1. **Probe the per-prompt lists.** Banks the floor, gets every prompt its own
+   Deep Cut, and produces the hit sets everything below is ranked against.
+   There is no ranking before a probe.
+2. **`node scripts/krillion-lab.mjs rank scripts/krillion-pool.txt --strategy bridge --top 20`**
+   `krillion-pool.txt` is committed because the Pi has no `/usr/share/dict/words`.
+   `bridge` asks which candidates could share an alias with a word already known
+   to score, using the measured edit budget -- it is the only ranking built on
+   the real mechanism rather than on a guess about it.
+3. **`across` those 20** to find the best starting coverage. 140 requests.
+4. **`climb` from the best** with everything left.
+5. **Publish, then re-grade later slots without hunting.**
 
 ### Check whether a bridge can exist before hunting one
 
