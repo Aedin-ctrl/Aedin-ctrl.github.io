@@ -389,6 +389,35 @@ Multi-word entries are kept but skipped when matching: `radiated` reaches nothin
 although "Radiated tortoise" is an answer, so a token of a multi-word alias is
 not itself an alias.
 
+### `intersect` is the ranking that works -- validated live, 2026-11-29
+
+Eighteen `intersect` picks were graded across all seven prompts and compared
+with eighteen random five-letter words from the same pool:
+
+| | mean coverage | reached at least one prompt |
+|---|---|---|
+| **`intersect` picks** | **2.06** | **17/18** |
+| random five-letter words | 0.28 | 4/18 |
+
+**Permutation p < 0.000005** over 200,000 shuffles. Coverage was the measure
+because coverage does not decay, so the two arms are comparable although they
+were graded hours apart. Dropping the one pick whose answer had already been
+seen in the day file leaves the mean at 2.00.
+
+It was graded on a **closed evening board** and still produced `curine` at
+**100 -- One in a Krillion** (Urine), `boden` at 4/7 and 240 points, and
+`mongo`, `borne` and `matrix` at 3/7.
+
+This beats `web` (1.40 on the same day) and `bridge` (1.25) by a wide margin,
+and unlike either of them it needs no probe first -- the vocabulary is the input.
+
+**Write the vocabulary from OBSCURE names, not from answers a player would
+give.** That is not a style note, it is the mechanism: a five-letter candidate
+gets exactly one edit, so the only aliases it can reach are immediate
+neighbours. Seed the list with obscure names and the common answers are simply
+out of range, which is how one word lands on seven Deep Cuts instead of seven
+Planktons.
+
 ### The night's order
 
 1. **Probe the per-prompt lists.** Banks the floor, gets every prompt its own
@@ -405,6 +434,19 @@ not itself an alias.
 4. **`across` both lists** to find the best starting coverage.
 5. **`climb` from the best** with everything left.
 6. **Publish, then re-grade later slots without hunting.**
+
+**Every candidate from step 2 onward must be five letters or more.** Four letters
+earn no edit, so a four-letter word can only score by being an alias exactly, and
+it wastes seven requests proving it. The pool file still holds four-letter words
+because they are useful *vocabulary* -- a five-letter candidate reaches them --
+but never probe one as a universal.
+
+**Budget the night, do not drain it.** The grader stops answering somewhere
+around 11,000-12,000 requests in a day. Step 1 costs about 300, steps 4 and 5
+are where the rest goes, and `climb` will spend whatever `--budget` you give it.
+A climb from 3/7 is poor value: on 2026-11-29 it spent 900 requests on `burton`
+and found one neighbour, which traded two prompts for one and was rejected.
+Climb from the best start you have, not the first one.
 
 ### Check whether a bridge can exist before hunting one
 
