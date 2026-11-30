@@ -614,6 +614,23 @@ function selfcheck(){
   ok(by.zara && by.zara.n === 1, 'intersect: an exact four-letter alias still counts');
   ok(intersectVocab(voc, ['zara']).find(x => x.w === 'zara').n === 1, 'intersect: an exact alias counts');
 
+  // pairs: a pair is only usable if the player never has to choose.
+  const hunted = [
+    '3/7  205pts  races        p1:85(Race)  p4:60(Racer)  p6:60(Brace)',
+    '2/7  145pts  tile         p1:85(Tile)  p3:60(Tide)',
+    '2/7  170pts  organ        p2:85(Organ)  p7:85(Orange)',
+  ].join('\n');
+  const prow = parseHunt(hunted);
+  ok(prow.length === 3, 'parseHunt: reads every graded row');
+  ok(prow[0].scores.p1 === 85 && prow[0].scores.p4 === 60, 'parseHunt: reads per-prompt scores');
+  ok(prow[0].scores.p2 === undefined, 'parseHunt: a prompt with no hit is absent, and reads as zero');
+  const pr = disjointPairs(prow, 0);
+  ok(!pr.some(x => [x.a, x.b].sort().join() === 'races,tile'),
+    'pairs: both landing on p1 is the ambiguous case the player can get wrong, so it is not a pair');
+  ok(pr.some(x => [x.a, x.b].sort().join() === 'organ,races'), 'pairs: disjoint prompts pair');
+  ok(disjointPairs(prow, 400).length === 0, 'pairs: the points floor is applied');
+  ok(disjointPairs(prow, 0)[0].total === 375, 'pairs: the total is the sum of both words');
+
   // generate: candidates built from the vocabulary, not looked up in a list.
   const ball = oneEditBall('zara');
   ok(!ball.has('zara'), 'ball: a four-letter alias is not itself a candidate, it earns no edit');
@@ -638,6 +655,54 @@ function selfcheck(){
   console.log(`lab selfcheck: ${n} checks ok`);
 }
 
+// --- Two words instead of one --------------------------------------------
+// The player types ONE word per prompt, so a pair only helps if it is never
+// ambiguous: on every prompt at most one of the two may score. A pair where
+// both land -- one a Deep Cut, one a Schooler -- is the failure case, because
+// the player has to guess which, and guessing wrong spends the Deep Cut. So a
+// pair is disjoint or it is not a pair.
+// parseHunt reads `krillion.mjs hunt` output. A prompt absent from a row is
+// read as a zero, so the rows MUST come from a run that graded all seven
+// (--gate 7); a gated run abandons early and its blanks are untested, not zero.
+export function parseHunt(text){
+  const rows = [];
+  for(const line of String(text).split('\n')){
+    const m = line.match(/^\s*(\d)\/7\s+(\d+)pts\s+(?:\d+DC\s+)?(\S+)\s*(.*)$/);
+    if(!m) continue;
+    const scores = {};
+    for(const h of m[4].matchAll(/\b(p\d)\s*:\s*(\d+)/g)) scores[h[1]] = Number(h[2]);
+    rows.push({ w: m[3], pts: Number(m[2]), scores });
+  }
+  return rows;
+}
+
+export function disjointPairs(rows, minTotal){
+  const out = [];
+  for(let i = 0; i < rows.length; i++) for(let j = i + 1; j < rows.length; j++){
+    const a = rows[i], b = rows[j];
+    if(Object.keys(a.scores).some(p => b.scores[p])) continue;
+    const total = a.pts + b.pts;
+    if(total < (minTotal || 0)) continue;
+    out.push({
+      a: a.w, b: b.w, total,
+      cov: Object.keys(a.scores).length + Object.keys(b.scores).length,
+      split: [...Object.entries(a.scores).map(([p, s]) => `${p}:${s}:${a.w}`),
+              ...Object.entries(b.scores).map(([p, s]) => `${p}:${s}:${b.w}`)].sort(),
+    });
+  }
+  return out.sort((x, y) => (y.total - x.total) || (y.cov - x.cov) || x.a.localeCompare(y.a));
+}
+
+function pairs(file, top, min){
+  const rows = parseHunt(readFileSync(file, 'utf8'));
+  const floor = min == null ? 350 : min;
+  const out = disjointPairs(rows, floor);
+  console.error(`${rows.length} graded words; ${out.length} disjoint pair(s) at ${floor}+ points`);
+  for(const x of out.slice(0, top || 20))
+    console.error(`  ${String(x.total).padStart(3)}pts ${x.cov}/7  ${x.a} + ${x.b}   ${x.split.join('  ')}`);
+  for(const x of out.slice(0, top || 20)) console.log(`${x.a} ${x.b}`);
+}
+
 // Only run the CLI when this file IS the command; otherwise importing it to
 // reuse loadCorpus() runs the parser and exits.
 if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
@@ -655,6 +720,9 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
     (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })(),
     (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })(),
     rest.includes('--generate'));
+  else if(cmd === 'pairs') pairs(rest[0] || die('pairs needs a graded hunt output file'),
+    (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })(),
+    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })());
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }

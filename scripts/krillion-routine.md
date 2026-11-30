@@ -49,7 +49,27 @@ tightened. What works is five letters of ordinary English ending in -es or -os,
 or one edit from one: 2026-11-28's best was `toses` (390, all seven), found by
 scavenging the edit neighbourhood of `roses`.
 
-**The target: 420 points from the one input.** That is what `clearsBar` in the
+**The bar: 350 points. Coverage is not the goal.** Set by the player on
+2026-11-30. A 4/7 worth 355 clears; a 7/7 worth 345 does not. Stop hunting at
+350 -- every extra minute costs tier, because the board decays while you search.
+
+**If no single word reaches 350, use a PAIR.** The player may type one word on
+some prompts and a second word on the others, but only if the split is never
+ambiguous: **on every prompt at most ONE of the two words may score.** A pair
+where both land -- say `tile` a Deep Cut and `races` a Schooler on the same
+prompt -- is the failure case, because the player has to guess which to type
+and guessing wrong spends the Deep Cut. Build one like this:
+
+    node scripts/krillion.mjs hunt --words cands.txt --gate-named --gate 7 --budget 500 > graded.txt
+    node scripts/krillion-lab.mjs pairs graded.txt --min 350
+
+`--gate 7` matters: `pairs` reads a prompt missing from a row as a zero, and a
+gated run abandons candidates early, so its blanks are untested, not zero.
+Pairing is free -- it is arithmetic on grades you already paid for.
+
+---
+
+**The old target: 420 points from the one input.** That is what `clearsBar` in the
 day file means. It was set under the old, looser repair and **has not been
 cleared since**: the best word found on 2026-11-28, after ~1,300 requests of
 hunting, was 390 with all seven covered -- seven Rare answers. Under this

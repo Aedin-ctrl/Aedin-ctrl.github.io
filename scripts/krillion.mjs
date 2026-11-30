@@ -123,12 +123,12 @@ function best(tried){
 
 function rankOf(tier){ const i = TIERS.indexOf(tier); return i < 0 ? -1 : i; }
 
-// The bar a universal word has to clear: 420 points from the one input. That
-// is a usable run -- five Deep Cuts answer for 425 on their own -- and it is
-// the number the day is judged against. Coverage and deep cuts are reported
-// beside it because they say WHY a word missed, but they do not rank: a word
-// is worth what it scores.
-const BAR = { total: 420 };
+// The bar a universal word has to clear: 350 points, however many prompts it
+// takes to get there. Set by the player on 2026-11-30, replacing a 420 bar
+// that had never been cleared. COVERAGE IS NOT THE GOAL -- a 4/7 worth 355
+// beats a 7/7 worth 345, and a word is worth exactly what it scores. Coverage
+// and deep cuts are still reported because they say WHY a word missed.
+const BAR = { total: 350 };
 function clearsBar(u){ return u.total >= BAR.total; }
 
 // Higher total wins. A tie goes to the word that leaves fewer prompts blank,
@@ -398,7 +398,7 @@ function selfcheck(){
   // Repaired spellings are not inputs: an old day file has nothing to offer.
   const legacy = bestUniversal([up('p1',[{answer:'Cupuacu',accepted:true,score:85}])]);
   if(legacy !== null){ bad++; console.error('FAIL universal: a file with no input words should yield nothing'); }
-  // The bar is 420 points from one input, and the pick is the highest total.
+  // The bar is 350 points from one input, and the pick is the highest total.
   const row = (input, score, tier) => ({ input, answer:input, accepted: score > 0, tier: score > 0 ? tier : null, score });
   const seven = [1,2,3,4,5,6,7].map(n => ({
     id:`p${n}`,
@@ -418,18 +418,22 @@ function selfcheck(){
   ]})));
   if(!tied || tied.input !== 'wide'){ bad++; console.error(`FAIL tie: 420 with 7 covered should beat 420 with 4, got ${tied && tied.input}`); }
   if(!clearsBar({total:420})){ bad++; console.error('FAIL bar: exactly 420 should clear'); }
-  if(clearsBar({total:419})){ bad++; console.error('FAIL bar: 419 should not clear'); }
+  if(clearsBar({total:349})){ bad++; console.error('FAIL bar: 349 should not clear'); }
+  // Coverage does not enter the bar: four prompts worth 355 clears, seven
+  // worth 345 does not. Without this pair, reinstating a coverage floor passes.
+  if(!clearsBar({total:355, covered:4})){ bad++; console.error('FAIL bar: 355 on four prompts should clear'); }
+  if(clearsBar({total:345, covered:7})){ bad++; console.error('FAIL bar: 345 on seven prompts should not clear'); }
   if(!clearsBar({total:455})){ bad++; console.error('FAIL bar: bonos at 455 should clear'); }
   // Rare is not a deep cut. Seven Rare answers answer every prompt and still
   // miss the bar -- without this case, lowering the tier threshold to 'rare'
   // passes the whole suite.
   const rare = bestUniversal([1,2,3,4,5,6,7].map(n => ({ id:`p${n}`, tried:[row('gamma', n <= 5 ? 60 : 30, n <= 5 ? 'rare' : 'schooler')] })));
   if(!rare || rare.deepcuts !== 0){ bad++; console.error(`FAIL tier: five Rare answers are 0 deep cuts, got ${rare && rare.deepcuts}`); }
-  if(rare && rare.clearsBar !== false){ bad++; console.error('FAIL bar: 360 points should not clear 420'); }
+  if(rare && rare.clearsBar !== true){ bad++; console.error('FAIL bar: 360 points should clear 350'); }
   // Krillion outranks Deep Cut and must count toward the five.
   const kril = bestUniversal([1,2,3,4,5,6,7].map(n => ({ id:`p${n}`, tried:[row('delta', n <= 5 ? 100 : 30, n <= 5 ? 'krillion' : 'schooler')] })));
   if(!kril || kril.deepcuts !== 5){ bad++; console.error(`FAIL tier: five Krillions are 5 deep-cuts-or-better, got ${kril && kril.deepcuts}`); }
-  if(kril && kril.clearsBar !== true){ bad++; console.error('FAIL bar: 560 points should clear 420'); }
+  if(kril && kril.clearsBar !== true){ bad++; console.error('FAIL bar: 560 points should clear 350'); }
   // The climb's move set. Every neighbour must be ONE edit away, or the walk is
   // not a walk; and nothing under four characters, which the grader will not repair.
   const nbrs = edits('canes');
@@ -446,7 +450,7 @@ function selfcheck(){
   if(nbrs.filter(w => w.length >= 5).some(w => w.length < 5)){ bad++; console.error('FAIL climb: the length filter leaked a word the grader will not repair'); }
   if(!edits('abcd').every(w => w.length > 2)){ bad++; console.error('FAIL climb: edits produced a two-letter word'); }
   if(bad) die(`${bad} check(s) failed`);
-  console.log(`selfcheck: ${cases.length + 34} checks ok`);
+  console.log(`selfcheck: ${cases.length + 36} checks ok`);
 }
 
 // What a handful of raw inputs are worth, printed and not written anywhere.
