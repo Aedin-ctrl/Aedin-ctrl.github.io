@@ -69,6 +69,39 @@ Pairing is free -- it is arithmetic on grades you already paid for.
 
 ---
 
+## A closed-category prompt is an island -- 2026-11-30
+
+"Name a country ending in -ia" was answered by country names and by nothing
+else. Across 151 graded words, every single p1 hit came from a country word,
+and almost every country word hit p1 *and nothing else*: `latvia`, `croatia`,
+`estonia`, `somalia`, `georgia`, `cambodia`, `tanzania`, `ethiopia` and
+`slovenia` all scored 1/7. The alias list for a closed category contains only
+members of that category, so no amount of edit budget bridges into it.
+
+**This is what pairs are for.** A prompt whose aliases share no letters with
+the rest of the day cannot be reached by a universal word, so stop trying:
+give it a specialist and spend the other word on the remaining six. On
+2026-11-30 the whole search came down to which specialist, because the board
+offered `gambia` and `tunisia` at 85 on p1 and 60 everywhere else.
+
+The two exceptions are worth more than the rule. `serbia` reached p1 *and*
+p5 (Laser skin resurfacing), and `gamba` reached **p1:85 (Gambia) and p6:85
+(viola da gamba)** -- 200 points in one five-letter word. A country word that
+is also an ordinary noun is the bridge; look for those first.
+
+**A stray low hit is expensive in a pair.** `gamba` also scored p3:30, which
+disqualified it from pairing with every good p3 word, because a prompt both
+words answer is one the player can get wrong. 200 points in hand capped the
+pair at 320. When choosing between two words of equal value, take the one
+with fewer accidental hits.
+
+**Ten times the vocabulary is what found them.** 1,773 aliases across seven
+prompts (254 average, against 134-164 on 2026-11-29) is what put `gamba`,
+`lasia`, `serpia` and `makar` in reach. The vocabulary is still the bottleneck
+and it is still the cheapest thing to grow: it costs no requests at all.
+
+---
+
 **The old target: 420 points from the one input.** That is what `clearsBar` in the
 day file means. It was set under the old, looser repair and **has not been
 cleared since**: the best word found on 2026-11-28, after ~1,300 requests of
