@@ -73,9 +73,9 @@
 <section>
   <h2>CONNECTORS</h2>
   <div class="statbar">
-    <button id="refresh" type="button">Check for new numbers</button>
+    <button id="refresh" type="button">Collect new numbers</button>
     <span class="age" id="age"></span>
-    <span class="age" id="cadence">&middot; collected every 15 minutes</span>
+    <span class="age" id="cadence">&middot; collects hourly on its own</span>
   </div>
   <div class="poster" id="poster">loading&hellip;</div>
   <div class="grid4" id="cons"></div>
@@ -102,9 +102,13 @@ const fmt=v=>v==null?'<span class="na">&mdash;</span>':n(v);
 const day=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):null;
 const norm=s=>String(s||'').toLowerCase().replace(/[‘’“”]/g,"'").replace(/#[a-z0-9_]+/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
 
-// The button cannot collect anything: these APIs need a secret and refuse a
-// browser origin, so collection happens on the Mac (hourly) and this re-reads
-// what it published.
+// The button cannot collect anything itself -- every one of these APIs needs a
+// secret and refuses a browser origin. What it CAN do is leave a note. The Mac
+// wakes every minute, reads the note, and collects if 15 minutes have passed
+// since the last one; it collects hourly regardless. So a press is a request,
+// not a command, and the page has to wait for the answer rather than produce
+// it. That is why this polls instead of just re-reading once.
+const ASK='https://pi-status.pizza-calc-api.workers.dev/statsrefresh';
 let COLLECTED=null;
 function ago(t){
   const s=Math.max(0,(Date.now()-t)/1000);
@@ -204,6 +208,39 @@ function render(d){
     rows.length+' pieces across '+live.length+' reporting platform'+(live.length===1?'':'s')+'.';
 }
 
+/* Ask for a collection, then watch stats.json until `generated` moves.
+   Up to ~90s: the Mac wakes on a one-minute timer, so a press lands anywhere
+   in that minute, and the collection itself takes a few seconds. Giving up is
+   not failure -- the floor may simply not have passed yet, and the message
+   says which. */
+async function requestCollect(){
+  const b=document.getElementById('refresh');
+  const before=COLLECTED;
+  b.disabled=true; b.textContent='asking…';
+  try{
+    const r=await fetch(ASK,{method:'POST'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+  }catch(e){
+    // The collector endpoint is unreachable (not deployed, offline, blocked).
+    // Fall back to what the button could always do -- re-read the last
+    // collection -- rather than leaving the press doing nothing at all.
+    document.getElementById('cadence').textContent=
+      '· could not ask for a new collection — showing the last one';
+    return load();
+  }
+  b.textContent='collecting…';
+  for(let i=0;i<30;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    try{
+      const d=await (await fetch('../stats.json?t='+Date.now(),{cache:'no-store'})).json();
+      if(new Date(d.generated).getTime()!==before){ render(d); b.disabled=false; b.textContent='Collect new numbers'; return; }
+    }catch(e){}
+  }
+  b.disabled=false; b.textContent='Collect new numbers';
+  document.getElementById('cadence').textContent=
+    '· asked, but nothing new yet — it collects at most once every 15 minutes';
+}
+
 function load(){
   const b=document.getElementById('refresh');
   if(b){b.disabled=true;b.textContent='checking…';}
@@ -217,9 +254,9 @@ function load(){
       document.getElementById('foot').textContent='Run: node stats.mjs  (in ~/Desktop/Video/publish)';
     })
     .finally(()=>{const b=document.getElementById('refresh');
-      if(b){b.disabled=false;b.textContent='Check for new numbers';}});
+      if(b){b.disabled=false;b.textContent='Collect new numbers';}});
 }
-document.getElementById('refresh').addEventListener('click',load);
+document.getElementById('refresh').addEventListener('click',requestCollect);
 load();
 </script>
 </body>
