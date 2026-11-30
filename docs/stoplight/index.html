@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stoplight</title>
+<style>
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url('../fonts/Inter-latin.woff2') format('woff2');}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url('../fonts/SpaceGrotesk-latin.woff2') format('woff2');}
+  :root{
+    --paper:#ffffff; --ink:#101114; --muted:#6b7280; --faint:#6f747c;
+    --line:#e6e7eb; --line-strong:#16171b; --wash:#f6f6f7;
+    --ok:#1f9d55; --bad:#c92a2a; --off:#b8bcc4;
+    --case:#17181c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',sans-serif; color:var(--ink); background:var(--paper); line-height:1.5;}
+  h1{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em; font-size:22px;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:4px;}
+
+  main{max-width:520px; margin:0 auto; padding:32px clamp(16px,4vw,48px) 56px;}
+  .head{margin:0 0 28px;}
+  .head p{color:var(--muted); font-size:14px; margin-top:4px;}
+
+  .light{margin:0 auto; width:170px; background:var(--case); border-radius:24px;
+         padding:18px; display:flex; flex-direction:column; gap:16px;
+         box-shadow:0 10px 30px rgba(0,0,0,.18);}
+
+  /* Each lamp is a button so it is reachable by keyboard and reads as a control. */
+  .lamp{width:100%; aspect-ratio:1; border-radius:50%; background:#2a2c33;
+        border:3px solid #0d0e11; transition:background .18s, box-shadow .18s;
+        position:relative;}
+  .lamp[aria-pressed="true"][data-c="red"]{background:#ff3b30; box-shadow:0 0 34px 6px rgba(255,59,48,.55);}
+  .lamp[aria-pressed="true"][data-c="yellow"]{background:#ffc400; box-shadow:0 0 34px 6px rgba(255,196,0,.55);}
+  .lamp[aria-pressed="true"][data-c="green"]{background:#34c759; box-shadow:0 0 34px 6px rgba(52,199,89,.55);}
+  .lamp:disabled{cursor:not-allowed; opacity:.45;}
+
+  .row{display:flex; gap:10px; justify-content:center; margin:22px 0 0; flex-wrap:wrap;}
+  .btn{font-size:13.5px; padding:8px 16px; border:1px solid var(--line-strong);
+       border-radius:999px; background:var(--paper);}
+  .btn:hover:not(:disabled){background:var(--wash);}
+  .btn:disabled{border-color:var(--line); color:var(--off); cursor:not-allowed;}
+
+  .status{margin:22px 0 0; text-align:center; font-size:13px; color:var(--faint);
+          display:flex; align-items:center; justify-content:center; gap:8px; min-height:20px;}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--off); display:inline-block;}
+  .dot.ok{background:var(--ok); box-shadow:0 0 0 3px rgba(31,157,85,.14);}
+  .dot.bad{background:var(--bad);}
+
+  .back{display:inline-block; margin:34px 0 0; font-size:13.5px; color:var(--muted);
+        border-bottom:1px solid var(--line);}
+  .back:hover{color:var(--ink); border-color:var(--ink);}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>Stoplight</h1>
+    <p>A real stoplight controller from an auction, wired to a Raspberry Pi. Tap a lamp.</p>
+  </div>
+
+  <div class="light">
+    <button type="button" class="lamp" data-c="red"    aria-pressed="false" aria-label="Red lamp"></button>
+    <button type="button" class="lamp" data-c="yellow" aria-pressed="false" aria-label="Yellow lamp"></button>
+    <button type="button" class="lamp" data-c="green"  aria-pressed="false" aria-label="Green lamp"></button>
+  </div>
+
+  <div class="row">
+    <button type="button" class="btn" id="only">One at a time</button>
+    <button type="button" class="btn" id="allOff">All off</button>
+  </div>
+
+  <p class="status" id="status"><span class="dot" id="dot"></span><span id="word">Connecting&hellip;</span></p>
+
+  <a class="back" href="/links">Back to aedinlai.com</a>
+</main>
+
+<script>
+(() => {
+  // The Pi serves this API over a cloudflared tunnel, so it works on any network it is on.
+  const API = 'https://stoplight.aedinlai.com';
+  const lamps = [...document.querySelectorAll('.lamp')];
+  const dot = document.getElementById('dot'), word = document.getElementById('word');
+  let state = null, exclusive = false, busy = false;
+
+  const paint = () => {
+    lamps.forEach(b => {
+      const on = !!(state && state[b.dataset.c]);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.disabled = !state;
+    });
+    document.getElementById('allOff').disabled = !state;
+    document.getElementById('only').disabled = !state;
+  };
+
+  const online = (ok, why) => {
+    dot.className = 'dot' + (ok ? ' ok' : ' bad');
+    word.textContent = ok ? 'Connected' : (why || 'Offline — the Pi is not reachable');
+  };
+
+  async function call(path, body){
+    const r = await fetch(API + path, body ? {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body),
+    } : { cache:'no-store' });
+    if(!r.ok) throw new Error(r.status === 429 ? 'Too fast — give it a second' : 'HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function refresh(){
+    try { state = await call('/state'); online(true); }
+    catch(e){ state = null; online(false); }
+    paint();
+  }
+
+  async function send(want){
+    if(busy || !state) return;
+    busy = true;
+    const before = state;
+    state = { ...state, ...want };          // move now, correct below if the Pi disagrees
+    paint();
+    try { state = await call('/set', want); online(true); }
+    catch(e){ state = before; online(false, e.message); }
+    busy = false;
+    paint();
+  }
+
+  lamps.forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.c, on = !state[c];
+    send(exclusive && on ? { red:c==='red', yellow:c==='yellow', green:c==='green' } : { [c]: on });
+  }));
+
+  document.getElementById('allOff').addEventListener('click',
+    () => send({ red:false, yellow:false, green:false }));
+
+  document.getElementById('only').addEventListener('click', e => {
+    exclusive = !exclusive;
+    e.currentTarget.textContent = exclusive ? 'Any combination' : 'One at a time';
+  });
+
+  paint();
+  refresh();
+  setInterval(refresh, 4000);             // someone else may be holding the remote
+})();
+</script>
+</body>
+</html>
