@@ -12,6 +12,281 @@ Scores decay through the day: the same answer is worth more at 00:05 ET than at
 noon, because rarity is measured against the players who have answered so far.
 A tier recorded here is the tier **at the time it was probed**, not a constant.
 
+## 2026-11-30 (dive 138)
+
+Published total **595/700**, probed 2026-11-30T06:06:56.503Z.
+Universal word **`hidge`** — 240 points over 4/7 prompts, 0 of them Deep Cuts.
+
+### p1 — Name a country ending in -ia
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Gambia | `Gambia` |
+| 85 | deepcut | Gambia | `gamba` ↩ |
+| 85 | deepcut | Gambia | `cambia` ↩ |
+| 85 | deepcut | Liberia | `Liberia` |
+| 85 | deepcut | Mauritania | `Mauritania` |
+| 85 | deepcut | Micronesia | `Micronesia` |
+| 85 | deepcut | Tunisia | `Tunisia` |
+| 60 | rare | Estonia | `Estonia` |
+| 60 | rare | Georgia | `Georgia` |
+| 60 | rare | Latvia | `Latvia` |
+| 60 | rare | Namibia | `Namibia` |
+| 60 | rare | Serbia | `serbia` |
+| 60 | rare | Slovakia | `Slovakia` |
+| 60 | rare | Slovenia | `Slovenia` |
+| 60 | rare | Somalia | `Somalia` |
+| 60 | rare | Syria | `Syria` |
+| 60 | rare | Tanzania | `Tanzania` |
+| 60 | rare | Zambia | `Zambia` |
+| 30 | schooler | Albania | `Albania` |
+| 30 | schooler | Armenia | `Armenia` |
+| 30 | schooler | Bolivia | `Bolivia` |
+| 30 | schooler | Indonesia | `Indonesia` |
+| 30 | schooler | Malaysia | `Malaysia` |
+| 30 | schooler | Mongolia | `Mongolia` |
+| 30 | schooler | Nigeria | `Nigeria` |
+| 30 | schooler | Romania | `Romania` |
+
+_26 accepted, best 85 (Gambia)._
+
+### p2 — Name a bone or joint in the human body
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Capitate | `Capitate` |
+| 85 | deepcut | Ethmoid bone | `Ethmoid` ↩ |
+| 85 | deepcut | Hamate bone | `Hamate` ↩ |
+| 85 | deepcut | Pisiform | `Pisiform` |
+| 85 | deepcut | Vomer | `Vomer` |
+| 60 | rare | Calcaneus | `Calcaneus` |
+| 60 | rare | Cuboid | `Cuboid` |
+| 60 | rare | Frontal bone | `fronta` ↩ |
+| 60 | rare | Hinge joint | `hinge` ↩ |
+| 60 | rare | Hinge joint | `hidge` ↩ |
+| 60 | rare | Hinge joint | `ringe` ↩ |
+| 60 | rare | Hyoid bone | `Hyoid` ↩ |
+| 60 | rare | Lunate | `Lunate` |
+| 60 | rare | Navicular | `Navicular` |
+| 60 | rare | Sacrum | `Sacrum` |
+| 60 | rare | Saddle joint | `addle` ↩ |
+| 60 | rare | Scaphoid | `Scaphoid` |
+| 60 | rare | Sphenoid | `Sphenoid` |
+| 60 | rare | Talus | `Talus` |
+| 60 | rare | Trapezoid | `Trapezoid` |
+| 30 | schooler | Clavicle | `Clavicle` |
+| 30 | schooler | Coccyx | `Coccyx` |
+| 30 | schooler | Mandible | `Mandible` |
+| 30 | schooler | Metacarpals | `Metacarpal` ↩ |
+| 30 | schooler | Patella | `Patella` |
+| 30 | schooler | Scapula | `Scapula` |
+| 30 | schooler | Stapes | `stale` ↩ |
+| 30 | schooler | Sternum | `Sternum` |
+| 30 | schooler | Ulna | `Ulna` |
+| 10 | plankton | Femur | `Femur` |
+
+_30 accepted, best 85 (Capitate)._
+
+### p3 — Name something used to do laundry
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Mangle | `Mangle` |
+| 85 | deepcut | Washing bat | `paddle` ↩ |
+| 85 | deepcut | Washing dolly | `Dolly` ↩ |
+| 60 | rare | Borax | `Borax` |
+| 60 | rare | Dryer balls | `Wool dryer ball` ↩ |
+| 60 | rare | Laundry balls | `Laundry ball` ↩ |
+| 60 | rare | Laundry bar soap | `Fels-Naptha` ↩ |
+| 60 | rare | Laundry bluing | `Bluing` ↩ |
+| 60 | rare | Lint roller | `Lint roller` |
+| 60 | rare | Salt | `stale` ↩ |
+| 60 | rare | Soap nuts | `Soap nuts` |
+| 60 | rare | Starch | `Starch` |
+| 60 | rare | Washboard | `Washboard` |
+| 60 | rare | Washtub | `Washtub` |
+| 60 | rare | Wringer | `ringe` ↩ |
+| 30 | schooler | Bleach | `Bleach` |
+| 30 | schooler | Clothesline | `ropes` ↩ |
+| 30 | schooler | Clothesline | `lines` ↩ |
+| 30 | schooler | Clothesline | `Clothesline` |
+| 30 | schooler | Clothesline | `gamba` ↩ |
+| 30 | schooler | Clothespins | `Clothespin` ↩ |
+| 30 | schooler | Dryer sheets | `Dryer sheet` ↩ |
+| 30 | schooler | Drying rack | `Drying rack` |
+| 30 | schooler | Fabric softener | `Fabric softener` |
+| 30 | schooler | Iron | `Iron` |
+| 30 | schooler | Ironing board | `Ironing board` |
+| 30 | schooler | Laundry bag | `Laundry bag` |
+| 30 | schooler | Laundry basket | `Laundry basket` |
+| 30 | schooler | Stain remover | `Stain remover` |
+| 10 | plankton | Laundry detergent | `toses` ↩ |
+| 10 | plankton | Laundry detergent | `Detergent` ↩ |
+| 10 | plankton | Washing machine | `Washing machine` |
+
+_32 accepted, best 85 (Mangle)._
+
+### p4 — Name a supply or product meant for pets
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Pet brace | `brace` ↩ |
+| 85 | deepcut | Timer | `timer` |
+| 60 | rare | Aquarium filter | `Aquarium filter` |
+| 60 | rare | Clicker | `Clicker` |
+| 60 | rare | Cuttlebone | `Cuttlebone` |
+| 60 | rare | Flea comb | `Flea comb` |
+| 60 | rare | Hay rack | `Hay rack` |
+| 60 | rare | Head halter | `Gentle leader` ↩ |
+| 60 | rare | Heat lamp | `Terrarium heat lamp` ↩ |
+| 60 | rare | Hide | `hidge` ↩ |
+| 60 | rare | Pet gate | `Pet gate` |
+| 60 | rare | Slicker brush | `Slicker brush` |
+| 60 | rare | Tie-out cable | `stale` ↩ |
+| 60 | rare | Treat pouch | `Treat pouch` |
+| 30 | schooler | Bone | `bones` ↩ |
+| 30 | schooler | Cage | `Bird cage` ↩ |
+| 30 | schooler | Chew toy | `Chew toy` |
+| 30 | schooler | Crate | `Crate` |
+| 30 | schooler | Hamster wheel | `Hamster wheel` |
+| 30 | schooler | Harness | `Harness` |
+| 30 | schooler | Muzzle | `Muzzle` |
+| 30 | schooler | Pet bed | `Pet bed` |
+| 30 | schooler | Pet shampoo | `ringe` ↩ |
+| 30 | schooler | Pooper scooper | `Pooper scooper` |
+| 30 | schooler | Rope toy | `ropes` ↩ |
+| 30 | schooler | Scratching post | `Scratching post` |
+| 30 | schooler | Water fountain | `Water fountain` |
+| 10 | plankton | Bowl | `Food bowl` ↩ |
+| 10 | plankton | Cat litter | `Kitty litter` ↩ |
+| 10 | plankton | Collar | `Collar` |
+| 10 | plankton | Leash | `lines` ↩ |
+| 10 | plankton | Leash | `Leash` |
+| 10 | plankton | Litter box | `Litter box` |
+| 10 | plankton | Pet toy | `toses` ↩ |
+
+_34 accepted, best 85 (Pet brace)._
+
+### p5 — Name a surgery or procedure people get for cosmetic reasons
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | MACS lift | `maces` ↩ |
+| 60 | rare | Breast lift | `Mastopexy` ↩ |
+| 60 | rare | Brow lift | `Brow lift` |
+| 60 | rare | Cheek implants | `Cheek implant` ↩ |
+| 60 | rare | Chemical peel | `Chemical peel` |
+| 60 | rare | Chin implant | `Mentoplasty` ↩ |
+| 60 | rare | Chin implant | `Chin implant` |
+| 60 | rare | Dermabrasion | `Dermabrasion` |
+| 60 | rare | Ear pinning | `Otoplasty` ↩ |
+| 60 | rare | Eyelid surgery | `Blepharoplasty` ↩ |
+| 60 | rare | Fat transfer | `Fat grafting` ↩ |
+| 60 | rare | Gold teeth | `fronta` ↩ |
+| 60 | rare | Gynecomastia surgery | `Gynecomastia surgery` |
+| 60 | rare | Labiaplasty | `Labiaplasty` |
+| 60 | rare | Laser skin resurfacing | `serbia` ↩ |
+| 60 | rare | Neck lift | `Neck lift` |
+| 60 | rare | Thread lift | `Thread lift` |
+| 60 | rare | Veneers | `veneers` |
+| 30 | schooler | Braces | `races` ↩ |
+| 30 | schooler | Brazilian butt lift | `Brazilian butt lift` |
+| 30 | schooler | Facelift | `Facelift` |
+| 30 | schooler | Facelift | `Rhytidectomy` ↩ |
+| 30 | schooler | Hair transplant | `Hair transplant` |
+| 30 | schooler | Lip filler | `Lip filler` |
+| 30 | schooler | Tummy tuck | `Tummy tuck` |
+| 30 | schooler | Tummy tuck | `Abdominoplasty` ↩ |
+| 10 | plankton | Botox | `toses` ↩ |
+| 10 | plankton | Botox | `Botox` |
+| 10 | plankton | Breast augmentation | `Breast augmentation` |
+| 10 | plankton | Liposuction | `Liposuction` |
+| 10 | plankton | Rhinoplasty | `noses` ↩ |
+| 10 | plankton | Rhinoplasty | `Rhinoplasty` |
+
+_32 accepted, best 85 (MACS lift)._
+
+### p6 — Name a part of a musical instrument
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Canes | `canes` |
+| 85 | deepcut | Gamba | `gamba` |
+| 85 | deepcut | Pan | `panes` ↩ |
+| 60 | rare | Chinrest | `Chinrest` |
+| 60 | rare | Drumhead | `hidge` ↩ |
+| 60 | rare | Ligature | `Ligature` |
+| 60 | rare | Nut | `Nut` |
+| 60 | rare | Pegbox | `Pegbox` |
+| 60 | rare | Pickguard | `Pickguard` |
+| 60 | rare | Rosette | `roses` ↩ |
+| 60 | rare | Scroll | `Scroll` |
+| 60 | rare | Sound post | `Soundpost` ↩ |
+| 60 | rare | Soundboard | `Soundboard` |
+| 60 | rare | Soundboard | `fronta` ↩ |
+| 60 | rare | Tailpiece | `Tailpiece` |
+| 60 | rare | Tremolo arm | `Whammy bar` ↩ |
+| 60 | rare | Tuning rope | `ropes` ↩ |
+| 30 | schooler | Bell | `Bell` |
+| 30 | schooler | Body | `toses` ↩ |
+| 30 | schooler | Bow | `Bow` |
+| 30 | schooler | Bridge | `Bridge` |
+| 30 | schooler | Fingerboard | `Fingerboard` |
+| 30 | schooler | Fret | `lines` ↩ |
+| 30 | schooler | Fret | `Fret` |
+| 30 | schooler | Hole | `holes` ↩ |
+| 30 | schooler | Mouthpiece | `Mouthpiece` |
+| 30 | schooler | Neck | `Neck` |
+| 30 | schooler | Pedal | `Pedal` |
+| 30 | schooler | Pipe | `pikes` ↩ |
+| 30 | schooler | Reed | `Reed` |
+| 30 | schooler | Sound hole | `Sound hole` |
+| 30 | schooler | Tuning peg | `Tuning peg` |
+| 30 | schooler | Valve | `Valve` |
+| 10 | plankton | Key | `Key` |
+| 10 | plankton | String | `String` |
+
+_35 accepted, best 85 (Canes)._
+
+### p7 — Name something a weather forecast predicts
+
+| score | tier | answer | typed |
+|---:|---|---|---|
+| 85 | deepcut | Buran | `burga` ↩ |
+| 60 | rare | Air pressure | `Barometric pressure` ↩ |
+| 60 | rare | Cold front | `Cold front` |
+| 60 | rare | Derecho | `Derecho` |
+| 60 | rare | Dew point | `Dew point` |
+| 60 | rare | Ridge | `hidge` ↩ |
+| 60 | rare | Ridge | `ringe` ↩ |
+| 60 | rare | Storm motion | `stale` ↩ |
+| 60 | rare | Visibility | `Visibility` |
+| 60 | rare | Weather front | `fronta` ↩ |
+| 30 | schooler | Blizzard | `Blizzard` |
+| 30 | schooler | Drizzle | `Drizzle` |
+| 30 | schooler | Fog | `Fog` |
+| 30 | schooler | Freezing rain | `Freezing rain` |
+| 30 | schooler | Frost | `Frost` |
+| 30 | schooler | Gusts | `Gust` ↩ |
+| 30 | schooler | Hail | `Hail` |
+| 30 | schooler | Heat wave | `Heat wave` |
+| 30 | schooler | Severe thunderstorm | `toses` ↩ |
+| 30 | schooler | Sleet | `Sleet` |
+| 30 | schooler | Tornado | `Tornado` |
+| 30 | schooler | UV index | `UV index` |
+| 30 | schooler | Wind chill | `Wind chill` |
+| 10 | plankton | Cloud cover | `Cloud cover` |
+| 10 | plankton | Humidity | `Humidity` |
+| 10 | plankton | Hurricane | `canes` ↩ |
+| 10 | plankton | Hurricane | `Hurricane` |
+| 10 | plankton | Rain | `Rain` |
+| 10 | plankton | Snow | `Snow` |
+| 10 | plankton | Temperature | `Temperature` |
+| 10 | plankton | Thunderstorms | `Thunderstorm` ↩ |
+| 10 | plankton | Wind | `Wind` |
+
+_32 accepted, best 85 (Buran)._
+
 ## 2026-11-29 (dive 137)
 
 Published total **595/700**, probed 2026-11-29T20:20:08.207Z.
