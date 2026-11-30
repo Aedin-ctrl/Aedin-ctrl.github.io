@@ -189,6 +189,10 @@ const DURATION = style.duration;
 window.DURATION = DURATION;
 window.seek = (t) => S.seek(t);
 window.seekFull = (t) => S.seek(t, style.render.samples);
+// A handle on the stage so a test can ray-trace the scene it actually renders.
+// Nothing in the page uses it; it exists so an occlusion audit does not need
+// solver hooks threaded through style.js. (2026-11-30)
+window.STAGE = S;
 
 // --- the voice. A media element fed from a blob: an <audio src> pointed straight
 // at the file cannot be scrubbed reliably before it is buffered, and the render
