@@ -66,6 +66,7 @@
   table.an td{padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.15);text-align:right;font-variant-numeric:tabular-nums}
   table.an td.t{text-align:left;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   table.an td.na{opacity:.35}
+  table.an td.num{text-align:left;opacity:.55;font-variant-numeric:tabular-nums;width:4ch}
   .wrapx{overflow-x:auto}
 </style>
 
@@ -74,6 +75,7 @@
   <div class="statbar">
     <button id="refresh" type="button">Check for new numbers</button>
     <span class="age" id="age"></span>
+    <span class="age" id="cadence">&middot; collected every 15 minutes</span>
   </div>
   <div class="poster" id="poster">loading&hellip;</div>
   <div class="grid4" id="cons"></div>
@@ -113,9 +115,12 @@ function ago(t){
 }
 function tick(){
   if(!COLLECTED) return;
-  const stale=(Date.now()-COLLECTED)>3*3600*1000;
+  // Three missed cycles. It was 3h when the collector ran hourly; leaving it
+  // there after dropping to 15 minutes would hide a collector that had been
+  // dead for eleven cycles.
+  const stale=(Date.now()-COLLECTED)>45*60*1000;
   document.getElementById('age').innerHTML='collected '+ago(COLLECTED)
-    +(stale?' — <b>the hourly collector may have stopped</b>':'');
+    +(stale?' — <b>the collector may have stopped</b>':'');
 }
 setInterval(tick,30000);
 
@@ -171,21 +176,24 @@ function render(d){
     const p=d.platforms[k]; if(!p||!p.ok) continue;
     for(const v of p.videos||[]){
       const key=v.piece!=null?('#'+v.piece):norm(v.title); if(!key) continue;
-      if(!by.has(key)) by.set(key,{title:v.title,when:v.when,per:{}});
+      if(!by.has(key)) by.set(key,{n:v.piece||null,title:v.title,when:v.when,per:{}});
       const row=by.get(key); row.per[k]=v;
       if(v.when&&(!row.when||v.when<row.when)) row.when=v.when;
     }
   }
   const live=PLATS.filter(([k])=>d.platforms[k]&&d.platforms[k].ok);
-  const rows=[...by.values()].sort((a,b)=>String(b.when||'').localeCompare(String(a.when||'')));
+  // By piece number, newest first. Sorting on the post DATE put the 23-piece
+  // backfill in upload order rather than piece order, so the numbers jumped.
+  const rows=[...by.values()].sort((a,b)=>
+    (b.n&&a.n)?String(b.n).localeCompare(String(a.n)):String(b.when||'').localeCompare(String(a.when||'')));
   document.getElementById('tbl').innerHTML=
-    '<thead><tr><th>piece</th><th>first posted</th>'
+    '<thead><tr><th>#</th><th>piece</th><th>first posted</th>'
     +live.map(([,l])=>'<th>'+l+'</th>').join('')+'<th>likes</th></tr></thead><tbody>'
     +rows.map(r=>{
       let likes=null;
       for(const [k] of live){const v=r.per[k]; if(v&&v.likes!=null) likes=(likes||0)+v.likes;}
       const first=live.map(([k])=>r.per[k]).find(v=>v&&v.url);
-      return '<tr><td class="t" title="'+esc(r.title)+'">'
+      return '<tr><td class="num">'+(r.n?esc(r.n):'—')+'</td><td class="t" title="'+esc(r.title)+'">'
         +(first?'<a href="'+esc(first.url)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>':esc(r.title))
         +'</td><td>'+(r.when?new Date(r.when).toLocaleDateString():'—')+'</td>'
         +live.map(([k])=>'<td'+(r.per[k]&&r.per[k].views!=null?'':' class="na"')+'>'
