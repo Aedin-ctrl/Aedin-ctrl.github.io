@@ -87,7 +87,11 @@
 </section>
 </div>
 <script>
-const PLATS=[['youtube','YouTube'],['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok']];
+// Order, and the word each platform uses for the people who follow it --
+// YouTube has subscribers, not followers, and calling them the wrong thing on a
+// dashboard is how you stop believing the rest of the numbers.
+const PLATS=[['youtube','YouTube','subscribers'],['instagram','Instagram','followers'],
+             ['facebook','Facebook','followers'],['tiktok','TikTok','followers']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>Number(v).toLocaleString();
 // "not reported" and "zero" are different answers, and on a page about whether
@@ -125,7 +129,7 @@ function render(d){
     +(pipe.lastRun?' Last run '+esc(pipe.lastRun)+' — '+esc(pipe.lastResult||'')
                   :' It has not run yet.');
 
-  document.getElementById('cons').innerHTML=PLATS.map(([k,label])=>{
+  document.getElementById('cons').innerHTML=PLATS.map(([k,label,fword])=>{
     const p=d.platforms[k]||{status:'down',statusText:'Not collected',sent:null};
     const down=p.status==='down';
     const check=p.status==='check';
@@ -141,23 +145,32 @@ function render(d){
       +'<dl><dt>videos live</dt><dd>'+fmt(p.sent)
       +(p.sentVerified===false?'<span class="unver">from the ledger, unchecked</span>':'')+'</dd>'
       +'<dt>views</dt><dd>'+fmt(p.views)+'</dd>'
-      +'<dt>followers</dt><dd>'+fmt(p.followers)+'</dd></dl>'
+      +'<dt>'+fword+'</dt><dd>'+fmt(p.followers)+'</dd></dl>'
       +'</div>';
   }).join('');
 
-  const missing=PLATS.filter(([k])=>{const p=d.platforms[k];return p&&p.status==='ok'&&p.views==null;})
+  // 'check' is still a connected platform with real numbers, so a missing one
+  // needs the same sentence as on a plain 'ok' card; only 'down' explains itself.
+  const missing=PLATS.filter(([k])=>{const p=d.platforms[k];return p&&p.status!=='down'&&p.views==null;})
                      .map(([,l])=>l);
+  const noFoll=PLATS.filter(([k])=>{const p=d.platforms[k];return p&&p.status!=='down'&&p.followersNote;})
+                    .map(([,l])=>l);
   document.getElementById('foot').textContent=
     d.library+' pieces in the library, '+(d.approved!=null?d.approved:d.library)+' cleared to post.'
-    +(missing.length?' '+missing.join(' and ')+' will not report view counts — a dash means not reported, which is not zero.':'');
+    +(missing.length?' '+missing.join(' and ')+' will not report view counts — a dash means not reported, which is not zero.':'')
+    +(noFoll.length?' '+noFoll.join(' and ')+' will not report a follower count either; the app needs a permission it was never granted.':'');
 
-  // One row per piece, matched across platforms on the normalised title. Every
-  // title comes from the same upload sheet, so this is exact after normalising.
+  // One row per piece. stats.mjs stamps every video with the piece it matched,
+  // against the upload sheet itself -- the browser does not have that sheet, and
+  // when it tried to re-derive the match from titles alone it gave TikTok (whose
+  // `title` is the whole caption) twenty rows of its own beside the pieces it
+  // already was. Fall back to the title only for something the matcher did not
+  // recognise, which is the one case worth seeing as a separate row.
   const by=new Map();
   for(const [k] of PLATS){
     const p=d.platforms[k]; if(!p||!p.ok) continue;
     for(const v of p.videos||[]){
-      const key=norm(v.title); if(!key) continue;
+      const key=v.piece!=null?('#'+v.piece):norm(v.title); if(!key) continue;
       if(!by.has(key)) by.set(key,{title:v.title,when:v.when,per:{}});
       const row=by.get(key); row.per[k]=v;
       if(v.when&&(!row.when||v.when<row.when)) row.when=v.when;
