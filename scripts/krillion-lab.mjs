@@ -693,10 +693,25 @@ export function disjointPairs(rows, minTotal){
   return out.sort((x, y) => (y.total - x.total) || (y.cov - x.cov) || x.a.localeCompare(y.a));
 }
 
-function pairs(file, top, min){
+const PIDS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'];
+
+// --anchor is the cheap way in: pick the best word you have, see which prompts
+// it leaves and what the partner still has to earn, then hunt only those. It
+// costs a few requests per candidate instead of seven, and the partner cannot
+// collide with the anchor because the prompts it is graded on are the ones the
+// anchor already missed.
+function pairs(file, top, min, anchor){
   const rows = parseHunt(readFileSync(file, 'utf8'));
   const floor = min == null ? 350 : min;
-  const out = disjointPairs(rows, floor);
+  let out = disjointPairs(rows, floor);
+  if(anchor){
+    const a = rows.find(r => r.w === anchor);
+    if(!a) die(`ANCHOR ${anchor} is not graded in ${file}`);
+    const gaps = PIDS.filter(p => !a.scores[p]);
+    console.error(`anchor ${anchor}: ${a.pts}pts on ${PIDS.filter(p => a.scores[p]).join(' ')}`
+      + `; a partner needs ${Math.max(0, floor - a.pts)} more, and may only score on ${gaps.join(' ') || '(nothing -- it already covers all seven)'}`);
+    out = out.filter(x => x.a === anchor || x.b === anchor);
+  }
   console.error(`${rows.length} graded words; ${out.length} disjoint pair(s) at ${floor}+ points`);
   for(const x of out.slice(0, top || 20))
     console.error(`  ${String(x.total).padStart(3)}pts ${x.cov}/7  ${x.a} + ${x.b}   ${x.split.join('  ')}`);
@@ -722,7 +737,8 @@ if(process.argv[1] && process.argv[1].endsWith('krillion-lab.mjs')){
     rest.includes('--generate'));
   else if(cmd === 'pairs') pairs(rest[0] || die('pairs needs a graded hunt output file'),
     (() => { const i = rest.indexOf('--top'); return i < 0 ? null : Number(rest[i + 1]); })(),
-    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })());
+    (() => { const i = rest.indexOf('--min'); return i < 0 ? null : Number(rest[i + 1]); })(),
+    (() => { const i = rest.indexOf('--anchor'); return i < 0 ? null : rest[i + 1]; })());
   else if(cmd === 'selfcheck') selfcheck();
   else die('usage: krillion-lab.mjs eval [--logs DIR] | mechanism [--logs DIR] | rank FILE [--day D] [--logs DIR] | selfcheck');
 }

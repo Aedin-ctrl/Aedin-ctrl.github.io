@@ -144,8 +144,7 @@ function betterUniversal(a, b){
 // One word to type at all seven prompts. A candidate only counts if it was
 // tried on every prompt -- a word tested on six says nothing about the
 // seventh.
-function bestUniversal(prompts){
-  if(!Array.isArray(prompts) || !prompts.length) return null;
+function inputsTriedOnAll(prompts){
   const byInput = new Map();
   for(const p of prompts){
     for(const t of p.tried || []){
@@ -158,13 +157,59 @@ function bestUniversal(prompts){
       if(!per.has(p.id) || (t.score || 0) > (per.get(p.id).score || 0)) per.set(p.id, t);
     }
   }
-  let top = null;
+  const out = [];
   for(const [key, per] of byInput){
     if(per.size !== prompts.length) continue;
     const rows = prompts.map(p => per.get(p.id));
     const total = rows.reduce((n, t) => n + (t.score || 0), 0);
     if(total <= 0) continue;
-    const input = rows.find(t => t.input)?.input ?? key;
+    out.push({ key, input: rows.find(t => t.input)?.input ?? key, rows, total });
+  }
+  return out;
+}
+
+// Two words instead of one, for the days no single word reaches the bar. The
+// player types ONE word at each prompt, so the split has to be unambiguous:
+// a prompt where BOTH words are accepted is a prompt they can get wrong --
+// typing the Schooler and spending the Deep Cut -- so those are rejected here
+// rather than ranked. Each prompt in the result names the word to type.
+function bestPair(prompts){
+  if(!Array.isArray(prompts) || !prompts.length) return null;
+  const cands = inputsTriedOnAll(prompts);
+  let top = null;
+  for(let i = 0; i < cands.length; i++) for(let j = i + 1; j < cands.length; j++){
+    const a = cands[i], b = cands[j];
+    if(prompts.some((p, k) => a.rows[k].accepted === true && b.rows[k].accepted === true)) continue;
+    const rows = prompts.map((p, k) => (b.rows[k].accepted === true ? b : a));
+    const total = prompts.reduce((n, p, k) => n + (rows[k].rows[k].score || 0), 0);
+    if(total <= 0) continue;
+    const cand = {
+      inputs: [a.input, b.input],
+      total,
+      covered: prompts.filter((p, k) => rows[k].rows[k].accepted === true).length,
+      deepcuts: prompts.filter((p, k) => rows[k].rows[k].accepted === true
+        && rankOf(rows[k].rows[k].tier) >= rankOf('deepcut')).length,
+      prompts: prompts.map((p, k) => ({
+        id: p.id,
+        // Which of the two to type here. null means neither scored.
+        input: rows[k].rows[k].accepted === true ? rows[k].input : null,
+        answer: rows[k].rows[k].accepted === true ? (rows[k].rows[k].answer ?? null) : null,
+        accepted: rows[k].rows[k].accepted === true,
+        tier: rows[k].rows[k].accepted === true ? (rows[k].rows[k].tier ?? null) : null,
+        score: rows[k].rows[k].accepted === true ? (rows[k].rows[k].score || 0) : 0,
+      })),
+    };
+    cand.clearsBar = clearsBar(cand);
+    if(!top || cand.total > top.total
+      || (cand.total === top.total && cand.covered > top.covered)) top = cand;
+  }
+  return top;
+}
+
+function bestUniversal(prompts){
+  if(!Array.isArray(prompts) || !prompts.length) return null;
+  let top = null;
+  for(const { key, input, rows, total } of inputsTriedOnAll(prompts)){
     const cand = {
       input,
       total,
@@ -277,6 +322,12 @@ async function gradeAll(cands, dateArg){
     probedAt: new Date().toISOString(),
     total: prompts.reduce((n, p) => n + p.best.score, 0),
     universal: bestUniversal(prompts),
+    // Two words, recorded only when they beat the best single word -- otherwise
+    // it is noise the player has to read past.
+    pair: (() => {
+      const u = bestUniversal(prompts), pr = bestPair(prompts);
+      return pr && (!u || pr.total > u.total) ? pr : null;
+    })(),
     prompts,
   };
   writeFileSync(join(DAYS, `${date}.json`), JSON.stringify(out, null, 2) + '\n');
@@ -337,6 +388,21 @@ function check(){
         const dc = u.prompts.filter(t => t.accepted && rankOf(t.tier) >= rankOf('deepcut')).length;
         if(cov !== u.covered) p.push(`universal: covered ${u.covered} but ${cov} were accepted`);
         if(u.deepcuts !== undefined && dc !== u.deepcuts) p.push(`universal: deepcuts ${u.deepcuts} but ${dc} are deep cuts or better`);
+      }
+    }
+    if(d.pair){
+      const pr = d.pair;
+      if(!Array.isArray(pr.inputs) || pr.inputs.length !== 2) p.push('pair: wants exactly two input words');
+      if(!Array.isArray(pr.prompts) || pr.prompts.length !== 7) p.push('pair: wants 7 prompt scores');
+      else {
+        const sum = pr.prompts.reduce((n, t) => n + (t.score || 0), 0);
+        if(sum !== pr.total) p.push(`pair: total ${pr.total} but the parts sum to ${sum}`);
+        const cov = pr.prompts.filter(t => t.accepted).length;
+        if(cov !== pr.covered) p.push(`pair: covered ${pr.covered} but ${cov} were accepted`);
+        // The whole point of a pair: every scoring prompt names ONE of the two
+        // words to type. A prompt that names neither cannot be played.
+        const stray = pr.prompts.filter(t => t.accepted && !(pr.inputs || []).includes(t.input));
+        if(stray.length) p.push(`pair: ${stray.map(t => t.id).join(', ')} name no word to type`);
       }
     }
     if(p.length){ bad++; console.error(`${f}: ${p.join('; ')}`); }
@@ -418,6 +484,31 @@ function selfcheck(){
   ]})));
   if(!tied || tied.input !== 'wide'){ bad++; console.error(`FAIL tie: 420 with 7 covered should beat 420 with 4, got ${tied && tied.input}`); }
   if(!clearsBar({total:420})){ bad++; console.error('FAIL bar: exactly 420 should clear'); }
+  // A pair: two words, each graded on all seven, whose accepted prompts do not
+  // overlap. alpha takes p1-p3, beta takes p4-p7.
+  const mkPair = (aScore, bScore) => bestPair([1,2,3,4,5,6,7].map(n => ({ id:`p${n}`, tried:[
+    row('alpha', aScore(n), 'rare'), row('beta', bScore(n), 'deepcut'),
+  ]})));
+  const split = mkPair(n => n <= 3 ? 60 : 0, n => n >= 4 ? 85 : 0);
+  if(!split){ bad++; console.error('FAIL pair: a disjoint split should be found'); }
+  else {
+    if(split.total !== 3 * 60 + 4 * 85){ bad++; console.error(`FAIL pair: total should be 520, got ${split.total}`); }
+    if(split.covered !== 7){ bad++; console.error(`FAIL pair: 7 covered, got ${split.covered}`); }
+    if(split.deepcuts !== 4){ bad++; console.error(`FAIL pair: 4 deep cuts, got ${split.deepcuts}`); }
+    // Every scoring prompt has to name the word to type, or it cannot be played.
+    const named = split.prompts.filter(t => t.accepted && split.inputs.includes(t.input)).length;
+    if(named !== 7){ bad++; console.error(`FAIL pair: every scored prompt names its word, got ${named}`); }
+    if(split.prompts[0].input !== 'alpha' || split.prompts[6].input !== 'beta'){
+      bad++; console.error('FAIL pair: each prompt names the word that actually scored it'); }
+  }
+  // Both words accepted on p4 is the ambiguous case -- the player can type the
+  // Schooler and lose the Deep Cut -- so the pair is rejected, not ranked.
+  if(mkPair(n => n <= 4 ? 60 : 0, n => n >= 4 ? 85 : 0)){
+    bad++; console.error('FAIL pair: a pair that both score on p4 must be rejected'); }
+  // A word graded on six prompts says nothing about the seventh.
+  if(bestPair([1,2,3,4,5,6,7].map(n => ({ id:`p${n}`, tried:
+    n === 7 ? [row('alpha', 0, 'rare')] : [row('alpha', 60, 'rare'), row('beta', n >= 4 ? 85 : 0, 'deepcut')] })))){
+    bad++; console.error('FAIL pair: a word not graded on all seven cannot pair'); }
   if(clearsBar({total:349})){ bad++; console.error('FAIL bar: 349 should not clear'); }
   // Coverage does not enter the bar: four prompts worth 355 clears, seven
   // worth 345 does not. Without this pair, reinstating a coverage floor passes.
@@ -450,7 +541,7 @@ function selfcheck(){
   if(nbrs.filter(w => w.length >= 5).some(w => w.length < 5)){ bad++; console.error('FAIL climb: the length filter leaked a word the grader will not repair'); }
   if(!edits('abcd').every(w => w.length > 2)){ bad++; console.error('FAIL climb: edits produced a two-letter word'); }
   if(bad) die(`${bad} check(s) failed`);
-  console.log(`selfcheck: ${cases.length + 36} checks ok`);
+  console.log(`selfcheck: ${cases.length + 44} checks ok`);
 }
 
 // What a handful of raw inputs are worth, printed and not written anywhere.
