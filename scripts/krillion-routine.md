@@ -578,3 +578,52 @@ answers came back under Deep Cut; that is what the next day has to fix. Name the
 repeat them; tomorrow's prompts are different answer sets, so today's champion
 means nothing then, but a seed family that could not reach a drawing-jobs
 prompt probably cannot reach the next one either.
+
+---
+
+## Eight letters buy two edits, and the generator was not spending them -- 2026-12-01
+
+`generateCandidates` built its candidates from one-edit balls and then scored
+each one by how many of those balls contained it. That is the right budget for
+a five-to-seven letter word and the wrong one for everything longer, so every
+eight-letter candidate was undercounted. `ashkurak` is one edit from *Ashkurak*
+(p2, Arabic thanks, 85) and **two** from *Ashura* (p7, 60); the old count filed
+it as a p2 specialist worth 85. At its real budget it is a 145-point bridge,
+and it is what took this day past 400.
+
+The fix is in `generateCandidates` and guarded by two selfchecks: a candidate is
+now scored with `editBudget(w)`, and the scan stays affordable because every
+candidate is one edit from its anchor alias, so anything else it can reach lies
+within 1 + 2 = 3 edits of that anchor. Build the near-set once, then the full
+scan is a few seconds over 1,900 aliases.
+
+## The anchor split: search for the GAP, not for a better word
+
+The day's pool gave `famas` -- p3:85 Fame, p4:60 Fez, p5:30 Drying, p6:85 Faama,
+260 points and four prompts. Three more hunts for "a better universal" would
+have been wasted, because what 260 needs is **140 more points from p1, p2 or p7
+and nothing anywhere else**. Run the hunt with the gap prompts first and a gate
+on them:
+
+    node scripts/krillion.mjs hunt --words pool.txt --gate-named --gate 3 \
+      --order p1,p2,p7,p3,p4,p5,p6 --budget 900 > graded.txt
+    node scripts/krillion-lab.mjs pairs graded.txt --min 350
+
+`--order` puts the gaps first so a word that cannot help is abandoned after
+three requests, and the survivors are still graded on all seven, which is what
+`pairs` needs to prove the two words never collide. 108 words cost 564 requests
+and produced six disjoint pairs over 350.
+
+**A prompt can be open and still pay nothing.** p1 (a move or pose in
+gymnastics, ballet or yoga) accepted everything -- Tendu, Jeté, Entrechat,
+Cabriole, Tsukahara, Yurchenko, Garudasana, Crow pose, Plow pose, Easy pose,
+Camel pose, Fish pose, Prayer hands -- and paid **60 for every single one**. The
+only 85 on it all day was `manna`, which is an actual men's rings skill. A
+prompt everybody can answer is a prompt where nobody is rare; do not spend the
+budget climbing it, spend it on the prompt whose answers are foreign words.
+
+**A scavenge around a strong seed used to print nothing.** `hunt` only reported
+a word that beat the best coverage or points so far, so seeding with a 260-point
+word hid every 140-point partner in its family -- the exact thing the pair
+needed. It now prints every word that scores. If you read a hunt log from before
+2026-12-01 and it looks empty after the seed, that is why.

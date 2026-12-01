@@ -726,7 +726,11 @@ async function hunt(seeds, budget, order, gateSize, listed, gateNamed){
     }
     // Points, not coverage, are what the bar is in -- a 5/7 worth 400 beats a
     // 6/7 worth 325, and reporting on coverage alone hides it.
-    if(cov > best || pts > bestPts || (gateNamed ? pts > 0 : named.includes(w))){
+    // Print every word that scored. Reporting only what beats the best so far
+    // made a scavenge around a strong seed look empty: famas is 260 points, so
+    // its whole one-edit family -- the 140-point partners the pair needed --
+    // printed nothing at all on 2026-12-01 until this changed.
+    if(pts > 0 || named.includes(w)){
       if(cov > best) best = cov;
       if(pts > bestPts) bestPts = pts;
       console.log(`${String(cov)}/7  ${String(pts).padStart(3)}pts  ${w.padEnd(12)} ${hits.join('  ') || '-'}`);

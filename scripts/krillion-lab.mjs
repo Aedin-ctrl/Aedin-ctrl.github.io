@@ -330,33 +330,54 @@ export function oneEditBall(alias){
 // Candidates BUILT from the vocabulary rather than looked up in a word list.
 // The words that have won past days -- bonos, toses -- are in no dictionary, so
 // a pool file cannot contain them and a ranking over one cannot propose them.
+//
+// A candidate is scored at its REAL budget, which is two edits from eight
+// letters. Counting only the aliases whose one-edit ball contains it undercounts
+// every long word: ashkurak is two edits from Ashura and one from Ashkurak, so
+// the ball-only count called it a p2 specialist when it was the p2+p7 bridge
+// that carried 2026-12-01 past 400. Every candidate is one edit from its anchor,
+// so any alias it can also reach lies within 1 + 2 = 3 edits of that anchor --
+// the near-set is what makes the full-budget scan affordable.
 export function generateCandidates(vocab){
-  const counts = new Map();
-  for(const [pid, list] of Object.entries(vocab)){
+  const all = [];
+  for(const [pid, list] of Object.entries(vocab))
     for(const alias of list){
       if(/\s/.test(alias)) continue;               // a token of a phrase is not an alias
-      const a = alias.toLowerCase();
-      for(const w of oneEditBall(a)){
-        let e = counts.get(w);
-        if(!e){ e = { w, prompts: new Map() }; counts.set(w, e); }
+      all.push({ pid, a: alias.toLowerCase() });
+    }
+  const near = all.map(() => []);
+  for(let i = 0; i < all.length; i++){
+    near[i].push(all[i]);
+    for(let j = i + 1; j < all.length; j++){
+      if(Math.abs(all[i].a.length - all[j].a.length) > 3) continue;
+      if(editDistance(all[i].a, all[j].a) <= 3){ near[i].push(all[j]); near[j].push(all[i]); }
+    }
+  }
+  const found = new Map();
+  for(let i = 0; i < all.length; i++){
+    for(const w of oneEditBall(all[i].a)){
+      if(found.has(w)) continue;
+      const b = editBudget(w), hit = new Map();
+      for(const { pid, a } of near[i]){
+        if(hit.has(pid) && a !== w) continue;    // first alias per prompt, unless this one is exact
         // Prefer recording the EXACT alias when one exists: measured on the
         // boden climb, a hit through an exact alias survived all 13 one-edit
         // moves while every hit through a repair broke. An exact hit is a
         // foothold; a repaired one is a ledge.
-        if(!e.prompts.has(pid) || (w === a && e.prompts.get(pid) !== a)) e.prompts.set(pid, a);
+        if(editDistance(w, a) <= b) hit.set(pid, a);
       }
+      if(hit.size) found.set(w, hit);
     }
   }
-  return [...counts.values()]
-    .map(e => ({
-      w: e.w,
-      n: e.prompts.size,
-      exact: [...e.prompts.values()].filter(a => a === e.w).length,
-      hits: [...e.prompts].map(([p, a]) => `${p}:${a}${a === e.w ? '=' : ''}`),
+  return [...found]
+    .map(([w, hit]) => ({
+      w,
+      n: hit.size,
+      exact: [...hit.values()].filter(a => a === w).length,
+      hits: [...hit].map(([p, a]) => `${p}:${a}${a === w ? '=' : ''}`),
     }))
     .sort((a, b) => (b.n - a.n) || (b.exact - a.exact) || a.w.localeCompare(b.w));
 }
-
 function intersect(vocabFile, poolFile, top, min, generate){
   const vocab = JSON.parse(readFileSync(vocabFile, 'utf8'));
   const sizes = Object.entries(vocab).map(([k, v]) => `${k}:${v.length}`).join(' ');
@@ -651,6 +672,14 @@ function selfcheck(){
   ok(mx.exact === 1, 'generate: matrix is EXACTLY the p2 alias, and a repair for the other two');
   ok(mx.hits.includes('p2:matrix='), 'generate: an exact hit is marked with =');
   ok(generateCandidates({ p1:['natrix'] }).find(x => x.w === 'qatrix').exact === 0, 'generate: a repair is not exact');
+  // The ball-only count could not see this one: ashkurak is EIGHT letters, so
+  // it buys two edits, and Ashura is exactly two away. Scored at one edit it
+  // looked like a p2 specialist; at its real budget it is the p2+p7 bridge
+  // that took 2026-12-01 past 400.
+  const far = generateCandidates({ p2:['ashkurak'], p7:['ashura'] }).find(x => x.w === 'ashkurak');
+  ok(far.n === 2, 'generate: an eight-letter candidate is scored at its full two-edit budget');
+  ok(generateCandidates({ p2:['zarah'], p7:['zorab'] }).find(x => x.w === 'zarah').n === 1,
+     'generate: five letters still buy one edit, so a two-edit alias stays out of reach');
 
   console.log(`lab selfcheck: ${n} checks ok`);
 }
