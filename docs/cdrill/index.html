@@ -253,7 +253,7 @@ async function run(){
   warm();
   $('#run').disabled = true;
   lastResult = '<p class="empty" id="stage">Compiling&hellip;</p>' +
-    '<p class="empty" style="font-size:12px">First run in a new browser fetches clang itself &mdash; about 58&nbsp;MB, once.</p>';
+    '<p class="empty" style="font-size:12px">First run in a new browser fetches clang itself &mdash; about 19&nbsp;MB gzipped, once.</p>';
   paint();
   const r = await CDrillRunner.grade($('#editor').value, cur,
                                      s => { const el = $('#stage'); if (el) el.textContent = s + '\u2026'; });
