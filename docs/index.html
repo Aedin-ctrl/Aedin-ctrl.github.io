@@ -1999,10 +1999,12 @@
 
   // Resolves to the one shared project's HTML, or null. Expiry is the Pi's own clock now,
   // not a guess made from commit dates.
-  // Shaped exactly like what temp.mjs mints (12 random bytes, base64url). Anything else
-  // is someone typing an address, and must not cost a round trip -- otherwise ordinary
-  // use of the address bar would spend the same budget that guards the unlock.
-  const TEMP_KEY_SHAPE = /^[A-Za-z0-9_-]{16}$/;
+  // Shaped like what temp.mjs mints: 12 random bytes of base64url, or a word chosen when
+  // the key is meant to be typed in here by hand. A path, a sentence or anything with a
+  // dot or a slash is someone typing an address and must not cost a round trip --
+  // otherwise ordinary use of the address bar would spend the budget that guards the
+  // unlock. Known routes never get this far (see the Enter handler).
+  const TEMP_KEY_SHAPE = /^[A-Za-z0-9_-]{4,24}$/;
 
   async function lookUpTempKey(typed){
     const key = typed.trim();
