@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDrill</title>
+<meta name="description" content="Practice C one concept at a time. The compiler runs in your browser.">
+<style>
+:root{
+  --bg:#0e1116; --panel:#151a21; --panel2:#1b212a; --line:#272e39;
+  --fg:#d7dde6; --dim:#8a95a5; --accent:#6ea8fe; --ok:#4ec47a; --bad:#ef6b73;
+  --warn:#e3b341; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{letter-spacing:.5px}
+header .sp{flex:1}
+#progress{color:var(--dim);font-size:12px}
+main{flex:1;display:grid;grid-template-columns:230px minmax(320px,1fr) minmax(380px,1.1fr);min-height:0}
+main>*{min-width:0;overflow:auto}
+aside{border-right:1px solid var(--line);background:var(--panel);padding:8px 0}
+.group{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.8px;padding:12px 14px 4px}
+.item{display:flex;gap:8px;align-items:center;padding:6px 14px;cursor:pointer;border-left:2px solid transparent}
+.item:hover{background:var(--panel2)}
+.item.on{background:var(--panel2);border-left-color:var(--accent);color:#fff}
+.item .tick{width:12px;color:var(--ok);font-size:12px}
+.item .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+section{padding:18px 22px;border-right:1px solid var(--line)}
+.tabs{display:flex;gap:4px;margin-bottom:14px}
+.tab{padding:4px 11px;border-radius:6px;cursor:pointer;color:var(--dim);font-size:13px}
+.tab.on{background:var(--panel2);color:#fff}
+h1{font-size:19px;margin:0 0 6px}
+.meta{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--dim)}
+.pill.easy{color:var(--ok)} .pill.medium{color:var(--warn)} .pill.hard{color:var(--bad)}
+.prose p{margin:0 0 12px} .prose h2{font-size:15px;margin:20px 0 8px}
+.prose ul{margin:0 0 12px;padding-left:20px}
+.prose code{font-family:var(--mono);font-size:12.5px;background:var(--panel2);padding:1px 5px;border-radius:4px}
+.prose pre{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:11px 13px;overflow:auto}
+.prose pre code{background:none;padding:0;font-size:12.5px;line-height:1.5}
+.req{margin:18px 0;padding:11px 13px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.req .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);margin-bottom:6px}
+.req span{display:inline-block;font-size:12px;background:var(--panel2);border-radius:5px;padding:2px 8px;margin:2px 4px 2px 0}
+.cases{font-family:var(--mono);font-size:12px}
+.case{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;background:var(--panel)}
+.case .nm{font-family:inherit;color:var(--dim);font-size:11px;margin-bottom:5px}
+.case .io{display:grid;grid-template-columns:52px 1fr;gap:3px 8px}
+.case .io i{color:var(--dim);font-style:normal}
+.case pre{margin:0;white-space:pre-wrap;word-break:break-word}
+#right{display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+button{font:inherit;font-size:13px;padding:5px 13px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
+button:hover{border-color:#3b4553}
+button.go{background:var(--accent);border-color:var(--accent);color:#0b0e13;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.bar .sp{flex:1}
+.bar .kbd{color:var(--dim);font-size:11px}
+#editor{flex:1 1 55%;width:100%;resize:none;border:0;outline:0;background:#0b0e13;color:#e6edf3;
+  font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;tab-size:4;min-height:160px}
+#out{flex:1 1 45%;overflow:auto;border-top:1px solid var(--line);background:var(--panel);padding:12px 14px;min-height:120px}
+.verdict{font-size:15px;font-weight:600;margin-bottom:10px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.missing{border-left:3px solid var(--warn);background:#1d1a12;border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:12px}
+.missing .lbl{color:var(--warn);font-size:12px;font-weight:600;margin-bottom:5px}
+.missing ul{margin:0;padding-left:18px}
+.check{font-size:12.5px;color:var(--dim);list-style:none;padding-left:2px;margin:0 0 10px}
+.check li{margin:2px 0}
+.check .y{color:var(--ok)} .check .n{color:var(--bad)}
+.res{border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:0 8px 8px 0;padding:8px 11px;margin-bottom:7px;background:var(--panel2);font-family:var(--mono);font-size:12px}
+.res.p{border-left-color:var(--ok)}
+.res .hd{display:flex;gap:8px;font-family:-apple-system,sans-serif;font-size:12.5px;margin-bottom:4px}
+.res .hd .s{font-weight:600}
+.res.p .hd .s{color:var(--ok)} .res .hd .s{color:var(--bad)}
+.res .io{display:grid;grid-template-columns:62px 1fr;gap:2px 8px;color:var(--dim)}
+.res .io b{color:var(--fg);font-weight:400;white-space:pre-wrap;word-break:break-word}
+.res .io b.got{color:var(--bad)}
+.cerr{font-family:var(--mono);font-size:12px;white-space:pre-wrap;background:#0b0e13;border:1px solid var(--line);
+  border-left:3px solid var(--bad);border-radius:0 8px 8px 0;padding:10px 12px;overflow:auto;max-height:260px}
+.hint{border-left:3px solid var(--accent);background:#101722;border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:8px}
+.hint .lbl{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+.empty{color:var(--dim);font-size:13px}
+@media(max-width:1100px){main{grid-template-columns:200px 1fr}#right{grid-column:1/-1;border-top:1px solid var(--line);height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <b>CDrill</b><span style="color:var(--dim);font-size:12px">C, one concept at a time</span>
+  <span class="sp"></span><span id="progress"></span>
+</header>
+<main>
+  <aside id="list"></aside>
+  <section id="mid"><p class="empty">Pick a concept on the left.</p></section>
+  <div id="right">
+    <div class="bar">
+      <button class="go" id="run">Run</button>
+      <button id="hint">Hint</button>
+      <button id="reset">Reset</button>
+      <span class="sp"></span>
+      <span class="kbd" id="status">&#8984;&#8629; to run</span>
+    </div>
+    <textarea id="editor" spellcheck="false" autocomplete="off" placeholder="Pick a concept to start."></textarea>
+    <div id="out"><p class="empty">Results show up here.</p></div>
+  </div>
+</main>
+<script src="cdrill.js"></script>
+<script src="runner.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => (s??'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KEY = 'cdrill.progress';
+let concepts = [], cur = null, lastResult = '', saveTimer = null, warmed = false;
+
+/* ---- progress lives in this browser; there is no server to keep it ---- */
+function progress(){
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+}
+function saveProgress(p){
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+}
+function entry(id){
+  const p = progress();
+  return p[id] || (p[id] = {code: null, solved: false, hints: 0, revealed: false});
+}
+function update(id, fields){
+  const p = progress();
+  p[id] = Object.assign({code: null, solved: false, hints: 0, revealed: false}, p[id], fields);
+  saveProgress(p);
+}
+
+/* tiny markdown: fences, inline code, bold, headings, bullets */
+function md(src){
+  const parts = esc(src).split(/```(?:c|text)?\n?/);
+  return parts.map((chunk,i) => {
+    if (i % 2) return '<pre><code>' + chunk.replace(/\n$/,'') + '</code></pre>';
+    return chunk.split(/\n{2,}/).map(block => {
+      block = block.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+      if (/^## /.test(block)) return '<h2>' + block.slice(3) + '</h2>';
+      if (/^[-*] /m.test(block) && /^[-*] /.test(block.trim()))
+        return '<ul>' + block.split('\n').map(l => '<li>' + l.replace(/^[-*]\s*/,'') + '</li>').join('') + '</ul>';
+      return block.trim() ? '<p>' + block.replace(/\n/g,'<br>') + '</p>' : '';
+    }).join('');
+  }).join('');
+}
+
+async function load(){
+  const r = await fetch('concepts.json', {cache: 'no-cache'});
+  const payload = await r.json();
+  const bytes = Uint8Array.from(atob(payload.data), c => c.charCodeAt(0));
+  concepts = JSON.parse(new TextDecoder().decode(bytes));
+  renderList();
+  const want = location.hash.slice(1);
+  openConcept(concepts.some(c => c.id === want) ? want : concepts[0].id);
+}
+
+function renderList(){
+  const done = concepts.filter(c => entry(c.id).solved).length;
+  $('#progress').textContent = concepts.length ? done + ' / ' + concepts.length + ' solved' : '';
+  let html = '', group = null;
+  for (const c of concepts){
+    if (c.group !== group){ group = c.group; html += '<div class="group">' + esc(group) + '</div>'; }
+    html += '<div class="item' + (cur && cur.id === c.id ? ' on' : '') + '" data-id="' + c.id + '">' +
+            '<span class="tick">' + (entry(c.id).solved ? '&#10003;' : '') + '</span>' +
+            '<span class="t">' + esc(c.title) + '</span></div>';
+  }
+  $('#list').innerHTML = html;
+  $('#list').querySelectorAll('.item[data-id]').forEach(el =>
+    el.onclick = () => openConcept(el.dataset.id));
+}
+
+function openConcept(id){
+  cur = concepts.find(c => c.id === id);
+  const e = entry(id);
+  cur.shownHints = cur.hints.slice(0, e.hints);
+  lastResult = '';
+  renderProblem();
+  renderList();
+  $('#editor').value = e.code != null ? e.code : cur.template;
+  $('#hint').disabled = !cur.hints.length || e.hints >= cur.hints.length;
+  $('#hint').textContent = cur.hints.length ? 'Hint (' + cur.hints.length + ')' : 'No hints';
+  history.replaceState(null, '', '#' + id);
+  paint();
+}
+
+function renderProblem(tab){
+  tab = tab || 'problem';
+  const d = cur, solved = entry(d.id).solved;
+  let body;
+  if (tab === 'problem'){
+    body = '<div class="prose">' + md(d.brief) + '</div>';
+    const req = d.requires.map(CDrill.describe), bad = d.forbids.map(CDrill.describe);
+    if (req.length || bad.length){
+      body += '<div class="req">';
+      if (req.length) body += '<div class="lbl">your answer must use</div>' +
+        req.map(r => '<span>' + esc(r) + '</span>').join('');
+      if (bad.length) body += '<div class="lbl" style="margin-top:8px">and must not use</div>' +
+        bad.map(r => '<span>' + esc(r) + '</span>').join('');
+      body += '</div>';
+    }
+    const shown = d.tests.filter(t => !t.hidden);
+    if (shown.length){
+      body += '<h2 style="font-size:15px;margin:22px 0 8px">Test cases</h2><div class="cases">' +
+        shown.map(t => '<div class="case"><div class="nm">' + esc(t.name) + '</div><div class="io">' +
+          (t.stdin ? '<i>stdin</i><pre>' + esc(t.stdin) + '</pre>' : '') +
+          '<i>expect</i><pre>' + esc(t.expect) + '</pre></div></div>').join('') + '</div>';
+      if (d.tests.length > shown.length)
+        body += '<p class="empty">and ' + (d.tests.length - shown.length) + ' hidden case(s).</p>';
+    }
+  } else {
+    body = '<div class="prose"><h2>A working answer</h2><pre><code>' + esc(d.solution) + '</code></pre>' +
+           '<h2>Why it works</h2>' + md(d.explanation) + '</div>';
+  }
+  $('#mid').innerHTML =
+    '<div class="tabs"><span class="tab' + (tab==='problem'?' on':'') + '" data-t="problem">Problem</span>' +
+    '<span class="tab' + (tab==='solution'?' on':'') + '" data-t="solution">Solution &amp; why</span></div>' +
+    '<h1>' + esc(d.title) + '</h1><div class="meta">' +
+    (d.difficulty ? '<span class="pill ' + esc(d.difficulty) + '">' + esc(d.difficulty) + '</span>' : '') +
+    '<span class="pill">' + esc(d.group) + '</span>' +
+    (solved ? '<span class="pill" style="color:var(--ok)">&#10003; solved</span>' : '') +
+    '</div>' + body;
+  $('#mid').querySelectorAll('.tab').forEach(el => el.onclick = () => {
+    if (el.dataset.t === 'solution') showSolution(); else renderProblem('problem');
+  });
+}
+
+function showSolution(){
+  const e = entry(cur.id);
+  if (!e.solved && !e.revealed &&
+      !confirm('Show the full solution for "' + cur.title + '"?\n\nTry the hints first - this gives the whole answer away.')) return;
+  update(cur.id, {revealed: true});
+  renderProblem('solution');
+}
+
+function hintsHtml(){
+  return (cur.shownHints || []).map((t, i) =>
+    '<div class="hint"><div class="lbl">Hint ' + (i+1) + ' of ' + cur.hints.length + '</div><div>' + md(t) + '</div></div>'
+  ).join('');
+}
+
+function paint(){
+  $('#out').innerHTML = hintsHtml() + lastResult || '<p class="empty">Results show up here.</p>';
+}
+
+function warm(){
+  if (warmed) return;
+  warmed = true;
+  CDrillRunner.warm();
+}
+
+async function run(){
+  if (!cur) return;
+  warm();
+  $('#run').disabled = true;
+  lastResult = '<p class="empty" id="stage">Compiling&hellip;</p>' +
+    '<p class="empty" style="font-size:12px">First run in a new browser fetches clang itself &mdash; about 58&nbsp;MB, once.</p>';
+  paint();
+  const r = await CDrillRunner.grade($('#editor').value, cur,
+                                     s => { const el = $('#stage'); if (el) el.textContent = s + '\u2026'; });
+  $('#run').disabled = false;
+  update(cur.id, {code: $('#editor').value, solved: entry(cur.id).solved || r.solved});
+
+  let h = '';
+  if (r.stage === 'compile'){
+    h += '<div class="verdict bad">Did not compile</div><div class="cerr">' + esc(r.compiler) + '</div>';
+  } else {
+    h += '<div class="verdict ' + (r.solved ? 'ok' : 'bad') + '">' +
+         (r.solved ? '&#10003; Solved'
+                   : (r.passed ? 'Tests pass, but not the way this concept asks' : 'Not right yet')) + '</div>';
+  }
+  const miss = r.requires.filter(x => !x.ok).map(x => x.text)
+    .concat(r.forbids.filter(x => !x.ok).map(x => 'you used ' + x.text + ", and this one doesn\'t allow it"));
+  if (miss.length)
+    h += '<div class="missing"><div class="lbl">What your code is missing</div><ul>' +
+         miss.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul></div>';
+  else if (r.requires.length)
+    h += '<ul class="check">' + r.requires.map(x => '<li><span class="y">&#10003;</span> uses ' + esc(x.text) + '</li>').join('') + '</ul>';
+
+  for (const t of r.tests){
+    if (t.skipped){
+      h += '<div class="res"><div class="hd"><span class="s">not run</span><span>' + esc(t.name) + '</span></div></div>';
+      continue;
+    }
+    h += '<div class="res' + (t.ok ? ' p' : '') + '"><div class="hd"><span class="s">' +
+         (t.ok ? 'pass' : 'fail') + '</span><span>' + esc(t.name) + (t.hidden ? ' (hidden)' : '') + '</span></div>';
+    if (!t.ok){
+      h += '<div class="io">';
+      if (t.stdin && !t.hidden) h += '<i>stdin</i><b>' + esc(t.stdin.trim()) + '</b>';
+      if (!t.hidden) h += '<i>expected</i><b>' + esc(t.expect) + '</b>';
+      h += '<i>you got</i><b class="got">' + (t.crash ? esc(t.crash) : (esc(t.got) || '<i>nothing</i>')) + '</b>';
+      if (t.note) h += '<i></i><b class="got">' + esc(t.note) + '</b>';
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  if (r.stage !== 'compile' && r.compiler.trim())
+    h += '<div class="cerr" style="border-left-color:var(--warn);margin-top:8px">' + esc(r.compiler.trim()) + '</div>';
+
+  lastResult = h;
+  paint();
+  if (r.solved){ renderProblem(); renderList(); }
+}
+
+function hint(){
+  const n = (cur.shownHints || []).length;
+  if (n >= cur.hints.length) return;
+  cur.shownHints = cur.hints.slice(0, n + 1);
+  update(cur.id, {hints: n + 1});
+  paint();
+  $('#hint').disabled = cur.shownHints.length >= cur.hints.length;
+}
+
+$('#run').onclick = run;
+$('#hint').onclick = hint;
+$('#reset').onclick = () => {
+  if (!cur || !confirm('Throw away your code and go back to the template?')) return;
+  update(cur.id, {code: null});
+  $('#editor').value = cur.template;
+};
+$('#editor').addEventListener('focus', warm, {once: true});
+$('#editor').addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); return run(); }
+  const t = e.target;
+  if (e.key === 'Tab'){
+    e.preventDefault();
+    t.setRangeText('    ', t.selectionStart, t.selectionEnd, 'end');
+  } else if (e.key === 'Enter'){
+    const line = t.value.slice(0, t.selectionStart).split('\n').pop();
+    const indent = line.match(/^[ \t]*/)[0] + (/[{(]\s*$/.test(line) ? '    ' : '');
+    if (indent){ e.preventDefault(); t.setRangeText('\n' + indent, t.selectionStart, t.selectionEnd, 'end'); }
+  }
+});
+$('#editor').addEventListener('input', () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => cur && update(cur.id, {code: $('#editor').value}), 600);
+});
+load().catch(e => { $('#mid').innerHTML = '<p class="empty">Could not load the concepts: ' + esc(e.message) + '</p>'; });
+</script>
+</body>
+</html>
