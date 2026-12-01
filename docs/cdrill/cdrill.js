@@ -80,6 +80,40 @@ function hasOwnFunction(code) {
   return functions(code).some(([name]) => name !== 'main');
 }
 
+
+/* ---- C++ ---- */
+
+function classNames(code) {
+  const out = [];
+  const re = /\bclass\s+([A-Za-z_]\w*)/g;
+  let m;
+  while ((m = re.exec(code))) out.push(m[1]);
+  return out;
+}
+
+/* A constructor DEFINITION: Name(...) { with a body, or Name::Name(. An object
+   declaration like `Student s("Ann");` has no body, so it does not count. */
+function hasConstructor(code) {
+  if (/\b([A-Za-z_]\w*)::\1\s*\(/.test(code)) return true;   // Name::Name(, class declared elsewhere
+  return classNames(code).some(n =>
+    new RegExp('(^|[^\\w~])' + n + '\\s*\\([^;)]*\\)\\s*(:[^{;]*)?\\{', 'm').test(code) ||
+    new RegExp('\\b' + n + '::' + n + '\\s*\\(').test(code));
+}
+
+function baseNames(code) {
+  const out = [];
+  const re = /\bclass\s+\w+\s*:\s*(?:public|protected|private)\s+([A-Za-z_]\w*)/g;
+  let m;
+  while ((m = re.exec(code))) out.push(m[1]);
+  return out;
+}
+
+/* : Base(...) in a constructor's initialization section. */
+function hasBaseCtorCall(code) {
+  return baseNames(code).some(b =>
+    new RegExp('\\)\\s*:[^{;]*\\b' + b + '\\s*\\(').test(code));
+}
+
 /* key -> [human description, regex or predicate] */
 const CONSTRUCTS = {
   'loop':        ['a loop (for / while / do)', /\b(for|while|do)\s*[({]/],
@@ -106,6 +140,40 @@ const CONSTRUCTS = {
   'file-io':     ['file I/O (fopen / fclose)', /\bfopen\s*\(/],
   'sizeof':      ['sizeof', /\bsizeof\b/],
   'const':       ['const', /\bconst\b/],
+  /* --- C++ --- */
+  'class':          ['a class', /\bclass\s+\w+/],
+  'inheritance':    ['a derived class (class D : public B)', /\bclass\s+\w+\s*:\s*(public|protected|private)\s+\w+/],
+  'constructor':    ['a constructor', hasConstructor],
+  'destructor':     ['a destructor (~ClassName)', /~\s*\w+\s*\(\s*\)/],
+  'virtual':        ['virtual', /\bvirtual\b/],
+  'virtual-destructor': ['a virtual destructor', /\bvirtual\s*~/],
+  'pure-virtual':   ['a pure virtual function (= 0)', /\bvirtual\b[^;{]*=\s*0\s*;/],
+  'member-init-list': ['an initialization section ( : member(value) )', /\)\s*:\s*\w+\s*[({]/],
+  'base-constructor-call': ['a call to the base constructor in the initialization section', hasBaseCtorCall],
+  'operator-overload': ['an overloaded operator', /\boperator\s*(\+\+|--|\+|-|\*|\/|%|==|!=|<=|>=|<<|>>|<|>|\[\s*\]|=)/],
+  'operator<<':     ['operator<<', /\boperator\s*<</],
+  'operator[]':     ['operator[]', /\boperator\s*\[\s*\]/],
+  'operator=':      ['operator=', /\boperator\s*=\s*\(/],
+  'copy-constructor': ['a copy constructor ( ClassName(const ClassName&) )', /([A-Za-z_]\w*)\s*\(\s*const\s+\1\s*&/],
+  'friend':         ['a friend declaration', /\bfriend\b/],
+  'const-member':   ['a const member function ( ) const', /\)\s*const\b/],
+  'reference-param': ['a reference parameter (Type& name)', /[\w>\]]\s*&\s*\w+\s*[,)]/],
+  'new':            ['new', /\bnew\b/],
+  'new-array':      ['new Type[n]', /\bnew\s+[\w:<>]+\s*\[/],
+  'delete':         ['delete', /\bdelete\b/],
+  'delete-array':   ['delete [ ]', /\bdelete\s*\[\s*\]/],
+  'this':           ['this', /\bthis\b/],
+  'self-assignment-check': ['the self-assignment guard (this == &right)', /this\s*==\s*&/],
+  'vector':         ['a vector', /\bvector\s*</],
+  'push-back':      ['push_back', /\.push_back\s*\(/],
+  'string-class':   ['a std::string', /\bstring\b/],
+  'substr':         ['substr', /\.substr\s*\(/],
+  'getline':        ['getline', /\bgetline\s*\(/],
+  'protected':      ['protected', /\bprotected\s*:/],
+  'static-cast':    ['static_cast', /\bstatic_cast\s*</],
+  'nullptr':        ['nullptr', /\bnullptr\b/],
+  'namespace':      ['a namespace', /\bnamespace\b/],
+  'cout':           ['cout', /\bcout\b/],
   'global':      ['a global variable', /^[ \t]*(static\s+)?(unsigned\s+|signed\s+)?(char|int|long|short|float|double)\b[^(\n]*;[ \t]*$/m],
 };
 
@@ -137,6 +205,6 @@ function normalise(s) {
 
 function text(v) { return Array.isArray(v) ? v.join('\n') : (v == null ? '' : String(v)); }
 
-root.CDrill = {stripNonCode, functions, CONSTRUCTS, describe, uses,
+root.CDrill = {stripNonCode, functions, classNames, CONSTRUCTS, describe, uses,
                checkConstructs, normalise, text};
 })(typeof self !== 'undefined' ? self : this);

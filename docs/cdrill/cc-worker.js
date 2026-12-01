@@ -4,12 +4,31 @@
 'use strict';
 importScripts('toolchain/shared.js');
 
-const CC_ARGS = [
+const BASE_ARGS = [
   '-disable-free', '-isysroot', '/',
-  '-internal-isystem', '/include',
-  '-internal-isystem', '/lib/clang/8.0.1/include',
   '-ferror-limit', '19', '-fmessage-length', '0', '-fno-color-diagnostics',
 ];
+/* C or C++: different headers, different libraries. The C++ include dir has to
+   come FIRST - libc++'s cstddef does #include_next <stddef.h> and only finds
+   clang's builtin copy if that one is searched after it. */
+const LANGS = {
+  c: {
+    file: 'prog.c',
+    args: ['-internal-isystem', '/include',
+           '-internal-isystem', '/lib/clang/8.0.1/include',
+           '-std=c11', '-x', 'c'],
+    libs: ['-lc', '-lm'],
+  },
+  cpp: {
+    file: 'prog.cpp',
+    args: ['-internal-isystem', '/include/c++/v1',
+           '-internal-isystem', '/include',
+           '-internal-isystem', '/lib/clang/8.0.1/include',
+           '-std=c++11', '-x', 'c++'],
+    libs: ['-lc', '-lm', '-lc++', '-lc++abi'],
+  },
+};
+
 const STACK = 1024 * 1024;
 
 let api = null, prog = null, sink = () => {};
@@ -45,17 +64,17 @@ async function ready() {
   return api.ready;
 }
 
-async function build(source) {
+async function build(source, lang) {
+  const L = LANGS[lang] || LANGS.c;
   await ready();
   let diag = '';
   sink = s => { diag += s; };
   prog = null;
-  api.memfs.addFile('prog.c', source);
+  api.memfs.addFile(L.file, source);
   try {
     const clang = await api.getModule('toolchain/clang.wasm');
-    await api.run(clang, 'clang', '-cc1', '-emit-obj', ...CC_ARGS,
-                  '-O0', '-std=c11', '-Wall', '-Wextra',
-                  '-o', 'prog.o', '-x', 'c', 'prog.c');
+    await api.run(clang, 'clang', '-cc1', '-emit-obj', ...BASE_ARGS, ...L.args,
+                  '-O0', '-Wall', '-Wextra', '-o', 'prog.o', L.file);
   } catch (e) {
     return {ok: false, stage: 'compile', diag: clean(diag)};
   }
@@ -63,7 +82,7 @@ async function build(source) {
     const lld = await api.getModule('toolchain/lld.wasm');
     await api.run(lld, 'wasm-ld', '--no-threads', '-z', `stack-size=${STACK}`,
                   '-Llib/wasm32-wasi', 'lib/wasm32-wasi/crt1.o', 'prog.o',
-                  '-lc', '-lm', '-o', 'prog.wasm');
+                  ...L.libs, '-o', 'prog.wasm');
     prog = await WebAssembly.compile(api.memfs.getFileContents('prog.wasm').slice().buffer);
   } catch (e) {
     return {ok: false, stage: 'link', diag: clean(diag) + '\n' + e.message};
@@ -98,7 +117,7 @@ self.onmessage = async ev => {
   let result;
   try {
     if (kind === 'warm') { await ready(); result = {ok: true}; }
-    else if (kind === 'build') result = await build(data);
+    else if (kind === 'build') result = await build(data.source, data.lang);
     else if (kind === 'run') result = await run(data);
     else result = {error: 'unknown message ' + kind};
   } catch (e) {

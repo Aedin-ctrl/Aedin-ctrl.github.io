@@ -57,8 +57,10 @@ async function grade(code, concept, onStage) {
   if (onStage) onStage('compiling');
   let built;
   try {
-    built = await call('build', code + (concept.harness ? '\n\n' + concept.harness : ''),
-                       BUILD_TIMEOUT_MS);
+    built = await call('build',
+      {source: code + (concept.harness ? '\n\n' + concept.harness : ''),
+       lang: concept.lang || 'c'},
+      BUILD_TIMEOUT_MS);
   } catch (e) {
     out.stage = 'compile';
     out.compiler = e.timeout ? 'The compiler took too long to answer. Try Run again.'
@@ -66,6 +68,11 @@ async function grade(code, concept, onStage) {
     return out;
   }
   out.compiler = built.diag || '';
+  // The vendored libc++abi was built without exception support, so try/catch
+  // cannot link. Say that instead of leaving clang's bare wording.
+  if (/exceptions disabled|__cxa_(throw|begin_catch|allocate_exception)/.test(out.compiler))
+    out.compiler += '\n\nNote: this in-browser toolchain has no C++ exception support, so ' +
+                    'try / catch / throw cannot run here. Revise exceptions from your notes instead.';
   if (!built.ok) { out.stage = 'compile'; return out; }
 
   const tests = concept.tests || [];
