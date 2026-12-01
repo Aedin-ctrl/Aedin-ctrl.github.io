@@ -738,9 +738,8 @@
              trad/data it never hides. -->
         <button class="tab-btn" data-tab="vid">vid</button>
         <!-- Shown only while the projects tab (or one of these) is open. -->
-        <button class="tab-btn" data-tab="trad" data-market hidden>trad</button>
-        <!-- Same gating as trad: crypto window research, paper only. -->
-        <button class="tab-btn" data-tab="data" data-market hidden>data</button>
+        <button class="tab-btn" data-tab="trad" data-market hidden>trading</button>
+
         <!-- Not a tab. It slides out of the trad tab while the test page is open
              and collapses back the moment you go anywhere else, smaller and tighter
              than a real tab so it reads as part of trad rather than a sibling. -->
@@ -752,9 +751,9 @@
         <!-- Same deal as bloom: the calibration board is part of trad's work,
              not a sibling of it, so it only exists while trad is open. -->
         <button class="tab-btn" id="arbTab" data-tab="arb" data-route="/trad/arb" hidden>arb</button>
-          <!-- Set by the backup-state fetch below; stays hidden if the
-               collector box or the Pi is unreachable. -->
-          <span class="backup-tag" id="backupTag" hidden><i></i><span id="backupTagText"></span></span>
+        <!-- Same again: crypto window research, paper only, now archived. -->
+        <button class="tab-btn" id="dataTab" data-tab="data" data-route="/trad/data" hidden>data</button>
+
         <!-- Shown on the right while the secret panel is unlocked. -->
         <span class="tab-secret" id="secretTabs" hidden>
           <button class="tab-btn" data-tab="secret_projects" data-route="/secret_projects">secret projects</button>
@@ -917,6 +916,15 @@
               <p class="proj-tags">Built with JavaScript. Every pixel and every sound is generated while the game runs &mdash; 2026</p>
             </div>
             <button class="proj-link" data-path="/projects/games">View project</button>
+          </div>
+          <div class="project-row">
+            <span class="proj-index">07</span>
+            <div>
+              <span class="proj-title">Trading</span>
+              <p class="proj-desc">Eighteen trading strategies built, measured and switched off. The boards are the record, frozen on the day the collectors stopped.</p>
+              <p class="proj-tags">Built with Python and JavaScript. 15 million recorded price snapshots, a Monte Carlo lab and a paper trader that never placed an order &mdash; every strategy tested came out negative, which is the result &mdash; 2026</p>
+            </div>
+            <button class="proj-link" data-path="/trad">View project</button>
           </div>
           </div>
 
@@ -1474,10 +1482,10 @@
     '/vid': { type:'iframe', src:'vid/', title:'Vid \u2014 Cathode Desk, the video library' },
     '/news': { type:'iframe', src:'news/', title:'News' },
     '/trad': { type:'iframe', src:'trad/', title:'Trad — trading models, built and measured' },
-    '/data': { type:'iframe', src:'data/', title:'Data — crypto up/down windows across three venues, paper only' },
     '/trad/test': { type:'iframe', src:'trad/mc/', title:'Test — walk-forward, parameter sensitivity and Monte Carlo' },
     '/trad/bloom': { type:'iframe', src:'bloom/', title:'Bloom — a market terminal' },
     '/trad/arb': { type:'iframe', src:'arb/', title:'Arb — prediction-market calibration' },
+    '/trad/data': { type:'iframe', src:'data/', title:'Data — crypto up/down windows across three venues, paper only' },
     '/projects/cal-tracker': { type:'iframe', src:'cal/', title:'Cal Tracker' },
     '/projects/hallway-marathon': { type:'iframe', src:'https://hallway-marathon.github.io', title:'Hallway Marathon event site' },
     '/projects/casino': { type:'iframe', src: CASINO_BASE, title:'Casino practice tools' },
@@ -1532,6 +1540,7 @@
     // arb used to be its own tab. Anything still pointing at the old path --
     // a typed address, a data-path link -- lands on the new one.
     if(p === '/arb') p = '/trad/arb';
+    if(p === '/data') p = '/trad/data';
     return p;
   }
 
@@ -1572,6 +1581,7 @@
   const subTab = document.getElementById('subTab');
   const bloomTab = document.getElementById('bloomTab');
   const arbTab = document.getElementById('arbTab');
+  const dataTab = document.getElementById('dataTab');
   function highlightTab(path){
     const tab = path === '/' ? 'general' : path.startsWith('/secret_projects/devices') ? 'devices' : path.split('/')[1];
     buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -1588,13 +1598,15 @@
     bloomTab.classList.toggle('active', path === '/trad/bloom');
     arbTab.hidden = !inTrad;
     arbTab.classList.toggle('active', path === '/trad/arb');
+    dataTab.hidden = !inTrad;
+    dataTab.classList.toggle('active', path === '/trad/data');
     syncMarketTabs(tab);
   }
 
-  // trad and data sit behind projects: they appear when projects is open, stay
-  // while either is itself open so they can be clicked, and go away elsewhere.
+  // trading sits behind projects: it appears when projects is open, stays
+  // while it is itself open so it can be clicked, and goes away elsewhere.
   const marketTabs = [...document.querySelectorAll('.tab-btn[data-market]')];
-  const MARKET_HOSTS = new Set(['projects', 'trad', 'data']);
+  const MARKET_HOSTS = new Set(['projects', 'trad']);
   function syncMarketTabs(tab){
     const show = MARKET_HOSTS.has(tab);
     marketTabs.forEach(b => { b.hidden = !show; });
@@ -2238,30 +2250,6 @@
     highlightTab(path);
   });
 
-  /* ---- calibration backup reminder -------------------------------------
-     Reads the status the collector box publishes through the arb feed. Shows a
-     tag once it has been a week since the data was last pulled down (or if it
-     never has been and a backup is waiting). Silent on any failure -- a tag
-     that appeared because the Pi was asleep would be worse than no tag. */
-  (async function backupTag(){
-    const el = document.getElementById('backupTag');
-    const txt = document.getElementById('backupTagText');
-    if(!el || !txt) return;
-    try{
-      const res = await fetch('https://arb.aedinlai.com/backup-state.json', {cache:'no-store'});
-      if(!res.ok) return;
-      const st = await res.json();
-      if(!st || !st.backup_count) return;
-      const days = (typeof st.days_since_download === 'number') ? st.days_since_download : null;
-      const never = !st.last_download;
-      if(!never && !(days !== null && days >= 7)) return;
-      const mb = (st.total_bytes/1048576).toFixed(0);
-      txt.textContent = never
-        ? ('backup ready — ' + st.backup_count + ' waiting, ' + mb + ' MB')
-        : ('backup ready — ' + Math.floor(days) + 'd since last download');
-      el.hidden = false;
-    }catch(e){ /* offline, blocked, or malformed: show nothing */ }
-  })();
 
   // Today's word, from the nightly Krillion run (docs/krillion/). Only shows a
   // word the run found today: a stale index means the Pi missed its run, and

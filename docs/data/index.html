@@ -364,6 +364,8 @@
   a{color:var(--s1)}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
        background:#f1f0ec;border-radius:4px;padding:1px 4px}
+  .archived{background:#fff8e1;border:1px solid #e8d9a0;border-radius:9px;
+       padding:9px 12px;margin-top:12px;font-size:13px;color:#5c4a16;line-height:1.5}
 </style>
 </head>
 <body>
@@ -373,6 +375,7 @@
     <span class="paperchip">paper</span>
     <span class="tag" id="stamp">loading…</span>
   </header>
+  <p class="archived"><b>Archived 1 December 2026.</b> The collectors were switched off on this date and this page now reads a frozen snapshot. Everything below &mdash; including any live health check or countdown &mdash; describes that moment, not today.</p>
   <div class="banner" id="staleBanner" hidden></div>
   <div class="banner bad" id="invBanner" hidden></div>
   <div class="prereg" id="preregBar" hidden></div>
@@ -488,7 +491,9 @@
   // The feed rides the existing arb tunnel on a path, so it needs no DNS
   // record of its own. A local copy of this page falls back to a sibling
   // file so it can be opened straight off disk.
-  var FEEDS = ['https://arb.aedinlai.com/data/index.json', 'index.json'];
+  // Archived 2026-12-01: collector off, Pi feed retired. The local snapshot
+  // beside this page is now the only source.
+  var FEEDS = ['index.json'];
   var D = null;
   // Windows needed before a hit rate is presented as anything but noise.
   // Four windows can read '+34 pts of edge' and mean nothing at all.
