@@ -1,6 +1,10 @@
 # Search engines are welcome.
 User-agent: *
 Allow: /
+# ...except the typr download page, which is unlisted: reachable if you have
+# the link, not indexed. A second "User-agent: *" group would be ignored by
+# most crawlers, so it belongs in this one.
+Disallow: /typr/
 
 # Bulk scrapers used for model training are not.
 User-agent: GPTBot
