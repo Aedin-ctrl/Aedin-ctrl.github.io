@@ -22,7 +22,7 @@ BASE_URL="${TYPR_BASE_URL:-https://www.aedinlai.com}"
 # carries its own rewriter, so it never needs the network after this.
 APP_URL="https://github.com/Aedin-ctrl/Aedin-ctrl.github.io/releases/download/typr-current/typr.zip"
 if [ -n "${TYPR_BASE_URL:-}" ]; then APP_URL="$BASE_URL/downloads/typr.zip"; fi
-APP_SHA256="a115c5d0c672581a692f613c79b9cb9620c2a52f8e27ebd6b1ef42f50faddd55"
+APP_SHA256="d06ffcbaf78ab25675790e511dad3732036c744787491561f122717a8231ae13"
 # The developer team that signs typr. Anyone who tampers with the
 # download can change the zip, but can't produce this signature.
 APP_TEAM_ID="N2XQ4P7AN5"
