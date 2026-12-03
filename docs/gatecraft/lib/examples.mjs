@@ -98,6 +98,147 @@ export const EXAMPLES = {
     wires: [[0, 0, 3, 0], [1, 0, 3, 1], [1, 0, 4, 0], [2, 0, 4, 1], [0, 0, 5, 0], [2, 0, 5, 1],
             [3, 0, 6, 0], [4, 0, 6, 1], [6, 0, 7, 0], [5, 0, 7, 1], [7, 0, 8, 0]],
   },
+
+  // ---- the storage elements, as they come up in a digital logic exam ----
+  //
+  // The dff part on the palette is a finished flip-flop; these build the same ideas out of gates so
+  // you can see why each one behaves the way it does. The difference that matters: a LATCH is
+  // level-sensitive (it follows its input the whole time it is enabled) and a FLIP-FLOP is
+  // edge-triggered (it looks at its input only at the instant the clock rises).
+
+  'D latch (enable)': {
+    why: 'Enable on: Q follows D. Enable off: it freezes',
+    // The Q-bar gate is listed before the Q gate on purpose: a cross-coupled pair settles into
+    // whichever of the two is worked out first, so this is what makes it come up with Q off.
+    parts: [['in', 40, 60, 'D'], ['in', 40, 200, 'Enable'], ['not', 150, 55],
+            ['and', 260, 40], ['and', 260, 170], ['nor', 420, 190], ['nor', 420, 60],
+            ['out', 560, 68, 'Q']],
+    wires: [
+      [0, 0, 2, 0],                      // D inverted
+      [0, 0, 3, 0], [1, 0, 3, 1],        // Set   = D  AND Enable
+      [2, 0, 4, 0], [1, 0, 4, 1],        // Reset = D' AND Enable
+      [3, 0, 5, 0], [6, 0, 5, 1],        // the same cross-coupled NOR pair as the latch above
+      [4, 0, 6, 0], [5, 0, 6, 1],
+      [6, 0, 7, 0],
+    ],
+  },
+
+  'D flip-flop, inside': {
+    why: 'Two D latches back to back — this is what the dff part is',
+    parts: [
+      ['in', 20, 50, 'D'], ['clock', 20, 250], ['not', 110, 245], ['not', 110, 50],
+      ['and', 200, 25], ['and', 200, 130], ['nor', 310, 145], ['nor', 310, 35],
+      ['and', 420, 25], ['and', 420, 130], ['nor', 530, 145], ['nor', 530, 35],
+      ['out', 650, 45, 'Q'],
+    ],
+    wires: [
+      [1, 0, 2, 0], [0, 0, 3, 0],
+      [0, 0, 4, 0], [2, 0, 4, 1],        // master is open while the clock is LOW, so it follows D
+      [3, 0, 5, 0], [2, 0, 5, 1],
+      [4, 0, 6, 0], [7, 0, 6, 1],        // master latch (its Q-bar gate first, so it comes up off)
+      [5, 0, 7, 0], [6, 0, 7, 1],
+      [7, 0, 8, 0], [1, 0, 8, 1],        // slave is open while the clock is HIGH
+      [6, 0, 9, 0], [1, 0, 9, 1],        // so the value that lands on Q is the one D had at the rise
+      [8, 0, 10, 0], [11, 0, 10, 1],
+      [9, 0, 11, 0], [10, 0, 11, 1],
+      [11, 0, 12, 0],
+    ],
+  },
+
+  'T flip-flop': {
+    why: 'T off holds, T on toggles every tick',
+    parts: [['in', 40, 70, 'T'], ['clock', 40, 200], ['xor', 170, 60], ['dff', 300, 60],
+            ['out', 460, 70, 'Q']],
+    wires: [[0, 0, 2, 0], [3, 0, 2, 1], [2, 0, 3, 0], [1, 0, 3, 1], [3, 0, 4, 0]],
+  },
+
+  'JK flip-flop': {
+    why: 'Set, reset, hold — and both on toggles',
+    parts: [['in', 30, 40, 'J'], ['in', 30, 160, 'K'], ['clock', 30, 280],
+            ['and', 170, 30], ['not', 150, 160], ['and', 270, 150], ['or', 390, 70],
+            ['dff', 510, 70], ['out', 660, 80, 'Q']],
+    wires: [
+      [0, 0, 3, 0], [7, 1, 3, 1],        // J AND Q'  — set when J is on and it is off
+      [1, 0, 4, 0], [4, 0, 5, 0], [7, 0, 5, 1],   // K' AND Q — stay on unless K says otherwise
+      [3, 0, 6, 0], [5, 0, 6, 1],
+      [6, 0, 7, 0], [2, 0, 7, 1], [7, 0, 8, 0],
+    ],
+  },
+
+  'Shift register': {
+    why: 'One bit moves along per tick — 4 ticks to load 4 bits',
+    parts: [['in', 30, 60, 'Data'], ['clock', 30, 230],
+            ['dff', 160, 40], ['dff', 300, 40], ['dff', 440, 40], ['dff', 580, 40],
+            ['out', 175, 170, 'Q1'], ['out', 315, 170, 'Q2'], ['out', 455, 170, 'Q3'], ['out', 595, 170, 'Q4']],
+    wires: [
+      [0, 0, 2, 0], [2, 0, 3, 0], [3, 0, 4, 0], [4, 0, 5, 0],     // each stage feeds the next
+      [1, 0, 2, 1], [1, 0, 3, 1], [1, 0, 4, 1], [1, 0, 5, 1],     // all four share one clock
+      [2, 0, 6, 0], [3, 0, 7, 0], [4, 0, 8, 0], [5, 0, 9, 0],
+    ],
+  },
+
+  'Register with load': {
+    why: 'Load on: it takes the inputs. Load off: it keeps what it has',
+    parts: [
+      ['in', 20, 30, 'Load'], ['in', 20, 110, 'In 1'], ['in', 20, 250, 'In 2'], ['clock', 20, 330],
+      ['not', 110, 30],
+      ['and', 200, 70], ['and', 200, 150], ['or', 310, 105], ['dff', 410, 95], ['out', 550, 105, 'Bit 1'],
+      ['and', 200, 215], ['and', 200, 295], ['or', 310, 250], ['dff', 410, 240], ['out', 550, 250, 'Bit 2'],
+    ],
+    wires: [
+      [0, 0, 4, 0],
+      // each bit is a flip-flop in front of a chooser: D = Load·In + Load'·Q
+      [0, 0, 5, 0], [1, 0, 5, 1], [4, 0, 6, 0], [8, 0, 6, 1],
+      [5, 0, 7, 0], [6, 0, 7, 1], [7, 0, 8, 0], [3, 0, 8, 1], [8, 0, 9, 0],
+      [0, 0, 10, 0], [2, 0, 10, 1], [4, 0, 11, 0], [13, 0, 11, 1],
+      [10, 0, 12, 0], [11, 0, 12, 1], [12, 0, 13, 0], [3, 0, 13, 1], [13, 0, 14, 0],
+    ],
+  },
+
+  // ---- the two ways to build a detector, side by side ----
+  //
+  // Same job: light up on two 1s in a row. The Mealy one reads the input as well as the state, so
+  // it answers in the same instant; the Moore one reads only the state, so its answer is steady but
+  // arrives a tick later. That trade — fast and twitchy against late and clean — is the whole point.
+
+  'Mealy: two 1s in a row': {
+    why: 'Output reads the state AND the input, so it answers at once',
+    parts: [['in', 40, 60, 'x'], ['clock', 40, 200], ['dff', 180, 60], ['and', 350, 120],
+            ['out', 500, 130, 'y']],
+    wires: [[0, 0, 2, 0], [1, 0, 2, 1], [2, 0, 3, 0], [0, 0, 3, 1], [3, 0, 4, 0]],
+  },
+
+  'Moore: two 1s in a row': {
+    why: 'Output reads the state only, so it lands one tick later',
+    parts: [['in', 20, 50, 'x'], ['clock', 20, 300], ['and', 150, 150], ['and', 290, 90],
+            ['or', 150, 250], ['and', 290, 230], ['dff', 430, 70], ['dff', 430, 220],
+            ['out', 590, 230, 'y']],
+    wires: [
+      [7, 1, 2, 0], [6, 1, 2, 1],        // Q1' AND Q0'  — the "nothing seen yet" state
+      [2, 0, 3, 0], [0, 0, 3, 1],        // D0 = Q1'Q0'x
+      [7, 0, 4, 0], [6, 0, 4, 1],
+      [0, 0, 5, 0], [4, 0, 5, 1],        // D1 = x(Q1 + Q0)
+      [3, 0, 6, 0], [1, 0, 6, 1],
+      [5, 0, 7, 0], [1, 0, 7, 1],
+      [7, 0, 8, 0],                       // y = Q1, the state itself
+    ],
+  },
+
+  'Counter with enable': {
+    why: 'Counts only while Enable is on: D0 = Q0 xor x, D1 = Q1 xor Q0x',
+    parts: [['in', 20, 60, 'Enable'], ['clock', 20, 300], ['xor', 160, 50], ['and', 160, 180],
+            ['xor', 300, 190], ['dff', 440, 40], ['dff', 440, 180],
+            ['and', 600, 270], ['out', 600, 50, 'Bit 1'], ['out', 600, 160, 'Bit 2'],
+            ['out', 730, 280, 'y']],
+    wires: [
+      [5, 0, 2, 0], [0, 0, 2, 1],        // the low bit flips whenever we are counting
+      [5, 0, 3, 0], [0, 0, 3, 1],        // the high bit flips only when the low one is about to wrap
+      [6, 0, 4, 0], [3, 0, 4, 1],
+      [2, 0, 5, 0], [1, 0, 5, 1], [4, 0, 6, 0], [1, 0, 6, 1],
+      [6, 0, 7, 0], [5, 0, 7, 1],        // y = both bits on, i.e. the count is 3
+      [5, 0, 8, 0], [6, 0, 9, 0], [7, 0, 10, 0],
+    ],
+  },
 };
 
 // Turn one of the compact definitions above into a circuit the engine can run.

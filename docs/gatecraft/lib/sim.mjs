@@ -33,8 +33,9 @@ export const PARTS = {
   // D flip-flop: copies D to Q on the clock's rising edge, and holds it the rest of the time.
   // This is what lets a circuit remember anything.
   dff:   { name: 'D flip-flop', ins: 2, outs: 2, w: 66, h: 56, pinNames: { ins: ['D', 'CLK'], outs: ['Q', 'Q̅'] },
-           step: ([d, clk], mem) => {
-             if (clk === HIGH && mem.lastClk !== HIGH) mem.q = d;      // rising edge
+           seq: true,
+           step: ([d, clk], mem, priming) => {
+             if (!priming && clk === HIGH && mem.lastClk !== HIGH) mem.q = d;   // rising edge
              mem.lastClk = clk;
              const q = mem.q ? HIGH : LOW;
              return [q, q ? LOW : HIGH];
@@ -167,24 +168,37 @@ export function simulate(rawCircuit, memory, { maxPasses = 60 } = {}) {
   }
 
   let settled = false, passes = 0;
-  for (; passes < maxPasses && !settled; passes++) {
+  const run = (priming) => {
+   settled = false;
+   for (; passes < maxPasses && !settled; passes++) {
     settled = true;
+    // Parts with memory read the values as they were when the pass began. Without this a chain of
+    // flip-flops all clocked together is decided by the order they happen to sit in the parts list:
+    // a shift register would shoot its input through every stage in one tick instead of moving it
+    // along one. A pass is one gate delay, and nothing travels further than that in a single delay.
+    const atPassStart = new Map(values);
     for (const p of parts) {
       const def = PARTS[p.type];
       if (!def) continue;
       const mem = memory.get(p.id) || (memory.set(p.id, {}), memory.get(p.id));
-      const ins = [];
+      const ins = [], read = def.seq ? atPassStart : values;
       for (let i = 0; i < def.ins; i++) {
         const src = feeds.get(key(p.id, 'in', i));
-        ins.push(src ? values.get(src) ?? LOW : LOW);       // an unwired input reads low
+        ins.push(src ? read.get(src) ?? LOW : LOW);         // an unwired input reads low
       }
-      const outs = def.step(ins, mem) || [];
+      const outs = def.step(ins, mem, priming) || [];
       for (let i = 0; i < def.outs; i++) {
         const k = key(p.id, 'out', i), next = outs[i] ? HIGH : LOW;
         if (values.get(k) !== next) { values.set(k, next); settled = false; }
       }
     }
-  }
+   }
+  };
+  // A circuit the engine has never run yet is let settle once with the flip-flops asleep. Starting
+  // from all-zero wires, a Q̅ coming up to its resting HIGH looks exactly like a clock edge to the
+  // next stage — which powered a two-bit ripple counter up at 3 instead of 0.
+  if (!carried) { run(true); passes = 0; }
+  run(false);
   return { values, settled, passes };
 }
 

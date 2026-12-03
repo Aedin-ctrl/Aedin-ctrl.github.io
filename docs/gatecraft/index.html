@@ -201,9 +201,11 @@
 <script type="module">
 import { PARTS, simulate, valueAt, truthTable, problems, pinPos, NETS, readoutValue,
          CHIP, isChip, chipName, chipShape, defOf, chipPins,
-         autoLabels, pinLabel, connections } from './lib/sim.mjs';
-import { encode, decode, codeFromText } from './lib/share.mjs';
-import { EXAMPLES, buildExample } from './lib/examples.mjs';
+         autoLabels, pinLabel, connections } from './lib/sim.mjs?v=2026-12-03';
+import { encode, decode, codeFromText } from './lib/share.mjs?v=2026-12-03';
+import { EXAMPLES, buildExample } from './lib/examples.mjs?v=2026-12-03';
+// GitHub Pages caches .mjs for four hours but the page itself for ten minutes, so a repeat visitor
+// would run the new page against the old engine. Bump the date on every deploy that touches lib/.
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -922,15 +924,23 @@ $('overview').addEventListener('click', (e) => {
 // ---------- truth table ----------
 function paintTable() {
   const host = $('table');
-  const t = truthTable(circuit);
+  // A circuit with a flip-flop in it has no truth table: what the lamps do depends on what you did
+  // before, not only on where the switches are now. Printing rows anyway would be a confident lie,
+  // so say how to drive it instead.
+  const clocked = circuit.parts.some((q) => q.type === 'clock' || q.type === 'dff');
+  const t = clocked ? null : truthTable(circuit);
   if (!t) {
-    // A truth table needs switches you can set. A clocked circuit has none — it runs — so telling
-    // someone who just opened the counter to "add switches and lamps" is answering a question they
-    // did not ask. Say what to do with the thing actually on the board.
-    const clocked = circuit.parts.some((q) => q.type === 'clock');
+    // A truth table also needs switches you can set. Telling someone who just opened the counter to
+    // "add switches and lamps" answers a question they did not ask — say what to do with the thing
+    // actually on the board.
     const readout = circuit.parts.some((q) => q.type === 'num');
+    const hasClock = circuit.parts.some((q) => q.type === 'clock');
+    const hasSwitch = circuit.parts.some((q) => q.type === 'in');
+    const how = hasClock
+      ? ` ${hasSwitch ? 'Set the switches, then press' : 'Press'} <b>Tick</b> to step the clock${readout ? ' and watch the number change' : ''}.`
+      : '';
     host.innerHTML = clocked
-      ? `<p class="note">This one runs on its own — press <b>Tick</b> to step the clock${readout ? ' and watch the number change' : ''}.</p>`
+      ? `<p class="note">This one remembers, so it has no truth table.${how}</p>`
       : '<p class="note">Add switches and lamps to see one.</p>';
     return;
   }
