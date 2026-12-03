@@ -101,9 +101,12 @@
   };
 
   async function call(path, body){
+    // cloudflared HANGS (not refuses) when the Pi is off, so without this the dot
+    // stays on "Connecting..." forever and the 4s poll stacks up requests.
     const r = await fetch(API + path, body ? {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body),
-    } : { cache:'no-store' });
+      signal: AbortSignal.timeout(3500),
+    } : { cache:'no-store', signal: AbortSignal.timeout(3500) });
     if(!r.ok) throw new Error(r.status === 429 ? 'Too fast — give it a second' : 'HTTP ' + r.status);
     return r.json();
   }
@@ -121,7 +124,7 @@
     state = { ...state, ...want };          // move now, correct below if the Pi disagrees
     paint();
     try { state = await call('/set', want); online(true); }
-    catch(e){ state = before; online(false, e.message); }
+    catch(e){ state = before; online(false, e.name === 'TimeoutError' ? undefined : e.message); }
     busy = false;
     paint();
   }
