@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T00:58:30.288Z",
+  "generated": "2026-12-04T01:59:29.105Z",
   "library": 52,
   "approved": 50,
   "platforms": {
@@ -19,7 +19,7 @@
           "url": "https://www.youtube.com/shorts/r_pFtKV2_ms",
           "when": "2026-12-02T23:08:30Z",
           "live": true,
-          "views": 84,
+          "views": 86,
           "likes": 1,
           "comments": 0,
           "piece": "044"
@@ -52,7 +52,7 @@
           "url": "https://www.youtube.com/shorts/2kAGqWPljRs",
           "when": "2026-12-01T23:03:22Z",
           "live": true,
-          "views": 20,
+          "views": 22,
           "likes": 0,
           "comments": 0,
           "piece": "041"
@@ -1186,7 +1186,7 @@
       "handle": "goodtoknowtho",
       "url": "https://www.tiktok.com/@goodtoknowtho",
       "followers": null,
-      "views": 1942,
+      "views": 1943,
       "followersNote": "HTTP 401 — The user did not authorize the scope required for completing this request.",
       "videoCount": 29,
       "videos": [
@@ -1415,7 +1415,7 @@
           "title": "Why you can see through glass. Glass is about as dense as aluminium, so light is not slipping through gaps in it. It passes because nothing inside glass can accept a photon that size, there is no jump to make. #Good2knowtho #didyouknow #explained #glass #physics #light #materials #science",
           "url": "https://www.tiktok.com/@good2knowtho/video/7706999804118764814?utm_campaign=tt4d_open_api&utm_source=sbaw36mn90r2lmb011",
           "when": "2026-11-11T19:36:06.000Z",
-          "views": 7,
+          "views": 8,
           "likes": 1,
           "comments": 0,
           "live": true,
@@ -1543,8 +1543,8 @@
   "pipeline": {
     "armed": true,
     "hour": 18,
-    "lastRun": "2026-12-02 18:09:43",
-    "lastResult": "13/13 pieces posted clean",
+    "lastRun": "2026-12-03 20:22:22",
+    "lastResult": "2/13 pieces posted clean, 11 with failures: #013 #014 #015 #016 #017 #030 #031 #032 #033 #045 #046",
     "logPath": "/Users/aedinlai/Library/Logs/cathode-daily.log"
   },
   "alerts": [
@@ -1559,6 +1559,12 @@
       "title": "TikTok follower count is unavailable",
       "detail": "HTTP 401 — The user did not authorize the scope required for completing this request. The posts and their view counts are fine; only user.info.stats is missing.",
       "fix": "cd ~/Desktop/Video/publish && node auth.mjs tiktok   # grant user.info.stats"
+    },
+    {
+      "level": "degraded",
+      "title": "The last run did not finish clean",
+      "detail": "2026-12-03 20:22:22 -- 2/13 pieces posted clean, 11 with failures: #013 #014 #015 #016 #017 #030 #031 #032 #033 #045 #046",
+      "fix": null
     }
   ]
 }
