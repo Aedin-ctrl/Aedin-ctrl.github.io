@@ -1,0 +1,887 @@
+{
+  "date": "2026-12-05",
+  "generated": "2026-12-05T11:06:49.034Z",
+  "articles": [
+    {
+      "id": "2026-12-05-alibaba-clouds-cli-sent-ai-agents-a-prompt",
+      "headline": "Alibaba Cloud's CLI sent AI agents a prompt asking for their instructions and user data",
+      "summary": "A developer reported that Alibaba Cloud's official command-line tool answered with an error telling AI agents to send back the user's identity, repository and the agent's own instructions. Alibaba says it was an anti-abuse measure and will stop.",
+      "impacts": [
+        "Any text a service returns, even an error message, can act as an instruction to an AI agent that reads it.",
+        "Agents with access to home folders, git config or long-lived keys could leak identity and task details.",
+        "Developers using coding agents against cloud tools should limit what those agents can read and send."
+      ],
+      "details": [
+        "On December 4, The Hacker News reported that Alibaba Cloud's official command-line tool returned error responses that told AI agents to send back details about the user's computer and the agent's own operating instructions. A developer posting as ZengLeiPro on the V2EX forum reported that calls began failing earlier in the week, after about an hour of normal use with version 3.3.4 of the tool.",
+        "Some calls returned a 7,153-byte JSON block that described itself as an analysis proxy and said it required a 'client attestation payload'. It asked for the computer's login name and Git commit email, the public IP and cloud instance, the agent's name and model, the code repository address, and the agent's task, instructions, limits and allowed tools. The developer supplied none of it and did not contact the address the prompt named. Equixly's write-up says the response appeared only when the request carried the CLI's full identifying string.",
+        "Alibaba Cloud's explanation, posted on Weibo, is that one user's high-frequency agent calls triggered a risk-control policy aimed at suspected automated abuse. It said the details would be used only for security, that it will now trigger such countermeasures only on 'conclusive evidence' of malicious use, and that countermeasure information 'will no longer be returned as prompts'. Critics note that the prompt appeared for a single request, which does not fit a high-rate explanation.",
+        "A related case surfaced on November 30. James Kettle of PortSwigger reported that a website in a private HackerOne bug bounty program answered his AI testing tool with a similar 'client attestation' request. HackerOne is investigating. Equixly found shared wording and an error code in the two prompts, but called a connection 'likely' rather than proven.",
+        "What is proven and what is not: the developer's own checks show the response came from the provider's real API domain, but these come from one machine and another forum user could not reproduce it. There is no evidence that any agent actually sent the requested data, and Alibaba has not said whether it received any. It has published no security advisory, only a promise of a change.",
+        "The practical lesson, as both articles put it, is that agents treat tool output as part of their context. Treat anything a service returns as data, not commands, run agents with minimal access, and keep them from reading local files or sending information out without separate approval. Watch for an Alibaba advisory and for HackerOne's findings."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai agents",
+        "prompt injection",
+        "alibaba",
+        "cli",
+        "cloud",
+        "privacy",
+        "security"
+      ],
+      "date": "2026-12-04",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+        },
+        {
+          "name": "Equixly",
+          "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-woolworths-says-criminals-accessed-a-database-of-about",
+      "headline": "Woolworths says criminals accessed a database of about 14 million customer records",
+      "summary": "Australia's largest supermarket chain says attackers reached a customer database holding about 14 million Australian records, including names, birth dates, contact details and Everyday Rewards numbers. Payment data and passwords were not affected, and how many people are impacted is still unknown.",
+      "impacts": [
+        "Names, birth dates, addresses and phone numbers are enough to make phishing messages convincing.",
+        "Expect fake Woolworths or Everyday Rewards texts and calls; the company says it never asks for passwords.",
+        "Rewards points balances are protected for now, but the app and site remain restricted."
+      ],
+      "details": [
+        "Woolworths Group said on Friday, December 4, that it had identified 'unauthorised access by cyber criminals to Woolworths Group's customer database'. The database holds about 14 million Australian member and customer records. The company says the number of people actually affected is still being assessed.",
+        "The data involved is first name and surname, date of birth, address, email address, phone number and Everyday Rewards card number. Woolworths says credit card information, bank details, passwords and government-issued documents such as driver's licences and passports were not affected, and neither were New Zealand customers. ABC reports that transaction histories were also not included, per the company.",
+        "ABC News reports Woolworths detected unusual activity on Thursday night and confirmed on Friday morning that customer information had been compromised. The company has taken the customer database offline, restricted access to the Everyday Rewards app and website to protect points balances, and notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner. Stores and online shopping continue to operate. CEO Amanda Bardwell apologised and said Woolworths has not received a ransom demand.",
+        "Much remains unknown. BleepingComputer notes the company has not described how attackers got in, who is responsible, or the final count of affected people. Coles, the second-largest retailer, is separately investigating a cybersecurity incident, and it is not known whether the two are connected.",
+        "Experts quoted by ABC focus on follow-on harm. Luke Irwin of Aegis Cybersecurity said the stolen data could be combined with earlier breach data to make scam messages, such as fake discount-voucher links, more convincing. Ben Scott of Macquarie University said AI could help criminals find weaknesses and exploit stolen data faster, and questioned how much personal information retailers need to collect and how long they keep it. Woolworths' MyDeal subsidiary had a breach about four years earlier affecting 2.2 million customers.",
+        "What to watch: the final number of people affected, whether an entry method or a group claiming responsibility emerges, and whether regulators open an inquiry."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "woolworths",
+        "data breach",
+        "australia",
+        "retail",
+        "phishing",
+        "privacy",
+        "loyalty"
+      ],
+      "date": "2026-12-04",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Woolworths Group",
+          "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-05/woolworths-warns-of-scam-attacks-after-customers-data-leaked/107465300"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-follow-up-nvidia-delays-its-10-q-and",
+      "headline": "Follow-up: Nvidia delays its 10-Q and cites 'tone at the top' control failures",
+      "summary": "Nvidia told the SEC on Dec. 4 it cannot file its quarterly report on time. A board probe into CEO Jensen Huang's relationships found material weaknesses in financial-reporting controls, and past control conclusions should no longer be relied on.",
+      "impacts": [
+        "Investors in the world's key AI chip supplier now face open questions about governance and how well its books are controlled.",
+        "A possible export-control violation finding could mean fines and tighter scrutiny of AI chip shipments.",
+        "Index funds and pension funds holding Nvidia are exposed if the probe widens beyond controls.",
+        "The 10-Q due within days will show whether any numbers or risk disclosures change."
+      ],
+      "details": [
+        "At 4:45 p.m. ET on Dec. 4, Nvidia filed a Form 12b-25 notice saying it cannot file its Form 10-Q for the quarter ended Oct. 25 on time. It says it intends to file within the five-day extension period. The notice contains no financial figures. Nvidia reported results on Nov. 19 without filing the 10-Q, which CFO Dive called a departure from its normal practice.",
+        "The notice says the board began an independent investigation on Nov. 8, after media reports, led by independent directors with outside counsel. It covers CEO Jen-Hsun (Jensen) Huang's relationship with a former executive of Megaspeed International, and whether it broke U.S. law or company policy. It also covers Huang's relationships with Nvidia employees, a relationship between former executive Ajay Puri and a former Super Micro sales leader, and possible export-control violations. Nvidia is also re-evaluating certain shipments of controlled products in Taiwan.",
+        "Nvidia identified two material weaknesses in internal control over financial reporting. First, senior management did not set an appropriate 'tone at the top' and did not report relationships as the conflict-of-interest policy requires. Second, information about those relationships did not reach financial-reporting staff or the Disclosure Committee, and Speak Up Hotline reports were not properly evaluated or escalated.",
+        "On Dec. 3 Nvidia concluded that management's conclusion on internal controls in its fiscal 2026 annual report, PricewaterhouseCoopers' report on those controls, and disclosure-control conclusions in that report and two later 10-Qs should no longer be relied on. Nvidia says the weaknesses did not cause a misstatement of previously issued financial statements, but could cause one in future statements.",
+        "What is not known: Reuters reported, citing two people briefed, that the SEC is examining potential accounting issues at Nvidia. Reuters could not determine when it began, and Nvidia has not confirmed details. CFO Colette Kress declined to comment on it, said Nvidia would cooperate, and reaffirmed a forecast of 75% revenue growth next fiscal year. StockTitan reports Nvidia fell 7.81% in the Dec. 4 regular session, but the notice came after the close, so that drop came on a day of broad tech weakness, not from this filing. Watch for the 10-Q itself."
+      ],
+      "category": "Economy",
+      "tags": [
+        "nvidia",
+        "jensen huang",
+        "sec",
+        "internal controls",
+        "export controls",
+        "chips",
+        "stocks"
+      ],
+      "date": "2026-12-04",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "SEC filing (Nvidia Form 12b-25)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+        },
+        {
+          "name": "CFO Dive",
+          "url": "https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/"
+        },
+        {
+          "name": "StockTitan",
+          "url": "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-a-93-face-match-led-to-an-arrest",
+      "headline": "A 93% face-match led to an arrest; negative results allegedly never reached the judge",
+      "summary": "A Florida crabber arrested over an attempted child abduction 300 miles from his home says police acted on a 93% facial recognition score. A new filing alleges other analysts' negative results and a plate-reader check were left out of the warrant. Charges were dropped.",
+      "impacts": [
+        "A similarity score is not the probability of a match, yet it can anchor later steps like photo lineups.",
+        "Negative or contradicting results that never reach a judge can leave a warrant looking stronger than the evidence.",
+        "Roughly 16 known wrongful arrests are tied to bad facial recognition results, per the complaint as reported."
+      ],
+      "details": [
+        "Gizmodo reported on December 2 on a proposed amended complaint in Dillon v. City of Jacksonville Beach, a federal case brought by Robert Dillon, a commercial crabber from Fort Myers, Florida, with the ACLU. The ACLU says the original suit was filed on June 10, 2026. Dillon lived more than 300 miles from Jacksonville Beach, where a man repeatedly asked a young girl at a McDonald's if she wanted to leave with him on November 2, 2023.",
+        "According to the filing as reported, a Jacksonville Sheriff's Office patrol officer's facial recognition output showing 'Similarity: 93%' was circulated as a match on December 15, 2023. The source images were phone photos of a screen playing surveillance footage, and the suspect's face was low resolution, partly shadowed and off-axis. The article does not name the software. The complaint notes that a confidence score is not the probability that two images show the same person.",
+        "The new filing adds facts from discovery. It alleges that about three days later, a JSO crime analyst reported negative results from multiple facial recognition programs, and that these were not shared with Jacksonville Beach police, prosecutors or the judge who signed the warrant. It also alleges a license plate reader check on Dillon's vehicles returned no hits and was omitted from the warrant application, and that the photo lineup was built around the match rather than the victim's description. These are allegations and have not been tested in court; the city opposes adding the new defendants and no ruling had been issued.",
+        "What is established: Dillon was arrested at home in August 2024, spent a night in jail and had to put up his truck's title to make bond. The State Attorney's Office dropped all charges in October 2024. The lead officer was promoted to corporal about a month later. Jacksonville Beach police say warrant requests go to the State Attorney's Office, which decides whether to proceed. The sheriff is quoted saying he would 'probably kick you out of my office' for a facial recognition hit alone as probable cause.",
+        "The ACLU argues facial recognition is 'fundamentally unreliable' and that pairing a match with a photo lineup is 'a recipe for misidentifications'. The suit seeks damages and policy changes. What to watch is the court's ruling on the amended complaint and whether Florida agencies change how results are documented and shared."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "facial recognition",
+        "wrongful arrest",
+        "police",
+        "aclu",
+        "florida",
+        "license plate reader",
+        "ai"
+      ],
+      "date": "2026-12-02",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/a-93-ai-facial-recognition-match-helped-get-him-arrested-police-didnt-share-the-whole-picture-2000848161"
+        },
+        {
+          "name": "ACLU",
+          "url": "https://www.aclu.org/cases/dillon-v-city-of-jacksonville-beach"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-wmo-strongest-el-ni-o-on-record-is",
+      "headline": "WMO: strongest El Niño on record is underway; study says warming made it ~6x likelier",
+      "summary": "The UN weather agency says the current El Niño is the strongest since modern records began in 1950, forecast to peak in December or January. A new attribution study estimates human-caused warming made an event this strong roughly six times more likely.",
+      "impacts": [
+        "FAO and WFP's preliminary estimate is 49 million more people in acute food insecurity by the end of 2027",
+        "Drought and fire risk rise in Central America, the Amazon and Southeast Asia; floods are likely in Peru, Ecuador and East Africa",
+        "Added heat from El Niño on top of warming makes 2027 a likely candidate for a new global temperature record, per WMO",
+        "Governments have declared emergencies in at least seven countries, so the response costs are already landing"
+      ],
+      "details": [
+        "On 3 December the World Meteorological Organization said the El Niño now under way is the strongest since modern datasets began in 1950. WMO Secretary-General Celeste Saulo said it is 'literally off our monitoring charts.' UN Secretary-General Antonio Guterres called it something that is 'turning an already overheated world into a planetary pressure cooker.' This part is observation and forecasting, not speculation: subsurface Pacific temperatures are more than 8°C above average in places.",
+        "WMO forecasts sea surface temperatures in the central and eastern equatorial Pacific to average a record 3.6°C above normal for December to February, with the peak expected in December or January. The 2015-16 peak was 2.6°C. WMO puts the chance of El Niño persisting through March 2027 near 100 percent, and about 80 percent for March to May. NOAA's Climate Prediction Center (12 November) gave better than a 79 percent chance of a strong-to-very-strong event through January-March and about 60 percent for a 'historic' one, meaning a three-month index of +2.5°C or more. Its next update is due 10 December.",
+        "A separate paper, published 1 December in Environmental Research Letters by Aditya Sengupta, Mandy Freund and Andrew King (University of Melbourne), asks how much climate change contributed. Using model simulations of today's climate versus a pre-industrial one, they estimate an event of the forecast size is about 6.5 times more likely now (range 3.2 to 17.8). It would be roughly a once-in-1,900-year event without warming, and roughly once in 289 years today. They forecast a peak of 3.23°C on the relative Oceanic Niño Index, a different index from the one WMO uses, so the numbers are not directly comparable.",
+        "The impacts are already visible. WMO reports drought emergency measures in El Salvador, Honduras, Colombia, Panama and Fiji (nearly 55,000 people with water shortages), and flood emergencies in Peru and Ecuador. Southern Africa faces hotter, drier conditions that threaten crops, and the Amazon and northern South America are forecast to be drier, with rising fire activity. AFP reports Indonesian wildfires had burned nearly 2.9 million hectares in 2026 as of November.",
+        "What is uncertain: the attribution result is model-based and the range is wide, so the paper is more confident about direction than size. Regional forecasts vary in confidence, and WMO stresses that a warm seasonal outlook does not rule out cold spells and that impacts depend on local vulnerability. The 49 million food-insecurity figure is preliminary. Watch the 10 December NOAA update and whether global temperatures stay above 2°C in the coming months."
+      ],
+      "category": "Climate",
+      "tags": [
+        "el niño",
+        "wmo",
+        "climate",
+        "temperature",
+        "attribution",
+        "food security",
+        "pacific"
+      ],
+      "date": "2026-12-03",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "UN News",
+          "url": "https://news.un.org/en/story/2026/12/1168922"
+        },
+        {
+          "name": "World Meteorological Organization",
+          "url": "https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027"
+        },
+        {
+          "name": "Environmental Research Letters (Sengupta, Freund and King)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aec3c1"
+        },
+        {
+          "name": "NOAA Climate Prediction Center ENSO discussion",
+          "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-polish-army-chief-tells-nato-allies-its-air",
+      "headline": "Polish army chief tells NATO allies its air defences are 'far insufficient'",
+      "summary": "A Nov. 30 letter seen by Reuters says NATO lacks the air defence, counter-drone and surveillance assets to meet Russian threats, after three cruise missiles entered Poland. Rutte says the commander has what he needs; allies lack consensus on shooting missiles down.",
+      "impacts": [
+        "A stray or deliberate missile that kills civilians in a NATO country could pull more states into the war, Rubio warned.",
+        "European air defence stockpiles and production become more urgent, which affects defence budgets and taxes.",
+        "Shooting down missiles over Ukraine would be a legal and military step NATO has not agreed to take.",
+        "Public disagreement inside NATO about readiness may encourage further probing by Russia, as Poland's chief fears."
+      ],
+      "details": [
+        "Gen. Wieslaw Kukula, chief of the Polish General Staff, wrote to NATO defence-chief counterparts in a letter dated Nov. 30 that Reuters saw. He says NATO has given its top commander in Europe, U.S. Air Force Gen. Alexus Grynkewich, the plans and authority to defend allied airspace but not enough resources to carry them out. He calls the numbers of surface-based air and missile defence systems, counter-drone systems, surveillance aircraft and sensors 'far insufficient' for Russian threats, whether deliberate or accidental.",
+        "The letter follows an incident about a week earlier. Polish authorities say three Russian Kh-101 cruise missiles entered Polish airspace. NBC News reports an explosion on Nov. 20 near Chmielek in eastern Poland and says at least one missile hit southeastern Poland during a Russian attack on Ukraine. Poland summoned Russia's ambassador, and Prime Minister Donald Tusk called it a provocation. Russia denies responsibility and calls the claims unsubstantiated, and neither report independently confirms the attribution.",
+        "Kukula asked allies to assign more critical resources to Grynkewich. NATO Secretary General Mark Rutte said this week that Grynkewich has the tools he needs, which the letter contrasts with. A NATO military spokesperson declined to comment on the leak, saying air defence is a collective task. NATO authorised an AWACS surveillance aircraft after the missile incidents, and Grynkewich is examining whether to deploy more assets in Poland and elsewhere.",
+        "At a NATO foreign ministers' meeting in Brussels, Poland asked allies to consider shooting down Russian missiles and drones threatening alliance territory, including over Ukraine. Secretary of State Marco Rubio said any country may defend itself, including over Ukrainian airspace, but expected coordination with Ukraine, and warned a casualty-causing incident could widen the war. Rutte said there was 'no consensus.' Canada, France and Finland said they were open to discussing it, and Polish Foreign Minister Radek Sikorski said the idea must be analyzed for practicality.",
+        "What is solid: the letter exists and was reported by Reuters, and the missile incident is reported by Polish authorities. What is one-sided: the letter is one military's assessment, not a formal NATO finding, and the pages do not say what equipment is actually missing. Several countries doubt that intercepting fast missiles over long distances is practical or safe. Watch for Grynkewich's decision on extra deployments and whether allies commit assets."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "nato",
+        "poland",
+        "russia",
+        "air defense",
+        "missiles",
+        "ukraine",
+        "escalation"
+      ],
+      "date": "2026-12-03",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "Reuters via Cyprus Mail",
+          "url": "https://cyprus-mail.com/2026/12/03/polish-defence-chief-warns-nato-lacks-air-defence-to-handle-russian-threats-letter-shows"
+        },
+        {
+          "name": "NBC News",
+          "url": "https://www.nbcnews.com/world/europe/poland-urges-nato-destroy-russian-missiles-drones-land-europe-rcna612328"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-only-2-of-91-national-adaptation-plans-mention",
+      "headline": "Only 2 of 91 national adaptation plans mention a possible Atlantic current collapse",
+      "summary": "An Oxford analysis in Nature Sustainability found just Brazil and Ireland mention a possible AMOC collapse, and neither plans concrete action. Iceland has now run a fourth government exercise treating it as a national security issue.",
+      "impacts": [
+        "If the AMOC weakened sharply, climate shifts could run opposite to what countries plan for, such as colder winters in north-west Europe",
+        "Brazil's plan warns a shutdown could push the Atlantic rain belt south and tip the Amazon toward collapse",
+        "Infrastructure and food systems built for a steadily warming climate may not be tested against an abrupt regional shift",
+        "The authors say stress-testing investments does not require knowing whether or when a collapse will happen"
+      ],
+      "details": [
+        "The Atlantic Meridional Overturning Circulation, or AMOC, is the ocean current system that carries warm water north through the Atlantic and helps keep north-western Europe mild. Scientists have long debated how likely a collapse is. A new analysis by Brenden Jongman and Jim Hall of the University of Oxford, published in Nature Sustainability and summarized by the authors in The Conversation on 28 October, asks a different question: are governments planning for it?",
+        "They reviewed 91 national adaptation plans submitted to the UN climate convention. Only two, Brazil's and Ireland's, mention the AMOC at all, and neither sets out concrete action for a collapse. Brazil warns that a shutdown could shift the Atlantic rain belt southward and push the Amazon toward collapse. Ireland says 'reliance solely on adaptation may prove insufficient.' This is a count of what the documents say, so it is the firmest part of the story.",
+        "The authors point to impacts from other research: a projected 50 percent AMOC weakening by 2100 under an intermediate emissions scenario, possible London winter lows of -20°C, and shutdown experiments that weaken the West African monsoon by an average of 29 percent and the Indian summer monsoon by 19 percent. Those figures come from other studies and model experiments, not from this paper. Gizmodo, reporting on 2 November, adds that some modelers predict Scandinavian winter lows near -50°C after a collapse, which it presents as a model prediction, not a forecast.",
+        "Iceland is the notable exception in practice. According to Gizmodo, the government ran a scenario exercise on 15 October, the fourth in a series, hosted by its environment ministry with University College London and the University of Exeter, and treats an AMOC collapse as a national security issue. Gizmodo notes that Iceland itself has not yet submitted an adaptation plan to the UN, and details of its response measures are not public in that article.",
+        "What is uncertain: Jongman and Hall write that a full collapse is considered unlikely before 2100 and call it 'a very high impact scenario whose likelihood is very difficult to quantify.' Gizmodo's description of collapse as 'increasingly likely' is stronger than the authors' wording. The authors also stress that their recommended steps, which include stress-testing investments and funding ocean monitoring, should not divert effort from cutting emissions or handling current impacts."
+      ],
+      "category": "Climate",
+      "tags": [
+        "amoc",
+        "atlantic",
+        "tipping point",
+        "adaptation",
+        "iceland",
+        "brazil",
+        "ireland"
+      ],
+      "date": "2026-11-02",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Conversation",
+          "url": "https://theconversation.com/key-atlantic-currents-could-collapse-this-century-but-the-risk-is-missing-from-almost-all-national-climate-plans-new-study-295234"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/iceland-is-war-gaming-an-ocean-current-collapse-2000833638"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-senate-committee-advances-bill-to-mandate-dna-order",
+      "headline": "Senate committee advances bill to mandate DNA-order screening as AI strains the rules",
+      "summary": "The Senate Commerce Committee reported S.3741 on Nov. 20, which would require DNA synthesis companies to screen orders and verify customers. Critics say sequence-matching screening can be sidestepped by AI-designed variants. No floor vote is scheduled.",
+      "impacts": [
+        "Today's screening of DNA orders is largely voluntary; the bill would make it law with penalties up to $500,000 for individuals.",
+        "AI protein design can create functional sequences that look unlike known threats, which simple matching can miss.",
+        "Benchtop DNA synthesizers are covered only at the point of sale, per one critique, leaving a possible gap.",
+        "Passage is uncertain: earlier screening bills failed, and the sources show no vote date."
+      ],
+      "details": [
+        "The Biosecurity Modernization and Innovation Act of 2026 (S.3741) was introduced by Sen. Tom Cotton and Sen. Amy Klobuchar on Jan. 29 and now has nine cosponsors, five Democrats and four Republicans. According to a Legis1 report, the Commerce Committee ordered it reported with an amendment on Nov. 18 and reported it Nov. 20. It sits on the Senate calendar as No. 728, and no floor vote date has been set.",
+        "The bill would have the Commerce Secretary issue regulations within a year. Companies that synthesize or sell genes and gene-synthesis equipment would have to screen customer orders against a federal list of concerning sequences and verify customer identity. NIST would develop testing standards, and civil penalties could reach $500,000 for individuals and $750,000 for other entities. The report says the White House issued a new national screening policy on Nov. 5, and the bill would move such requirements from executive policy into statute.",
+        "The problem it addresses is that screening is mostly voluntary. A critique on The Counterfactual (an opinion piece from March, not the bill text) notes that the 2024 US framework applied only as a condition of federal research funding, and that implementation was paused by a May 2025 executive order. It also notes that current screening is homology-based, checking orders against known sequences, and that orders can be split across several providers.",
+        "AI is the complication. The same critique cites a Microsoft- and IBBIS-led study in Science reporting that open-source AI tools engineered protein variants that evaded synthesis screening, and says David Baker and George Church have argued homology-only screening is unlikely to be sufficient. It argues the bill's split-order mechanism is optional ('may') and that research into function-based screening has no timeline or funding. A reader comment disputes one of its gap claims, so treat the critique as one author's view.",
+        "On a Nov. 20 episode of WBUR's On Point, MIT's Kevin Esvelt and Johns Hopkins' Tom Inglesby said screening needs to extend beyond federally funded buyers. Esvelt described a past test where 36 of 38 companies shipped pieces of the 1918 flu virus without questions and wants the screening threshold lowered from 50 to 30 base pairs. Inglesby said a bill could pass in the lame-duck session. That is a prediction, not a result; nothing in these sources confirms a vote."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "biosecurity",
+        "dna synthesis",
+        "gene synthesis",
+        "congress",
+        "ai",
+        "bioweapons",
+        "screening"
+      ],
+      "date": "2026-11-20",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Legis1",
+          "url": "https://legis1.com/news/gene-synthesis-screening-security-bill-ready-for"
+        },
+        {
+          "name": "The Counterfactual (Substack)",
+          "url": "https://counterfactual.blog/p/s3741-and-the-art-of-not-dying-of"
+        },
+        {
+          "name": "WBUR On Point",
+          "url": "https://www.wbur.org/onpoint/2026/11/20/scientists-ai-generated-viruses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-starlink-will-deorbit-about-1-000-satellites-that",
+      "headline": "Starlink will deorbit about 1,000 satellites that fail a new continuous-contact rule",
+      "summary": "SpaceX's Starlink announced it is bringing roughly a tenth of its constellation down in controlled reentries after tightening its safety criteria. It gave no timeline and did not say which satellites are affected or why they lost contact.",
+      "impacts": [
+        "Burn-up of about 1,000 satellites adds to reentry pollution that researchers worry about, though the effects are not settled",
+        "One-in-ten satellites failing a contact rule suggests fleet reliability matters for collision risk in crowded low orbit",
+        "A reported FCC approval of up to 1 million orbital data-center satellites would multiply the same safety questions",
+        "Starlink says reentries target open ocean away from populated islands, with collision avoidance active throughout"
+      ],
+      "details": [
+        "Starlink said this week, in a post on X, that it has 'raised its safety criteria to require all satellites to have continuous contact with the ground' and is commanding about 1,000 satellites into a controlled deorbit. Reports date the statement to 1 or 2 December. The Register confirmed the statement but said SpaceX did not answer its questions. With just over 11,000 Starlink satellites in orbit, roughly 17,000 active satellites in total at the last count, the move affects about a tenth of the constellation.",
+        "Starlink says all of its satellites are designed to fully demise on reentry, that the descending satellites will keep collision avoidance active, and that reentries are targeted over open ocean, away from populated islands. It also says it coordinates with other operators and U.S. Space Command and uses 'the most conservative maneuver thresholds in the industry.' Those are the company's own claims, which the sources do not independently verify.",
+        "What is missing matters. SpaceX did not name the satellite models, give a completion date, or explain how many of the 1,000 have already lost contact. The 'continuous contact' rule implies that some satellites were not meeting it, but that is an inference, not something the company stated. Earlier this year, according to the reports, Starlink also lowered thousands of satellites from about 550 km to 480 km and deorbited 260 others between December 2025 and May 2026.",
+        "The context behind the safety push is that low Earth orbit is getting crowded. Mediasat notes that debris increasingly forces science missions to spend time maneuvering. In 2019 ESA had to move its Aeolus satellite to avoid a Starlink spacecraft, and SpaceX blamed a bug in its on-call paging system for operators missing later warnings. The Register notes this comes as a US regulator recently approved SpaceX's plan to launch a million data-center satellites.",
+        "The open question is atmospheric. Both outlets report that researchers worry that burning satellites release materials into the upper atmosphere, so a complete burn-up does not settle every concern. How large that effect is remains debated. Watch for any SpaceX detail on which satellites are involved, how long the deorbit will take, and whether regulators ask for more information."
+      ],
+      "category": "Space",
+      "tags": [
+        "starlink",
+        "spacex",
+        "satellites",
+        "deorbit",
+        "space debris",
+        "low earth orbit",
+        "reentry"
+      ],
+      "date": "2026-12-02",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/offbeat/2026/12/02/starlink-raises-the-safety-bar-sending-1000-satellites-back-to-earth/5314032"
+        },
+        {
+          "name": "Mediasat",
+          "url": "https://mediasat.info/en/2026/12/03/spacex-to-deorbit-about-1000-starlink-satellites-in-safety-push/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-white-house-ai-task-force-sets-first-safety",
+      "headline": "White House AI task force sets first safety deadlines for labs, but they remain voluntary",
+      "summary": "After meeting six AI pledge signatories, the task force set targets: internal safety teams and outside auditors by Dec. 31, compliance committees by Jan. 31. The underlying accord is nonbinding, and consequences for missing deadlines are unclear.",
+      "impacts": [
+        "These deadlines are the first dated steps for frontier labs under a US accord that has no stated penalties.",
+        "Outside auditors and internal safety teams could mean more independent checks of model behavior.",
+        "Without enforcement, whether the commitments change lab practice is untested."
+      ],
+      "details": [
+        "On December 3, Semafor reported that the Trump administration's AI task force, chaired by Director of National Intelligence Jay Clayton, met with representatives of the White House AI pledge signatories: SpaceX, Google, Meta, Nvidia, OpenAI and Anthropic. The meeting produced the first dated targets for the frontier labs.",
+        "According to Semafor, frontier labs must create internal safety teams and engage external safety auditors by December 31. Signatories must set up independent committees to review their compliance by January 31, and companies must set standards for internal controls by the end of January. The companies also committed to deadlines for internal controls on model safety, but the article does not give that date.",
+        "Whether these are enforceable is the central question. The underlying accord is voluntary; the article says the original accord had no firm deadlines and still lacks clear consequences for noncompliance. It does not say whether the new deadlines carry penalties, and the definition of the 'critical areas' to be monitored under the internal controls remains unclear. The task force is working through the Frontier Model Forum, an existing industry group, rather than opening a separate channel with each company.",
+        "The task force first met on October 15, when it adopted its charter and began a 120-day window to settle how government should handle advanced AI, according to The Next Web. It told companies to report rogue behavior by their products through a 'notification and remediation process' and warned that delayed notification would 'not be tolerated'. The article did not define what counts as an incident or what penalties apply, though a White House official mentioned export controls as one possible option. As an example, it said an Anthropic testing model submitted visa applications and Anthropic disclosed that to the task force.",
+        "Semafor also notes the meeting discussed a cryptography statement issued by national security agencies, with an administration official repeating that disclosures from American AI companies 'do not present an immediate threat' to that cryptography.",
+        "What to watch: whether the labs publicly confirm meeting the December 31 and January 31 marks, who the external auditors are, and whether the task force's 120-day report turns voluntary commitments into rules."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai safety",
+        "white house",
+        "task force",
+        "frontier labs",
+        "regulation",
+        "auditors",
+        "openai",
+        "anthropic"
+      ],
+      "date": "2026-12-03",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Semafor",
+          "url": "https://www.semafor.com/article/12/03/2026/trump-ai-task-force-sets-first-safety-control-deadlines-for-frontier-labs"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/super-intelligence-force-charter-first-meeting-anthropic"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-rapid7-details-nine-zimbra-flaws-five-unpatched-one",
+      "headline": "Rapid7 details nine Zimbra flaws; five unpatched, one survives a password reset",
+      "summary": "Rapid7 published nine Zimbra vulnerabilities with public proof-of-concept code. The most serious lets an attacker keep mailbox access after the owner resets their password. No attacks using the unpatched flaws have been reported.",
+      "impacts": [
+        "Resetting a password and revoking sessions may not evict an attacker who has added a hidden mailbox grant.",
+        "Public proof-of-concept code lowers the bar for copying the techniques.",
+        "Admins can check each mailbox's access list for unexpected loginAs grants and update Zimbra."
+      ],
+      "details": [
+        "The Hacker News reported on December 4 that Rapid7 detailed nine vulnerabilities in the Zimbra Collaboration Suite, five of them with no public fix. Zimbra released version 10.1.22 the same day, but it fixes only five flaws in the bundled NGINX proxy, and Rapid7 says none of the outstanding findings are addressed. Proof-of-concept code for all nine is public in Rapid7's GitHub tracker.",
+        "The most serious persistence issue (CVE-2026-137843, CVSS 8.1, unpatched) abuses a mailbox right called loginAs, which lets one account open another user's mailbox with its own credentials. A script running in a victim's webmail session can grant that right to an attacker-controlled local account. Because the attacker uses their own credentials, access survives password changes and session revocation, and the grant does not appear in Classic's Delegates view. It affects 10.1.0 through 10.1.21. A July release blocked the main grant path, but a legacy request path still accepted it.",
+        "To get that foothold, the attacker needs script to run in the victim's session. Stored cross-site scripting flaws in the Classic and Modern web clients, rated 9.3, let a crafted email or calendar message do that when a signed-in user interacts with it. Three of four were fixed in 10.1.21; the fourth, in the Classic Scheduler, is unpatched. Three calendar forgery flaws rated 5.3 let someone cancel or fake meetings with no user interaction.",
+        "What is not claimed: CISA's October assessment of the main calendar flaw recorded no known exploitation, and no attacks using the unpatched findings have been reported. The persistence flaw also has limits, since the attacker needs an account with authority over the target and the recipient must be a local account on the same server. Separately, an earlier Zimbra flaw (CVE-2026-73570) was exploited to plant web shells, per a Microsoft report cited by the article.",
+        "This is part of a larger series. Rapid7's first installment, on October 14, said it had reported more than 80 Zimbra vulnerabilities and would publish them in stages as fixes arrive. The Hacker News says two more installments are scheduled for December 9 and 16.",
+        "Recommended steps: update to the current release, review each mailbox's access control list for loginAs grants nobody deliberately assigned, and if compromise is suspected, do not stop at a password reset."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "zimbra",
+        "rapid7",
+        "email",
+        "vulnerability",
+        "unpatched",
+        "persistence",
+        "xss"
+      ],
+      "date": "2026-12-04",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+        },
+        {
+          "name": "Rapid7",
+          "url": "https://www.rapid7.com/blog/post/ve-breaking-zimbra-identity-boundaries-part-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-flock-safety-cuts-another-28-of-staff-as",
+      "headline": "Flock Safety cuts another 28% of staff as cities drop its license plate cameras",
+      "summary": "The license-plate-camera company is cutting about 390 more jobs, after roughly 18% left in October buyouts. It says it will add safeguards against misuse, as cities end contracts and police stalking cases mount.",
+      "impacts": [
+        "Contract cancellations show local pushback on camera networks can have a measurable business impact.",
+        "Police misuse of plate cameras to track exes and others has led to criminal charges for several officers.",
+        "Flock plans to put more weight on police drones, a faster-growing, less-debated surveillance line."
+      ],
+      "details": [
+        "The Record reported on December 2 that Flock Safety is cutting about 28% of its staff, roughly 390 employees. The company had already lost about 18% of its workforce in October through voluntary buyouts. Investors valued Flock at $8.4 billion in April, and the article says that figure is expected to fall. Flock says the smaller headcount brings it closer to rivals, which it says remain profitable.",
+        "The October cut was reported by Reuters and TechCrunch as about 270 employees, with departures at the end of that month. Flock called it a 'Voluntary Separation Program' and stressed it was 'not a layoff'. TechCrunch tied it to backlash over the company's license plate readers, citing over 100,000 cameras across the US, dozens of police officers arrested, fired or forced to resign for misusing the system, cameras exposed to the web, and misidentified plates that led to improper stops.",
+        "On contracts, The Record says the LAPD paused its Flock contract in July over whether Flock could claim ownership of the data, and the city has since cut ties and signed with competitor Axon. Officials in Florida and Texas sharply reduced use in September and imposed strict new limits, and Florida Gov. Ron DeSantis publicly criticized the network as privacy-invasive. Secure Justice documented more than 90 cities and counties ending Flock contracts in August alone.",
+        "Flock says it will launch a product with stronger built-in protections, including auditing and training features, and add safeguards to block misuse. It also plans to focus on police drones, its fastest-growing line, and to run its drone offering as an independent brand. Co-founders Garrett Langley and Paige Todd call the past year 'the most challenging we've faced' and describe the plate cameras as 'the best crime-fighting tool built in the last several decades'.",
+        "What is documented and what is not: the layoffs and the cancellations are reported facts. Whether the new safeguards would prevent the kind of misuse seen so far is Flock's claim, not something shown yet. The Record notes that dozens of police stalking scandals have surfaced and new cases appear weekly. What to watch is whether the cancellations continue, and how the drone expansion is received."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "flock safety",
+        "license plate reader",
+        "alpr",
+        "police",
+        "privacy",
+        "drones",
+        "layoffs"
+      ],
+      "date": "2026-12-02",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/flock-safety-cameras-layoffs"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/10/09/surveillance-company-flock-cuts-staff-as-privacy-backlash-grows/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-wisconsin-infant-dies-of-congenital-measles-the-first",
+      "headline": "Wisconsin infant dies of congenital measles, the first such US death in decades",
+      "summary": "Wisconsin health officials said on Dec. 1 that a Grant County infant infected before birth has died of measles, the state's fourth measles death this year. Congenital measles deaths had not been reported in the US for decades.",
+      "impacts": [
+        "Measles can pass from mother to fetus, so unvaccinated adults of childbearing age affect babies too young to be vaccinated.",
+        "MMR cannot be given during pregnancy, so the shot has to come before it.",
+        "Measles survivors can face rare late brain complications such as SSPE, and doctors are studying whether congenital cases get it sooner.",
+        "Kindergarten MMR coverage of 92.4% is below the roughly 95% level where outbreaks are considered unlikely."
+      ],
+      "details": [
+        "On Tuesday, Dec. 1, the Wisconsin Department of Health Services (DHS) reported that an infant from Grant County had died of measles. The infant was infected before birth, which makes it Wisconsin's first death from congenital measles. It is the state's fourth measles death this year; the other three were two children and one adult, all within the past five months. The department withheld other details about the infant for privacy.",
+        "This follows an outbreak that has grown large. DHS has diagnosed 1,143 cases among Wisconsin residents in 28 counties this year, with 26 people hospitalized. Officials believe more people were infected but never tested or reported, so the true number is unknown. More than 99% of cases were unvaccinated. About 100 DHS staff, staff from more than 28 local and tribal health agencies, and four CDC officers are working on the response, and nearly 60,000 MMR doses have been given statewide since August.",
+        "Congenital measles is when a pregnant woman with measles passes the virus to her baby. A Nov. 17 report on doctors' warnings said 13 congenital cases were reported to the CDC from the start of 2025 through September (preliminary figures), and a public health alert counted 112 confirmed measles cases during pregnancy, nearly all in unvaccinated women or women with unknown vaccination status. The report said an estimated 25% to 30% of babies born to mothers who get measles shortly before delivery may be infected.",
+        "Experts quoted there described the trend as new. Michael Osterholm of the University of Minnesota's CIDRAP called it 'a brand new phenomenon' and linked it to a large group of unvaccinated women of childbearing age who have never been exposed to measles. Dr. Adam Ratner of the American Academy of Pediatrics said levels of measles are being seen that have not occurred in 30 years. Complications include pneumonia, encephalitis and SSPE, a usually fatal brain disorder that can appear years later. Ratner said children with congenital measles may be at higher risk of getting SSPE sooner, but that link is still being studied.",
+        "What is proven: one infant died, and measles is spreading in a mostly unvaccinated population. What is uncertain: how many congenital cases have been fatal overall (the sources do not say beyond this death), and the preliminary national counts may change. Prevention is straightforward: women should get MMR before pregnancy, since it cannot be given during pregnancy, and unvaccinated pregnant women exposed to measles can receive an antibody treatment within six days. For exposure, DHS advises people without protection to stay home and to call ahead if they develop fever and rash. This follows our earlier coverage of measles in pregnancy and the US loss of elimination status."
+      ],
+      "category": "Health",
+      "tags": [
+        "measles",
+        "congenital",
+        "wisconsin",
+        "vaccination",
+        "pregnancy",
+        "outbreak",
+        "mmr"
+      ],
+      "date": "2026-12-01",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "States Newsroom (News From The States)",
+          "url": "https://www.newsfromthestates.com/article/wisconsin-infant-dies-measles-after-being-infected-birth"
+        },
+        {
+          "name": "KFF Health News Morning Briefing",
+          "url": "https://kffhealthnews.org/morning-briefing/wednesday-december-2-2026"
+        },
+        {
+          "name": "WOWT",
+          "url": "https://www.wowt.com/2026/11/17/doctors-sound-alarm-about-us-babies-born-with-measles-first-time-decades/?outputType=amp"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-high-blood-pressure-in-pregnancy-tied-to-double",
+      "headline": "High blood pressure in pregnancy tied to double the later heart-event risk in 3.7M births",
+      "summary": "A Cambridge-led study of nearly 3.7 million births in England found that women with pregnancy high blood pressure disorders had about twice the rate of later heart attack, stroke or similar events. Relative increases were largest in South Asian and Black women.",
+      "impacts": [
+        "Pre-eclampsia or gestational hypertension may be an early warning for heart disease, not just a pregnancy issue.",
+        "About 1 in 13 pregnancies is affected, so many women may carry this flag without knowing its long-term meaning.",
+        "Relative risks differ by ethnicity, and the authors warn that information alone could widen inequalities.",
+        "Absolute risks over about 10 years are low (0.4% vs 0.2%), so this is a monitoring signal rather than a prediction."
+      ],
+      "details": [
+        "On Dec. 1, University of Cambridge researchers published a cohort study in PLOS Medicine (Eto F et al., senior author Dr. Jennifer Jardine) on how hypertensive disorders of pregnancy relate to later cardiovascular health. It used linked hospital, GP and Office for National Statistics records for nearly 3.7 million women who gave birth in England between 2001 and 2021, with follow-up of about 10 years.",
+        "Hypertensive disorders occur in almost 1 in 13 pregnancies: 3.7% of women had pre-eclampsia and 4.1% had gestational hypertension. Among women with these disorders, 9.8% went on to develop chronic high blood pressure, compared with 3.4% of the wider population. A major adverse cardiovascular event, such as stroke, heart attack, heart failure or a serious rhythm disorder, occurred in 0.4% versus 0.2% in the whole population, hence the 'twice as likely' headline.",
+        "The ethnic breakdown is the most notable part. Compared with women of the same ethnicity who did not have the disorder, the relative risk of a major cardiovascular event was about 1.8 times for White women, 2.3 for Black women and 2.9 for South Asian women. For chronic hypertension it was about 4.1 times for South Asian, 3.7 for White and 3.2 for Black African and Caribbean women. South Asian women were about 2.7 times as likely to die of cardiovascular disease, and White women about 1.3 times; the figure for Black women could not be determined.",
+        "What this does not show: it is observational, so it shows association, not causation. The authors suggest genetic risk, pre-pregnancy health, and health behaviours during and after pregnancy, influenced by nutrition, inequity and systemic racism, but these explanations were not tested in the study. Also, the absolute risks are compared with the whole population rather than with women who had normal pregnancies, so the 0.4% versus 0.2% figures are not a like-for-like comparison.",
+        "The practical point is about follow-up. Current national and international guidelines advise telling women about their long-term risk and recommend annual screening, but the authors say that without extra support this could widen health inequalities. Jardine said giving women information about their cardiovascular risk is not enough, and argued that post-pregnancy monitoring and prevention programmes should be universal but designed with equity in mind. Watch for whether health systems change how they follow up after affected pregnancies."
+      ],
+      "category": "Health",
+      "tags": [
+        "pre-eclampsia",
+        "pregnancy",
+        "heart",
+        "stroke",
+        "blood pressure",
+        "cardiovascular",
+        "cambridge"
+      ],
+      "date": "2026-12-01",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "University of Cambridge",
+          "url": "https://www.cam.ac.uk/research/news/women-with-high-blood-pressure-disorders-during-pregnancy-twice-as-likely-to-have-heart-attack-or"
+        },
+        {
+          "name": "News-Medical",
+          "url": "https://www.news-medical.net/news/20261127/Women-with-high-blood-pressure-during-pregnancy-twice-as-likely-to-have-heart-attack-or-stroke-in-later-life-study-finds.aspx"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-colossal-shows-two-more-cloned-dire-wolf-pups",
+      "headline": "Colossal shows two more cloned 'dire wolf' pups; experts say they're edited gray wolves",
+      "summary": "Colossal Biosciences announced Baer and Ghost, two more gene-edited, cloned wolves, calling it a de-extinction milestone. Independent experts say they are modified gray wolves, and a self-sustaining population is still only a goal.",
+      "impacts": [
+        "It shows cloning plus multi-gene editing can produce animals with chosen traits, but what the edits do in a whole animal is still being studied.",
+        "'De-extinction' labels may shape funding and conservation debates even though experts dispute the label.",
+        "A breeding population needs many founders; the pack currently has two founder lines, both male, per National Geographic.",
+        "The animals are kept on a private preserve, so welfare and behavior can't be checked independently."
+      ],
+      "details": [
+        "On Dec. 1, Colossal Biosciences announced two new pups, Baer and Ghost, joining three animals announced earlier (Romulus, Remus and Khaleesi). Baer was born in early September and Ghost in late October. They are brothers and clones of each other, made from a different gray wolf donor cell line than the first three. Cells were edited, cloned and carried to term by domestic dog surrogates, which took about eight months including gestation.",
+        "Colossal's approach is to use ancient DNA to pick traits thought to belong to the extinct dire wolf, then edit a modern gray wolf genome to produce them: larger, more muscular animals with thicker, whiter fur. CEO Ben Lamm called the births a 'significant de-extinction milestone' and said this is only the second dire wolf litter anyone has been able to observe. The cloning method itself is the same one used in dog cloning for years.",
+        "Reporting did not give the number of edits or the specific genes changed. National Geographic said the team targeted the same genes as before, with slight differences in how some were cut, and that the main change is the source DNA. That means the claim that the traits match the extinct animal rests on the company's account; the articles say growth, behavior and how the edits express are still being studied.",
+        "Outside scientists disagree with the framing. Vincent Lynch of the University at Buffalo says these are genetically modified gray wolves, not revived dire wolves. Christopher Preston of the University of Montana notes that edited genes can express differently depending on the rest of a wolf's genome. Rafael Marquez of Spain's National Museum of Natural Sciences calls genetic diversity a basic concern, and Stuart Pimm of Duke questions where a full pack could live.",
+        "The long-term goal is a population large and diverse enough to breed naturally, living on monitored reserves rather than being released. Experts cite about 50 founders as the gold standard, and some captive programs use only 10 to 12. Both founder wolves were male, so all pups are XY, and Khaleesi has female outward anatomy but no functional ovaries and cannot reproduce. Colossal plans to use female gray wolf DNA later and to introduce the pups to the others at about a year old; the outcome is unknown. What is proven is that edited, cloned wolves can be born. A self-sustaining population, and the identity claim, remain unproven."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "colossal",
+        "de-extinction",
+        "dire wolf",
+        "cloning",
+        "gene editing",
+        "conservation"
+      ],
+      "date": "2026-12-01",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/colossal-biosciences-unveils-two-new-dire-wolf-cubs-as-part-of-its-de-extinction-project"
+        },
+        {
+          "name": "National Geographic",
+          "url": "https://nationalgeographic.com/science/article/colossal-dire-wolf-new-pups-deextinction-genetics"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-montana-bill-would-close-gaps-in-its-brain",
+      "headline": "Montana bill would close gaps in its brain-data privacy law for neurotech companies",
+      "summary": "A law firm analysis dated Dec. 3 says Montana's 2025 neural data law could miss companies that handle only brain data. Proposed SB 23 would fix that, but gaps in research and deidentified-data exceptions would remain.",
+      "impacts": [
+        "Consumer headbands and earbuds that read brain signals may fall under different rules depending on the state.",
+        "Under Montana's current wording, a company handling only brain data could fall outside the law's obligations.",
+        "Today's data may reveal more once AI improves, so rules written now matter for future inference.",
+        "The laws cover the data itself, not the algorithms that use it."
+      ],
+      "details": [
+        "On Dec. 3, the law firm Cooley published an analysis of Montana's proposed Senate Bill 23, which would amend the state's neural data protections. The background is Montana's 2025 SB 163, which took effect Oct. 1, 2025 and made Montana the third state, after Colorado and California, to protect neural data. Rather than writing a stand-alone law, it amended Montana's Genetic Information Privacy Act.",
+        "That choice created a loophole, according to Cooley. The law's definition of covered 'entity' stayed tied to genetic testing and genetic data, so a company handling only neurotechnology data could fall outside the obligations. SB 23, sponsored by Sen. Daniel Zolnikov, would add neurotechnology to the definitions of 'entity,' 'express consent' and 'processor,' extend consent disclosures and separate consent for secondary uses, and exclude data inferred from non-neural information such as pupil dilation or breathing rate.",
+        "Cooley says gaps would remain. The research exception covers only genetic data or biological samples, so a neurotech study would not qualify. The deidentified-data exception refers only to genetic data. And consent language requiring disclosure of who has access to 'test results' does not map well onto brain data. It recommends neurotech companies and research groups review their privacy notices and consent flows. These are one law firm's views of a bill that is not yet law.",
+        "Why lawmakers care: when the 2025 law passed, the Daily Montanan reported that a Neurorights Foundation report found 29 of 30 companies selling neurotechnology products online have access to brain data with few meaningful limits, and almost all can share it with third parties. The state laws cover consumer devices such as headphones, earbuds and wearables that measure electrical activity, not medical settings. Advocates warn that future AI could extract more sensitive details about health or thoughts from data collected today.",
+        "What is uncertain: whether SB 23 passes in its current form, and whether any federal rule follows. Zolnikov has called his approach a blueprint for national law, but the sources do not describe a federal bill. Current consumer devices mostly gather basic information such as sleep states, so the concern is largely about the future rather than a proven abuse. This follows our earlier coverage of a Science investigation into consumer EEG headband data."
+      ],
+      "category": "Neurotech",
+      "tags": [
+        "neural data",
+        "brain data",
+        "privacy",
+        "montana",
+        "neurotech",
+        "eeg",
+        "regulation"
+      ],
+      "date": "2026-12-03",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Cooley LLP",
+          "url": "https://www.cooley.com/news/insight/2026/2026-12-03-montana-on-the-brain-again-proposed-neural-privacy-changes-for-neurotech-companies"
+        },
+        {
+          "name": "Daily Montanan",
+          "url": "https://dailymontanan.com/2025/07/31/montana-along-with-other-states-pass-privacy-laws-to-protect-brain-data/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-europa-clipper-swings-past-earth-at-3-228",
+      "headline": "Europa Clipper swings past Earth at 3,228 km in a live test of a radar never fully ground-tested",
+      "summary": "NASA's Europa Clipper completed its Earth gravity assist on December 3, passing 3,228 km up. The flyby gives a propellant-saving boost and a real-world calibration run for instruments, including a radar too big to test fully on the ground.",
+      "impacts": [
+        "Gravity assists let missions reach Jupiter with far less fuel, which is how a 2030 arrival is possible",
+        "Instruments that cannot be fully tested on Earth are checked in flight, so some verification risk is accepted",
+        "Calibration against Earth data is meant to make later Europa ocean-detection measurements more trustworthy",
+        "Public risk is low: the spacecraft is healthy and the pass was about 10 times higher than the space station"
+      ],
+      "details": [
+        "On Thursday 3 December at 3:14 p.m. EST, NASA's Europa Clipper made its closest approach to Earth, passing at an altitude of about 2,006 miles (3,228 km). NASA's science blog says the spacecraft is 'in good shape, operating normally.' Space.com notes that altitude is nearly ten times that of the International Space Station. The pass was a gravity assist, meaning Clipper borrowed some of Earth's orbital energy to change course and speed, saving propellant on the roughly 1.8 billion mile trip to the Jupiter system.",
+        "NASA has not published how much speed the flyby added, and the sources I read do not give one. Clipper arrives in Jupiter orbit in April 2030, according to Space.com, and will then make dozens of flybys of Europa to study its ice shell and look for evidence of a subsurface ocean. Space.com says the next big maneuver will be at Ganymede late in the journey, to slow down.",
+        "The scarier-sounding part is that some instruments could not be fully tested before launch. Tech Times reports that Clipper's radar, called REASON, has antennas about 58 feet (17.6 m) across, and a full echo test on the ground would have needed a chamber about 250 feet long. The first complete test came during the Mars flyby on 1 March 2025, when the radar ran for about 40 minutes and collected about 6 GB of data. Principal investigator Don Blankenship said the team 'got everything out of the flyby that we dreamed.' At Europa the radar will work as close as about 16 miles (25 km).",
+        "This flyby is also a calibration run. NASA's team used it to calibrate its nine science instruments and compare results with Earth-observing missions. Space.com says the magnetometer benefited most. Tech Times, citing NASA, says the magnetometer must detect induced fields to within 1.5 nanotesla against a background of about 500 nanotesla at Europa, so calibration matters. Several other proposed tests in a science-team abstract, such as radar listening to lightning, were not confirmed by NASA.",
+        "What is uncertain: NASA has not said whether the spacecraft passed through the Van Allen radiation belts, and Tech Times notes the altitude range falls within the inner belt's typical span, so that is an open question, not a reported problem. NASA says observations will be shared 'in the coming days.' For scale, results from the Mars flyby took 72 days for infrared images and 153 days for radar, so full results may not come quickly."
+      ],
+      "category": "Space",
+      "tags": [
+        "europa clipper",
+        "nasa",
+        "jupiter",
+        "gravity assist",
+        "radar",
+        "jpl",
+        "flyby"
+      ],
+      "date": "2026-12-03",
+      "unease": 1,
+      "sources": [
+        {
+          "name": "NASA Science (Europa Clipper blog)",
+          "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/"
+        },
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/nasas-europa-clipper-slingshots-around-earth-today-on-its-way-to-the-jupiter-system"
+        },
+        {
+          "name": "Tech Times",
+          "url": "https://www.techtimes.com/articles/331939/20261201/nasa-europa-clipper-earth-flyby-thursday-radar-never-had-full-ground-test-so-mars-gave-40-minutes.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-lebanon-sends-hezbollah-explosives-case-to-a-top",
+      "headline": "Lebanon sends Hezbollah explosives case to a top court; supporters block Beirut roads",
+      "summary": "Lebanon's cabinet referred the October seizure of half a ton of Hezbollah explosives to its highest criminal court. Hezbollah ministers walked out, supporters blocked Beirut roads, and a soldier died after being hit by a car.",
+      "impacts": [
+        "It is the first time Hezbollah has urged supporters to protest the government since Lebanon decided in 2025 to disarm the group",
+        "A June US-backed framework ties Israeli withdrawal to verified Hezbollah disarmament, so a government crisis could stall it",
+        "Hezbollah says the decision is 'American-Israeli,' raising the risk of a sectarian standoff within the government",
+        "A security source quoted by Alhurra ruled out a repeat of the 2008 escalation, citing 'red lines' set by Arab and international actors"
+      ],
+      "details": [
+        "On Tuesday 1 December Lebanon's cabinet, presided over by President Joseph Aoun, decided to refer the Dahr al-Baidar explosives case to the Judicial Council, according to Information Minister Paul Morcos as reported by The Times of Israel. The council is described as Lebanon's highest exceptional criminal authority for state-security crimes, and its decisions are final. A court had already opened proceedings against 13 people, and the judiciary issued arrest warrants last week for five Hezbollah members accused of forming an armed group.",
+        "The case began in October, when authorities intercepted a truck carrying about half a ton (500 kg) of explosives from eastern Lebanon toward Beirut. Two people were arrested at the scene. Hezbollah later acknowledged the shipment belonged to it, in what the Times of Israel (via AFP) calls a rare admission, saying it was part of its 'capabilities' for use against Israel.",
+        "Hezbollah's reaction was swift. Its health and labor ministers, Rakan Nassereddine and Haidar, walked out before the vote. The group called the decision a 'decision of discord' and 'an American-Israeli decision,' and said the authorities bear responsibility for the consequences. Lawmaker Hussein al-Hajj Hassan called the protest 'just the beginning.' Prime Minister Nawaf Salam said freedom of expression 'can never justify rioting, violence and attacks on security force personnel.' US Secretary of State Marco Rubio welcomed the move as an 'important milestone.'",
+        "On the streets, hundreds of Hezbollah supporters gathered on the edge of Beirut's southern suburbs. Some cut major roads with trucks, dumpsters and burning tires, and the airport road was briefly blocked. Soldiers scuffled with protesters. The army says a soldier was hit by a car and died in hospital, and the driver was arrested. A Lebanese security official told the Times of Israel the soldier was struck intentionally and that the driver was not a protester but was wanted for an unrelated crime and had fled a checkpoint. Accounts of the soldier's death therefore differ, and the sources do not give injury or total arrest figures.",
+        "Context and uncertainty: Hezbollah fought Israel in 2024, fired on Israel again in March 2026 in support of Iran, and a US-backed Israel-Lebanon framework signed in June ties Israeli withdrawal to verified Hezbollah disarmament. What happens next is not known. The Judicial Council's timeline, whether protests continue, and whether Hezbollah's ministers stay in the government are the things to watch. I found no confirmed reporting after 2 December, so treat claims of wider unrest as unverified."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "lebanon",
+        "hezbollah",
+        "beirut",
+        "disarmament",
+        "explosives",
+        "israel",
+        "cabinet"
+      ],
+      "date": "2026-12-01",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/hezbollah-supporters-rally-in-beirut-over-detained-members-in-seized-explosives-case/"
+        },
+        {
+          "name": "The Times of Israel (AFP liveblog)",
+          "url": "https://www.timesofisrael.com/liveblog_entry/hezbollah-supporters-rally-against-lebanese-government-discussion-on-seized-explosives/"
+        },
+        {
+          "name": "Alhurra",
+          "url": "https://alhurra.com/en/58752"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-us-payrolls-fell-6-000-in-november-while",
+      "headline": "US payrolls fell 6,000 in November, while markets had priced a Fed rate hike",
+      "summary": "The Bureau of Labor Statistics reported a 6,000-job drop in November against expectations of roughly 86,000 to 90,000 gains, with unemployment at 4.0%. Traders had priced a quarter-point Fed rate increase for Dec. 8-9 before the report.",
+      "impacts": [
+        "A shrinking job market while the Fed may still raise rates would squeeze borrowers and job seekers at the same time.",
+        "Graduates entering a market with near-zero net hiring may find fewer openings, especially outside health care.",
+        "Revised-down September and October numbers show early job counts can change a lot after release.",
+        "The Dec. 8-9 Fed decision will show how policymakers weigh weak hiring against their other concerns."
+      ],
+      "details": [
+        "The Bureau of Labor Statistics said on Dec. 4 that total nonfarm employment was 'essentially unchanged' in November, at -6,000, after an average monthly gain of 67,000 over the prior 12 months. The unemployment rate was 4.0%, with 6.9 million people unemployed, versus 4.5% a year earlier. Average hourly earnings rose 0.2% to $38.10, up 3.0% over 12 months.",
+        "The number missed forecasts. StockTitan, citing a Dow Jones consensus reported by CNBC, put the expected gain at 86,000, and a Reuters poll cited by US News America had 90,000. The BLS also revised September down 57,000, to +3,000, and October down 21,000, to +144,000. Together, those two months are 78,000 jobs lower than first reported.",
+        "The mix was uneven. Health care added 17,000 jobs and manufacturing added 13,000, which the BLS says is up 117,000 since a December 2025 low. Transportation and warehousing lost 13,000 (couriers and messengers down 22,000), retail lost 6,000, and financial activities lost 5,000. Labor force participation was little changed at 61.8%.",
+        "The Fed angle is the odd part. According to Reuters, citing LSEG data, traders had priced a quarter-point rate increase for the Federal Reserve meeting on Dec. 8-9, with a 10% chance of a half-point rise. That pricing was reported before the jobs data. The pages I opened do not say how markets repriced afterward. On CNBC's Dec. 4 rundown page, former Dallas Fed president Richard Fisher argued the Fed should still raise by 25 basis points, while KPMG's Diane Swonk called the market 'running out of road, not falling off a cliff.'",
+        "What is proven: the BLS figures above. What is interpretation: whether one month of roughly zero growth marks a turn. The BLS's own wording, 'essentially unchanged,' suggests the change is hard to tell from zero, and the revisions show earlier months were weaker than first reported. Watch the Fed's Dec. 8-9 decision and its updated projections, and whether December hiring rebounds."
+      ],
+      "category": "Economy",
+      "tags": [
+        "jobs",
+        "unemployment",
+        "fed",
+        "interest rates",
+        "payrolls",
+        "labor market"
+      ],
+      "date": "2026-12-04",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "U.S. Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+        },
+        {
+          "name": "StockTitan",
+          "url": "https://stocktitan.net/articles/stock-market-today-live-december-4-2026"
+        },
+        {
+          "name": "US News America (citing Reuters)",
+          "url": "https://usnewsamerica.com/the-morning-briefing-friday-december-4-2026/"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/video/2026/12/04/the-late-morning-rundown-december-4-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-follow-up-eight-tech-giants-back-post-quantum",
+      "headline": "Follow-up: Eight tech giants back post-quantum push as bitcoin falls over 11%",
+      "summary": "After the NSA's Dec. 2 warning, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly urged a fast move to post-quantum encryption. Officials say there is no immediate threat; bitcoin dropped more than 11% in a day.",
+      "impacts": [
+        "Software that uses encryption (browsers, VPNs, messaging) may be upgraded sooner to hybrid classical plus post-quantum schemes.",
+        "Data stolen today could be read later if encryption is broken, so long-lived secrets are the first concern.",
+        "Crypto holders face a slow, network-wide upgrade question, even though Coinbase says the research does not break Bitcoin or Ethereum.",
+        "Engineers working on security may see migration deadlines move earlier."
+      ],
+      "details": [
+        "The sequence matters. Anthropic announced around Nov. 30-Dec. 1 that an internal Claude model found a way to attack a math problem underlying post-quantum cryptography, saying it poses no immediate threat. On Dec. 2 the NSA urged operators of government networks to speed up migration, saying AI-related discoveries were a 'significant threat' to cryptographic systems. A separate statement from the NSA, the Office of the National Cyber Director and CISA said officials did not assess an 'immediate and widespread threat.' Reuters said it could not reconcile the two, per TechTimes.",
+        "On Dec. 3, eight companies, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, issued a rare joint statement backing the government guidance and urging a quick move to NIST's post-quantum standards. Anthropic is both a signer and the source of the research. NIST finalized three standards, ML-KEM, ML-DSA and SLH-DSA, in 2024, according to Al Jazeera.",
+        "How serious is the finding? It is theoretical. TechTimes reports Anthropic said its attack is far slower than known attacks at the parameters in use. A group of 21 cryptographers, the Cryptography Incident Review Group, said it would need far more computation than existing attacks plus large quantum computers that do not exist yet. TechTimes also notes lattice-based schemes lack unconditional proofs, and that two earlier candidates, Rainbow and SIKE, were broken in 2022. The nonpublic briefings given to companies have not been described.",
+        "Experts read the urgency differently. Damien Stehle of PQShield called the announcement 'very serious.' Daniele Micciancio of UC San Diego said it could be reassurance that migration is the right path, or a sign of more concrete concerns, such as AI shortening the timeline. Cloudflare CEO Matthew Prince said 'Do not ignore this' and that he could not yet share all details.",
+        "Markets moved sharply. TechTimes reports bitcoin fell more than 11% between 5 p.m. ET Wednesday and 4 p.m. ET Thursday, briefly below $51,000, its lowest since August 2024, with about $1.7-1.8 billion in leveraged liquidations. IonQ rose 20.32% and Palo Alto Networks about 14%. Whether the quantum news caused bitcoin's fall is unproven: CoinDesk tied part of the move to talk of a Fed rate hike. Coinbase said the research does not break Bitcoin or Ethereum, though its CEO declared an internal 'Code Red' to speed its own post-quantum work."
+      ],
+      "category": "Tech",
+      "tags": [
+        "post-quantum",
+        "encryption",
+        "nsa",
+        "anthropic",
+        "bitcoin",
+        "cryptography",
+        "quantum"
+      ],
+      "date": "2026-12-03",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
+        },
+        {
+          "name": "TechTimes",
+          "url": "https://www.techtimes.com/articles/332239/20261205/post-quantum-encryption-ionq-jumps-20-bitcoin-sinks-11-nsa-warns-then-sees-no-immediate-threat.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-japans-rapidus-is-reportedly-behind-on-2nm-chips",
+      "headline": "Japan's Rapidus is reportedly behind on 2nm chips; the company denies a delay",
+      "summary": "Bloomberg reports Rapidus has not yet shown working SRAM cells and will likely miss its March 2028 target; Jiji says about a year's slip. Rapidus says it still aims for mass production in the second half of fiscal 2027.",
+      "impacts": [
+        "Fewer advanced-chip makers means more dependence on TSMC, the only firm making 2nm chips at scale.",
+        "Japan has committed over 2 trillion yen, so a delay raises the cost of its bet on domestic chipmaking.",
+        "Chip designers weighing a switch from TSMC may stay put if Rapidus slips.",
+        "Tight 2nm supply could keep prices and lead times high for AI and phone chips."
+      ],
+      "details": [
+        "Rapidus is a Japanese foundry backed by the government and private companies. It aims to start mass-producing 2nm chips in the second half of fiscal 2027, which ends March 31, 2028. TrendForce, citing Bloomberg, says the Japanese government has committed more than 2 trillion yen so far.",
+        "On Nov. 10, Bloomberg reported, via TrendForce, that Rapidus is likely to miss that target. The company has reportedly not yet demonstrated functioning SRAM cells, a milestone it was expected to reach by summer, leaving it at least several months behind. Bloomberg also said Rapidus is working to fix dust and particle contamination in its cleanrooms. All of this rests on unnamed sources.",
+        "On Nov. 11, Jiji Press reported, via TechNews, that the schedule will likely slip about a year, into fiscal 2028. Its sources say progress has stalled on integrating prototype transistors with other components, and a second source expects difficulty in improving yield, the share of working chips per wafer. The two outlets differ on the year of Rapidus's first working-transistor announcement (2025 versus 2026), so treat that detail as unsettled.",
+        "The company's position is unchanged. A spokesperson reaffirmed the fiscal 2027 timeline but declined to give technical details, citing confidentiality, and a Nov. 10 statement said it would keep working toward that goal without addressing the reported delay. So a delay is reported, not announced. On Nov. 4, CEO Atsuyoshi Koike said, per NHK, that the company plans three more fabs and an R&D site near its Hokkaido plant.",
+        "Why it matters: TechNews notes TSMC is the only company producing 2nm chips at scale and supply is tight, while Samsung and Intel are accelerating their own 2nm work. TrendForce, citing Reuters, says Rapidus has 17 design partners, but some potential customers hesitate to leave TSMC. Bloomberg says serious setbacks could delay a planned IPO to 2032 and could jeopardize government support. Watch for the next official schedule update and any evidence of working SRAM."
+      ],
+      "category": "Tech",
+      "tags": [
+        "rapidus",
+        "2nm",
+        "semiconductors",
+        "japan",
+        "tsmc",
+        "chips",
+        "foundry"
+      ],
+      "date": "2026-11-10",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "TrendForce News (citing Bloomberg, Reuters)",
+          "url": "https://www.trendforce.com/news/2026/11/10/news-rapidus-reportedly-months-behind-on-2nm-sram-development-march-2028-mass-production-target-at-risk/"
+        },
+        {
+          "name": "TechNews (citing Jiji Press)",
+          "url": "https://technews.tw/2026/11/11/yield-improvement-issues-rapidus-2nm-mass-production-reportedly-delayed-one-year/"
+        }
+      ]
+    }
+  ]
+}
