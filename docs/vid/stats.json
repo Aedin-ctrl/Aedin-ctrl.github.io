@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T01:19:39.281Z",
+  "generated": "2026-12-07T02:20:33.705Z",
   "library": 52,
   "approved": 50,
   "platforms": {
@@ -11,8 +11,19 @@
       "followers": 18,
       "followersHidden": false,
       "views": 6457,
-      "videoCount": 48,
+      "videoCount": 49,
       "videos": [
+        {
+          "id": "eYnf53YubbU",
+          "title": "Why can soap take a membrane apart when water cannot?",
+          "url": "https://www.youtube.com/shorts/eYnf53YubbU",
+          "when": "2026-12-07T01:22:33Z",
+          "live": true,
+          "views": 4,
+          "likes": 0,
+          "comments": 0,
+          "piece": "050"
+        },
         {
           "id": "x4lu52yA1ec",
           "title": "Why is Venus hotter than Mercury?",
@@ -30,7 +41,7 @@
           "url": "https://www.youtube.com/shorts/TviGGi4rEww",
           "when": "2026-12-05T23:06:58Z",
           "live": true,
-          "views": 61,
+          "views": 72,
           "likes": 1,
           "comments": 0,
           "piece": "047"
@@ -52,7 +63,7 @@
           "url": "https://www.youtube.com/shorts/3U2ne-m6Zpw",
           "when": "2026-12-04T23:19:39Z",
           "live": true,
-          "views": 253,
+          "views": 259,
           "likes": 6,
           "comments": 1,
           "piece": "045"
@@ -545,13 +556,13 @@
       "status": "ok",
       "statusText": "Working",
       "statusWhy": null,
-      "sent": 48,
+      "sent": 49,
       "sentVerified": true,
-      "ledgerSays": 48,
+      "ledgerSays": 49,
       "unconfirmed": 0,
       "unmatched": 0,
-      "listed": 48,
-      "lastPosted": "2026-12-05T23:08:47Z"
+      "listed": 49,
+      "lastPosted": "2026-12-07T01:22:33Z"
     },
     "instagram": {
       "ok": true,
@@ -1461,7 +1472,7 @@
       "handle": "goodtoknowtho",
       "url": "https://www.tiktok.com/@goodtoknowtho",
       "followers": null,
-      "views": 2812,
+      "views": 2813,
       "followersNote": "HTTP 401 — The user did not authorize the scope required for completing this request.",
       "videoCount": 37,
       "videos": [
@@ -1470,7 +1481,7 @@
           "title": "What does the cover of the Voyager record actually say? Everybody remembers the music on the Voyager record. This is the other side -- the lid. It is not a greeting, it is instructions. #Good2knowtho #TheDocument #didyouknow #explained #voyager #nasa #goldenrecord #space #history",
           "url": "https://www.tiktok.com/@good2knowtho/video/7716344239881293070?utm_campaign=tt4d_open_api&utm_source=sbaw36mn90r2lmb011",
           "when": "2026-12-06T23:57:06.000Z",
-          "views": 21,
+          "views": 22,
           "likes": 0,
           "comments": 0,
           "live": true,
@@ -1887,8 +1898,8 @@
   },
   "ledger": {
     "youtube": {
-      "posted": 48,
-      "owed": 2
+      "posted": 49,
+      "owed": 1
     },
     "instagram": {
       "posted": 48,
@@ -1906,8 +1917,8 @@
   "pipeline": {
     "armed": true,
     "hour": 18,
-    "lastRun": "2026-12-05 18:09:50",
-    "lastResult": "13/13 pieces posted clean",
+    "lastRun": "2026-12-06 20:30:22",
+    "lastResult": "4/13 pieces posted clean, 9 with failures: #028 #029 #030 #031 #037 #038 #040 #049 #050",
     "logPath": "/Users/aedinlai/Library/Logs/cathode-daily.log"
   },
   "alerts": [
@@ -1922,6 +1933,12 @@
       "title": "TikTok follower count is unavailable",
       "detail": "HTTP 401 — The user did not authorize the scope required for completing this request. The posts and their view counts are fine; only user.info.stats is missing.",
       "fix": "cd ~/Desktop/Video/publish && node auth.mjs tiktok   # grant user.info.stats"
+    },
+    {
+      "level": "degraded",
+      "title": "The last run did not finish clean",
+      "detail": "2026-12-06 20:30:22 -- 4/13 pieces posted clean, 9 with failures: #028 #029 #030 #031 #037 #038 #040 #049 #050",
+      "fix": null
     }
   ]
 }
