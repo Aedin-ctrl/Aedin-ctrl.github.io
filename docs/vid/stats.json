@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T23:30:44.642Z",
+  "generated": "2026-12-09T01:59:55.954Z",
   "library": 52,
   "approved": 50,
   "platforms": {
@@ -19,7 +19,7 @@
           "url": "https://www.youtube.com/shorts/1n0KRz1aH6Y",
           "when": "2026-12-07T23:05:50Z",
           "live": true,
-          "views": 23,
+          "views": 27,
           "likes": 0,
           "comments": 0,
           "piece": "049"
@@ -30,7 +30,7 @@
           "url": "https://www.youtube.com/shorts/eYnf53YubbU",
           "when": "2026-12-07T01:22:33Z",
           "live": true,
-          "views": 79,
+          "views": 82,
           "likes": 2,
           "comments": 0,
           "piece": "050"
@@ -1636,8 +1636,8 @@
       "statusWhy": null,
       "sent": 43,
       "sentVerified": true,
-      "ledgerSays": 42,
-      "unconfirmed": -1,
+      "ledgerSays": 43,
+      "unconfirmed": 0,
       "unmatched": 0,
       "listed": 43,
       "lastPosted": "2026-12-08T23:30:45+0000"
@@ -1648,7 +1648,7 @@
       "handle": "goodtoknowtho",
       "url": "https://www.tiktok.com/@goodtoknowtho",
       "followers": null,
-      "views": 3456,
+      "views": 3533,
       "followersNote": "HTTP 401 — The user did not authorize the scope required for completing this request.",
       "videoCount": 42,
       "videos": [
@@ -1657,8 +1657,8 @@
           "title": "Why do your veins look blue? Your veins are not blue, and neither is the blood inside them. So why do they look that way through your skin? #Good2knowtho #didyouknow #explained #biology #physics #optics #blood #humanbody #illusion",
           "url": "https://www.tiktok.com/@good2knowtho/video/7717075452334034190?utm_campaign=tt4d_open_api&utm_source=sbaw36mn90r2lmb011",
           "when": "2026-12-08T23:14:36.000Z",
-          "views": 53,
-          "likes": 0,
+          "views": 128,
+          "likes": 4,
           "comments": 0,
           "live": true,
           "piece": "042"
@@ -1679,7 +1679,7 @@
           "title": "Why is 0.1 + 0.2 not 0.3? Type 0.1 + 0.2 into anything at all and you get 0.3, then fifteen zeros, then a 4. It is not a bug and the machine is not being sloppy. #Good2knowtho #RunIt #didyouknow #explained #programming #floatingpoint #computing #math #tech",
           "url": "https://www.tiktok.com/@good2knowtho/video/7716701684705135886?utm_campaign=tt4d_open_api&utm_source=sbaw36mn90r2lmb011",
           "when": "2026-12-07T23:04:06.000Z",
-          "views": 110,
+          "views": 111,
           "likes": 0,
           "comments": 0,
           "live": true,
@@ -1976,7 +1976,7 @@
           "title": "Why a 99% accurate test gets it wrong. A test that is right 99 times out of 100 tells you almost nothing on its own. Screen a million people for something 1 in 10,000 of them have: the test finds 99 of the 100 who are ill, and wrongly flags 1% of everyone else -- 9,999 people. So 10,098 positive results, of which 99 are actually ill. That is under 1%. Nothing is wrong with the test; the number that decides your answer is how common the thing is, and the test does not know it. Test people who already have symptoms -- 1 in 10 instead of 1 in 10,000 -- and the SAME test is now right 92% of the time. #Good2knowtho #didyouknow #explained #probability #statistics #baserate #health #medicaltesting #maths",
           "url": "https://www.tiktok.com/@good2knowtho/video/7707120275568987405?utm_campaign=tt4d_open_api&utm_source=sbaw36mn90r2lmb011",
           "when": "2026-11-12T03:23:21.000Z",
-          "views": 1,
+          "views": 2,
           "likes": 0,
           "comments": 0,
           "live": true,
@@ -2137,8 +2137,8 @@
       "owed": 0
     },
     "facebook": {
-      "posted": 42,
-      "owed": 8
+      "posted": 43,
+      "owed": 7
     },
     "tiktok": {
       "posted": 41,
@@ -2148,8 +2148,8 @@
   "pipeline": {
     "armed": true,
     "hour": 18,
-    "lastRun": "2026-12-07 18:08:28",
-    "lastResult": "12/12 pieces posted clean",
+    "lastRun": "2026-12-08 18:57:19",
+    "lastResult": "4/8 pieces posted clean, 4 with failures: #042 #043 #044 #045",
     "logPath": "/Users/aedinlai/Library/Logs/cathode-daily.log"
   },
   "alerts": [
@@ -2164,6 +2164,12 @@
       "title": "TikTok follower count is unavailable",
       "detail": "HTTP 401 — The user did not authorize the scope required for completing this request. The posts and their view counts are fine; only user.info.stats is missing.",
       "fix": "cd ~/Desktop/Video/publish && node auth.mjs tiktok   # grant user.info.stats"
+    },
+    {
+      "level": "degraded",
+      "title": "The last run did not finish clean",
+      "detail": "2026-12-08 18:57:19 -- 4/8 pieces posted clean, 4 with failures: #042 #043 #044 #045",
+      "fix": null
     }
   ]
 }
