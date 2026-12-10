@@ -177,12 +177,12 @@ const FLAME_MM = 42;             // mm, mean flame height (NIST)
    column. */
 const Q=(()=>{
   const cx=Math.round((IL+IR)/2), head=IT+4;             // 216 / 66
-  const can  ={ x:IL+74, w:48, top:306, bot:472 };       // 114..162
-  const fl   ={ cx:IL+74+24, base:306, tip:178, hw:28 }; // 138
-  const sc   ={ x:IR-52, y0:524, y1:170, tmax:T_MAX };   // 340
-  const bal  ={ cx:IL+98, y:492, w:116 };
-  const tube ={ a:[IL+74+24, 262], b:[IL+168, 262], c:[IL+168, 238],
-                far:[IL+244, 238] };                     // far flame at 284
+  const can  ={ x:IL+88, w:48, top:306, bot:472 };       // 128..176
+  const fl   ={ cx:IL+88+24, base:306, tip:172, hw:35 }; // 152
+  const sc   ={ x:IR-52, y0:560, y1:170, tmax:T_MAX };   // 340
+  const bal  ={ cx:cx, y:492, w:190 };                   // 121..311
+  const tube ={ a:[IL+88+24, 300], b:[IL+186, 300], c:[IL+186, 282],
+                far:[IL+252, 282] };                     // far flame at 292
   return {cx, head, can, fl, sc, bal, tube,
           open:{cx:LW/2, cy:BOX[1]+126, s:50}};
 })();
@@ -204,12 +204,12 @@ function flamePts(m,o){
   const lean=Math.sin(m*1.7)*1.6+Math.sin(m*4.3)*0.7;
   for(let i=0;i<=20;i++){
     const u=i/20, y=H.lerp(base,tip,u);
-    const w=hw*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62)*(1-0.22*u);
+    const w=hw*Math.pow(Math.sin(Math.PI*u*0.86+0.22),0.55)*Math.pow(1-u,0.42);
     pts.push([Q.fl.cx+lean*u*u+w, y]);
   }
   for(let i=20;i>=0;i--){
     const u=i/20, y=H.lerp(base,tip,u);
-    const w=hw*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62)*(1-0.22*u);
+    const w=hw*Math.pow(Math.sin(Math.PI*u*0.86+0.22),0.55)*Math.pow(1-u,0.42);
     pts.push([Q.fl.cx+lean*u*u-w, y]);
   }
   pts.push(pts[0]);
@@ -220,7 +220,16 @@ function flame(m,o){
   if(SCENE)SCENE.push({x:Q.fl.cx-Q.fl.hw-10,y:Q.fl.tip-10,
                        w:2*Q.fl.hw+20,h:(Q.fl.base-Q.fl.tip)+22,k:'flamebox'});
   B.save(); B.globalAlpha=k;
-  linePix(flamePts(m,{s:1}),H.rgba(H.mix(P.gold,P.ink,0.18)),2);
+  /* the interior, row by row -- an outline alone reads as a leaf, and the
+     glass pass eats a 2px line before it eats a filled shape */
+  const P1=flamePts(m,{s:1}), n=(P1.length-1)/2;
+  for(let i=1;i<n;i++){
+    const R=P1[i], L=P1[2*n-i];
+    const y=Math.round(R[1]);
+    dline(y,Math.round(L[0]),Math.round(R[0]),
+          H.rgba(H.mix(P.gold,P.ink,0.62)),H.rgba(H.mix(P.gold,P.ink,0.40)),0.62);
+  }
+  linePix(P1,H.rgba(H.mix(P.gold,P.ink,0.10)),2);
   if(o.shells){
     linePix(flamePts(m,{s:0.62,tipK:0.86}),H.rgba(H.mix(P.orange,P.ink,0.16)),2);
     linePix(flamePts(m,{s:0.30,tipK:0.70}),H.rgba(H.mix(P.cyan,P.ink,0.22)),2);
@@ -232,9 +241,9 @@ function flame(m,o){
 function shellLabels(m,o){
   o=o||{}; const k=H.clamp(o.k||0); if(k<=0.01) return;
   B.save(); B.globalAlpha=k;
-  const L=[['UNBURNT VAPOUR',Q.fl.base-44,P.cyan],
-           ['GLOWING CARBON',Q.fl.base-96,P.gold],
-           ['FINISHED BURNING',Q.fl.base-136,P.orange]];
+  const L=[['UNBURNT VAPOUR',Q.fl.base-58,P.cyan],
+           ['GLOWING CARBON',Q.fl.base-92,P.gold],
+           ['FINISHED BURNING',Q.fl.base-126,P.orange]];
   for(const [s,y,c] of L)
     px(s,Q.fl.cx+Q.fl.hw+12,y,14,H.rgba(H.mix(c,P.ink,0.22)),null,'"Silkscreen"');
   B.restore();
@@ -243,7 +252,7 @@ function shellLabels(m,o){
 /* ===== THE CANDLE, THE POOL AND THE WICK ============================= */
 function candle(m,o){
   o=o||{};
-  const shrink=Math.round(26*H.clamp(o.burn||0));
+  const shrink=Math.round(44*H.clamp(o.burn||0));
   const top=Q.can.top+shrink;
   if(SCENE)SCENE.push({x:Q.can.x-8,y:Q.can.top-10,w:Q.can.w+16,
                        h:(Q.can.bot-Q.can.top)+20,k:'canbox'});
@@ -353,10 +362,10 @@ function faradayTube(m,o){
     const fx=Tb.far[0]+8, fb=Tb.far[1], ft=fb-30;
     const pts=[];
     for(let i=0;i<=12;i++){ const u=i/12;
-      const w=9*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62);
+      const w=11*Math.pow(Math.sin(Math.PI*u*0.86+0.22),0.55)*Math.pow(1-u,0.42);
       pts.push([fx+w+Math.sin(m*2.4)*1.4*u*u, H.lerp(fb,ft,u)]); }
     for(let i=12;i>=0;i--){ const u=i/12;
-      const w=9*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62);
+      const w=11*Math.pow(Math.sin(Math.PI*u*0.86+0.22),0.55)*Math.pow(1-u,0.42);
       pts.push([fx-w+Math.sin(m*2.4)*1.4*u*u, H.lerp(fb,ft,u)]); }
     pts.push(pts[0]);
     linePix(pts,H.rgba(H.mix(P.gold,P.ink,0.16)),2);
@@ -377,7 +386,7 @@ function steadyBars(m,o){
     rect(x,yy,w,8,H.rgba(H.mix(P.ink,c,0.14)));
     const f=0.82+0.10*(i?1-wob:wob);
     rect(x,yy,Math.round(w*f),8,H.rgba(H.mix(c,P.ink,0.40)));
-    px(lab,x+w+6,yy-2,14,H.rgba(H.mix(c,P.ink,0.28)),null,'"Silkscreen"');
+    px(lab,x+4,yy-2,14,H.rgba(H.mix(c,P.ink,0.28)),null,'"Silkscreen"');
   }
   px(MLR_MGS.toFixed(2)+' MG/S  '+Math.round(POWER_W)+' W',x,y+6,14,
      H.rgba(H.mix(P.green,P.ink,0.18)),null,'"Silkscreen"');
@@ -409,10 +418,10 @@ function caliper(m,o){
   const u=H.ease.inOut(H.clamp(o.out||0));
   const d=H.lerp(D_MID,D_EDGE,u);
   const cxp=Q.fl.cx+u*(Q.fl.hw*0.70), cyp=Q.fl.base-78;
-  const r=Math.round(2+10*(d-D_MID)/(D_EDGE-D_MID));
+  const r=Math.round(2+6*(d-D_MID)/(D_EDGE-D_MID));
   if(SCENE)SCENE.push({x:cxp-34,y:cyp-30,w:92,h:56,k:'calbox'});
   B.save(); B.globalAlpha=k;
-  rect(cxp-r-1,cyp-r-1,2*r+3,2*r+3,H.rgba(H.mix(P.paper,P.ink,0.10)));
+  rect(cxp-r-1,cyp-r-1,2*r+3,2*r+3,H.rgba(H.mix(H.mix(P.gold,P.paper,0.3+0.6*u),P.ink,0.10)));
   linePix([[cxp-r-7,cyp-r-7],[cxp-r-7,cyp+r+7]],H.rgba(H.mix(P.green,P.ink,0.22)),2);
   linePix([[cxp+r+7,cyp-r-7],[cxp+r+7,cyp+r+7]],H.rgba(H.mix(P.green,P.ink,0.22)),2);
   px(Math.round(d)+' NM',cxp+r+12,cyp-7,14,
@@ -430,7 +439,7 @@ function control(m,o){
   B.save(); B.globalAlpha=k;
   const c=H.mix(H.mix(P.bone,P.ink,0.50),P.gold,u*0.86);
   rect(Q.sc.x-16,y-5,12,11,H.rgba(c));
-  px('NOT FUEL',Q.sc.x-22,y-7,14,
+  if(u>0.72) px('NOT FUEL',Q.sc.x-22,y-7,14,
      H.rgba(H.mix(u>0.8?P.gold:P.bone,P.ink,0.24)),'right','"Silkscreen"');
   B.restore();
 }
@@ -647,10 +656,12 @@ function explainer(ctx,W2,Hh,t){
     const HEAD=(s)=>px(s,Q.cx,Q.head,16,dim(0.16),'center','"Silkscreen"');
     /* A CAPTION BELONGS TO ITS INSTRUMENT. These place from the live
        geometry of the thing they talk about, never from a constant. */
-    const FLAMENOTE=(s,col)=>px(s,Q.fl.cx,Q.fl.tip-16,14,col||dim(0.26),
-                                'center','"Silkscreen"');
-    const CANNOTE=(s,col)=>px(s,Q.can.x+Q.can.w/2,Q.can.bot+16,14,col||dim(0.26),
-                              'center','"Silkscreen"');
+    const FLAMENOTE=(s,col)=>px(s,IL+4,Q.fl.tip-34,14,col||dim(0.26),
+                                null,'"Silkscreen"');
+    /* below the balance, which is the last thing in that column -- the
+       candle's foot already carries the balance's own readout */
+    const CANNOTE=(s,col)=>px(s,IL+4,Q.can.bot+4,14,col||dim(0.26),
+                              null,'"Silkscreen"');
     const TUBENOTE=(s,col)=>px(s,Q.tube.c[0],Q.tube.c[1]-34,14,col||dim(0.26),
                                'center','"Silkscreen"');
 
@@ -752,7 +763,6 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.SPECK.sc&&T<BEAT.CONTROL.sc){
       HEAD(after(13,0)?'NOT BURNING -- JUST HOT':'TWENTY FIVE, THEN SIXTY');
       FRAME({shells:true});
-      shellLabels(M,{k:0.4});
       caliper(M,{k:mp(VO[12].t[0],VO[12].t[3]),
                  out:H.ease.inOut(mp(VO[12].t[3],VO[12].t[8]))});
       if(after(13,4)) FLAMENOTE('HOT THINGS GLOW',
