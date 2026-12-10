@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cathode Desk — why a phone charges fast then crawls</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=VT323&family=Inter:wght@400;600;800&display=block">
+<link rel="stylesheet" href="../desk.css?v=617de10cb0">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="back"><a href="../">&lt; back to the library</a></p>
+  <h1>WHY A PHONE CHARGES<br>FAST THEN CRAWLS</h1>
+  <p class="sub">A lithium cell is not filled one way, it is filled two ways. The charger pushes a fixed current into it and the charge piles up in equal steps -- until the cell reaches a voltage it is never allowed to cross. From that moment the charger stops setting the current and starts holding the voltage, so the current becomes whatever a nearly full cell will still accept, and it collapses to one twenty fifth of where it began before the charge is called finished. Charge is still arriving the whole time; it is the rate that dies, not the total. On the data sheet read here -- 1625 milliamps, 4.20 volts, a 65 milliamp cut-off, four hours for a cell of 3250 milliamp hours -- the whole capacity at full current would be in after two hours, and the sheet says four. So about half the charging time happens after the current has begun to fall, and that is a bound rather than an estimate. The ceiling exists because a graphite anode works about a tenth of a volt above lithium metal, and that tenth of a volt is the entire margin: push harder and polarisation eats into it, and past it lithium stops going into the graphite and starts plating on it. Cells charged a tenth of a volt lower than their neighbours lasted about fifty per cent longer. The crawl is not a tired battery. It is the trade the maker already made, and the charge limit on your phone is the same trade moved one step further.</p>
+  <div class="tags" style="margin-top:12px"><span class="">TECH</span><span class="b">PHYSICS</span><span style="background:#332e40;color:#b6afc2">#067</span><span style="background:#332e40;color:#b6afc2">97s</span></div>
+  <p class="sub" style="margin-top:14px">It starts paused. Press <b>PLAY</b> and the sound comes on with it —
+  the voice, the effects and the bed; browsers will not start audio before that first click, which is the only
+  reason it waits. The gear at the bottom right sets speed and size, and both carry to the next video.
+  <br>Built in <a href="../">Cathode Desk</a>, the house style; the four layers and the rules are described there.</p>
+  
+</header>
+
+<div class="player">
+  <a class="nav prev" href="../spf/" title="Previous video — #066 what the number on sunscreen measures" aria-label="Previous video — #066 what the number on sunscreen measures"><span class="g">&#8249;</span><span class="n">#066</span></a>
+  <div class="stage">
+    <canvas id="tv" width="864" height="1536"></canvas>
+    <div class="bar">
+      <button id="pp">PLAY</button>
+      <button id="snd" title="The voice, the effects and the bed">AUDIO ON</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0">
+      <span class="t" id="time">0.00 / 97.3</span>
+      <label><input type="checkbox" id="loop" checked> LOOP</label>
+      <span class="fx">
+        <button id="fxb" aria-expanded="false" aria-controls="fxp" aria-label="settings"
+                title="speed and size"><svg viewBox="0 0 11 11" aria-hidden="true"
+          ><path fill="currentColor" d="M4 0h3v1h1v1h1V1h1v1h1v1H9v1h1v3H9v1h1v1H9v1H8V9H7v1H6v1H5v-1H4V9H3v1H2v1H1v-1H0V8h1V7H0V4h1V3H0V0h1v1h1V0h1v1h1zM4 4v3h3V4z"
+          /></svg></button>
+        <span class="fxpop" id="fxp" hidden>
+          <span class="fxrow"><b>SPEED</b><span class="fxopts" id="fxrate"></span></span>
+          <span class="fxrow"><b>SIZE</b><span class="fxopts" id="fxsize"></span></span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <a class="nav next" href="../honey/" title="Next video — #001 why sealed honey doesn&#x27;t spoil" aria-label="Next video — #001 why sealed honey doesn&#x27;t spoil"><span class="g">&#8250;</span><span class="n">#001</span></a>
+</div>
+</div>
+<script src="../cathode-lib.js?v=d2b31c0ace"></script>
+<script src="piece.js?v=3c8b25b01c"></script>
+<script src="../cathode-run.js?v=b89a42aa8c"></script>
+</body>
+</html>
