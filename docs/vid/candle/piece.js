@@ -445,7 +445,11 @@ function control(m,o){
 }
 
 /* ===== THE COLD OPEN ================================================= */
-function COLDOPEN(U,gag){
+function COLDOPEN(UU,gag){
+  /* U IS THE HELPER BUNDLE, NOT A NUMBER (see _xhead.js). Arithmetic on
+     it is NaN, rect() floors NaN to zero, and the object is drawn flat
+     against the top edge or not at all. The progress comes from mp. */
+  const U=UU.mp(0.30, VO[0].z+0.10);
   const o=Q.open;
   const base=o.cy+54, tip=H.lerp(base,o.cy-18,H.ease.out(H.clamp(U*1.5)));
   if(SCENE)SCENE.push({x:o.cx-44,y:tip-14,w:88,h:(base-tip)+58,k:'hookbox'});
@@ -454,10 +458,10 @@ function COLDOPEN(U,gag){
   const pts=[];
   for(let i=0;i<=14;i++){ const u=i/14;
     const w=22*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62)*(1-0.22*u);
-    pts.push([o.cx+w+Math.sin(U*4+u)*1.6*u*u, H.lerp(base,tip,u)]); }
+    pts.push([o.cx+w+Math.sin(UU.M*4+u)*1.6*u*u, H.lerp(base,tip,u)]); }
   for(let i=14;i>=0;i--){ const u=i/14;
     const w=22*Math.pow(Math.sin(Math.PI*Math.min(0.999,u*0.92+0.04)),0.62)*(1-0.22*u);
-    pts.push([o.cx-w+Math.sin(U*4+u)*1.6*u*u, H.lerp(base,tip,u)]); }
+    pts.push([o.cx-w+Math.sin(UU.M*4+u)*1.6*u*u, H.lerp(base,tip,u)]); }
   pts.push(pts[0]);
   linePix(pts,H.rgba(H.mix(P.gold,P.ink,0.16)),2);
 }

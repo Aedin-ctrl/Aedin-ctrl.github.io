@@ -520,7 +520,11 @@ function charge(m,k){
 /* ===== THE COLD OPEN =================================================
    The grid, small, with five of its cells staying dark while the rest
    fill in. The gag is that nothing else about it looks wrong. */
-function COLDOPEN(U,gag){
+function COLDOPEN(UU,gag){
+  /* U IS THE HELPER BUNDLE, NOT A NUMBER (see _xhead.js). Arithmetic on
+     it is NaN, rect() floors NaN to zero, and the object is drawn flat
+     against the top edge or not at all. The progress comes from mp. */
+  const U=UU.mp(0.30, VO[0].z+0.10);
   const o=Q.open, c=10, r=10, p=9;
   const x0=o.cx-c*p/2, y0=o.cy-r*p/2;
   if(SCENE)SCENE.push({x:x0-6,y:y0-6,w:c*p+12,h:r*p+12,k:'hookbox'});

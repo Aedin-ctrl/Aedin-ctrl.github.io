@@ -462,7 +462,11 @@ function benchDial(m,o){
 }
 
 /* ===== THE COLD OPEN ================================================= */
-function COLDOPEN(U,gag){
+function COLDOPEN(UU,gag){
+  /* U IS THE HELPER BUNDLE, NOT A NUMBER (see _xhead.js). Arithmetic on
+     it is NaN, rect() floors NaN to zero, and the object is drawn flat
+     against the top edge or not at all. The progress comes from mp. */
+  const U=UU.mp(0.30, VO[0].z+0.10);
   const o=Q.open;
   const drop=H.lerp(o.cy-70,o.cy,H.ease.out(H.clamp(U*1.6)));
   if(SCENE)SCENE.push({x:o.cx-150,y:drop-20,w:300,h:(o.cy-drop)+86,k:'hookbox'});
@@ -471,7 +475,7 @@ function COLDOPEN(U,gag){
     pts.push([x, drop+26+18*d*d]); }
   linePix(pts,dimc(0.44),1);
   for(let i=0;i<3;i++){
-    const f=(U*0.5+i/3)%1, x=o.cx-150+f*300, d=(x-o.cx)/150;
+    const f=(UU.M*0.09+i/3)%1, x=o.cx-150+f*300, d=(x-o.cx)/150;
     satGlyph(x, drop+26+18*d*d, 1, H.rgba(H.mix(P.ice,P.ink,0.14)));
   }
   rect(o.cx-3,o.cy+58,7,7,H.rgba(P.gold));

@@ -543,14 +543,18 @@ function waveRace(m,o){
 }
 
 /* ===== THE COLD OPEN ================================================= */
-function COLDOPEN(U,gag){
+function COLDOPEN(UU,gag){
+  /* U IS THE HELPER BUNDLE, NOT A NUMBER (see _xhead.js). Arithmetic on
+     it is NaN, rect() floors NaN to zero, and the object is drawn flat
+     against the top edge or not at all. The progress comes from mp. */
+  const U=UU.mp(0.30, VO[0].z+0.10);
   const o=Q.open;
   if(SCENE)SCENE.push({x:o.cx-130,y:o.cy-60,w:260,h:130,k:'hookbox'});
   const sw=H.ease.inOut(H.clamp((U-0.45)*2.2));
   for(let i=0;i<70;i++){
     const j=JIT[300+i], a=j[0]*2*Math.PI, r=Math.pow(j[1],0.6);
     const x=o.cx+Math.cos(a)*r*112, y=o.cy+Math.sin(a)*r*50
-            +Math.sin(U*2+j[2]*6)*2.6;
+            +Math.sin(UU.M*2+j[2]*6)*2.6;
     birdGlyph(x,y,sw*Math.PI/2,H.rgba(H.mix(P.ice,P.ink,0.22)),3);
   }
 }
