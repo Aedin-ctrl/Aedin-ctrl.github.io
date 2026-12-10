@@ -1,0 +1,838 @@
+/* ===== #065 -- WHAT DOES THE ROSETTA STONE ACTUALLY SAY?
+   THE DOCUMENT. The gate, every source and the full refusal list live
+   in ../next20/065-rosetta/GATE.md; what follows is the short form.
+
+   THE ONE DIAGRAM: ONE BROKEN SLAB with its three blocks of script
+   counted in surviving lines -- fourteen, thirty two, fifty four -- a
+   stack of the decree's own provisions dropping in from the readable
+   Greek, and ONE OVAL matched sign by sign against a name in that
+   Greek.
+
+   NOBODY WROTE IT AS A KEY. It is a decree of priests assembled at
+   Memphis for a boy king, and what it grants is money: taxes remitted,
+   arrears written off, prisoners released, temple revenues restored,
+   two thirds off the tax the temples paid on cloth. The priests then
+   ordered a copy cut in stone for every temple in Egypt, in three
+   scripts, because three scripts is how a decree reached its readers.
+   The key is an accident of filing.
+
+   AND IT IS NOT THREE LANGUAGES. It is TWO languages in THREE scripts
+   -- Egyptian written twice, Greek written once -- and the Greek was
+   never lost, so one of the three blocks could be read the whole time.
+   A translation you can read still does not tell you WHERE in the
+   unknown writing any given word is. The opening is the cartouche: a
+   royal name is ringed, four of them survive whole in the hieroglyphs,
+   and the Greek names that king over and over.
+
+   WHAT IS COUNTED HERE, AND WHAT IS QUOTED
+   - QUOTED, verbatim from Budge: 54 Greek lines with the last 26
+     imperfect at the ends; 32 Demotic lines with the first 14
+     imperfect at the beginnings; 14 hieroglyphic lines, NOT ONE of
+     which is complete, corresponding roughly to only the last 28 lines
+     of the Greek, with more than one half of that version wanting.
+     Four complete cartouches of Ptolemy in the hieroglyphs against
+     some thirteen in the Demotic.
+   - COUNTED HERE from those: the stone carries one hundred ruled lines
+     and fewer than half of them are complete; the hieroglyphic block
+     answers to barely half the Greek and packs two Greek lines into
+     each of its own; and twenty six of the twenty eight Greek lines it
+     answers to are themselves damaged. The key and the part of the
+     Greek it keys to are both broken.
+
+   WHAT THIS PIECE DOES NOT SAY
+   - NOT that Champollion did it alone or that Young was a fraud.
+     Budge credits Young with grasping the phonetic principle first and
+     with most of the signs in Ptolemy's name. What he got wrong was
+     the SCOPE: he kept sound-spelling as a device for foreign names.
+   - NOT that the stone was deciphered full stop. The three texts are
+     not line-for-line equivalents and the restorations came from other
+     copies of the same decree, which is why a second stele slides in.
+   - NOT the slab's dimensions, its stone type, or the king's age. None
+     of those is needed to say what it says, and each is contested or
+     irrelevant; the piece counts lines instead.
+   - NOT that hieroglyphs are only sounds. The narrow claim is the one
+     spoken: the signs in a ringed name stand for sounds, and the same
+     signs still read in native Egyptian names. */
+const PIECE={ no:65, slug:'rosetta', tags:['HISTORY','LANGUAGE'],
+  strand:'THE DOCUMENT',
+  verbatim:[0],
+  myth:"not three languages",
+  title:"what the rosetta stone actually says",
+  blurb:"Everyone has used the phrase, and almost nobody has read the thing. It is a tax decree. Priests assembled at Memphis voted honours to a boy king, and in return they wrote down what he had given them: taxes cut, arrears wiped, prisoners released, temple lands restored, and two thirds off the tax the temples paid on cloth. Then they ordered a copy cut in stone for every temple in Egypt, in three scripts, because three scripts is how an order reached three sets of readers. So the key to hieroglyphs is an accident of filing. And it is not the same thing three times in three languages -- it is two languages in three scripts, Egyptian written twice and Greek written once, and the Greek was never lost, so one of those blocks could be read the whole time. Which still leaves you nothing, because a translation you can read does not tell you where in the unknown writing any given word sits. Except the ovals: a royal name is written inside a ring, four of them survive whole in the hieroglyphs, and the Greek names that king over and over. Young lined the ring up against the Greek in 1818 and got most of its sounds right, but he thought sound-spelling was a trick kept for foreign kings. Champollion carried the same signs to native Egyptian names and found they still read -- which is the step that makes hieroglyphs writing rather than a riddle of ideas. And the key itself is broken. Not one of its fourteen hieroglyphic lines survives whole, more than half that version is gone, and the gaps were filled in from other copies of the same decree." };
+/* ===== TIMELINE =====
+   Generated by v2/layout.py from the rendered audio. Do not hand-edit.
+   Every number is a measurement: sentence starts come from a uniform grid
+   (0.45s between sentences, 1.20s between beats) laid over durations taken
+   off the wav files, and word onsets come from transcribing the rendered
+   audio back with whisper.cpp. 90% of words matched a transcribed token
+   directly; the rest are interpolated between matched anchors. */
+const DUR=99.5, VOHASH="fba19e102506";
+// one entry per spoken sentence: start, end, words, absolute word onsets
+const VO=[
+  {b:'HOOK',a:0.8,z:2.877,w:["What", "does", "the", "Rosetta", "Stone", "actually", "say?"],t:[0.8, 1.04, 1.28, 1.46, 1.98, 2.19, 2.68]},
+  {b:'DECREE',a:6.377,z:7.308,w:["It", "is", "a", "tax", "decree."],t:[6.377, 6.427, 6.617, 6.667, 6.907]},
+  {b:'DECREE',a:8.058,z:10.947,w:["Priests", "met", "at", "Memphis", "to", "vote", "honours", "to", "a", "boy", "king."],t:[8.058, 8.448, 8.638, 8.768, 9.238, 9.388, 9.758, 10.128, 10.288, 10.358, 10.578]},
+  {b:'TERMS',a:12.797,z:14.903,w:["In", "return", "they", "wrote", "down", "what", "he", "had", "given", "them."],t:[12.797, 12.917, 13.407, 13.647, 13.967, 14.237, 14.477, 14.567, 14.737, 14.883]},
+  {b:'TERMS',a:15.653,z:20.675,w:["Taxes", "cut.", "Arrears", "wiped.", "Prisoners", "let", "out.", "Temple", "lands", "given", "back."],t:[15.693, 16.763, 16.963, 17.533, 18.043, 18.673, 19.113, 19.293, 19.713, 20.383, 20.403]},
+  {b:'TERMS',a:21.425,z:24.052,w:["Two", "thirds", "off", "the", "tax", "the", "temples", "paid", "on", "cloth."],t:[21.425, 21.725, 22.025, 22.205, 22.435, 22.565, 22.925, 23.285, 23.465, 23.575]},
+  {b:'COPIES',a:25.902,z:28.959,w:["Then", "they", "ordered", "a", "copy", "cut", "for", "every", "temple", "in", "Egypt."],t:[25.902, 26.132, 26.392, 26.772, 26.902, 27.052, 27.322, 27.702, 27.902, 28.372, 28.542]},
+  {b:'COPIES',a:29.709,z:33.864,w:["Three", "scripts,", "because", "the", "order", "had", "to", "reach", "three", "sets", "of", "readers."],t:[29.779, 30.169, 30.839, 31.169, 31.319, 31.559, 31.729, 31.809, 32.559, 32.909, 33.259, 33.389]},
+  {b:'TWO',a:35.714,z:40.862,w:["But", "two", "languages,", "not", "three.", "Egyptian", "written", "twice,", "Greek", "once."],t:[35.714, 35.944, 36.134, 36.934, 37.404, 38.194, 38.874, 39.464, 40.044, 40.644]},
+  {b:'TWO',a:41.612,z:44.965,w:["Greek", "was", "never", "lost.", "That", "block", "could", "be", "read", "the", "whole", "time."],t:[41.632, 42.102, 42.392, 43.262, 43.402, 43.542, 43.832, 44.042, 44.142, 44.342, 44.482, 44.742]},
+  {b:'STUCK',a:46.815,z:49.721,w:["Which", "still", "leaves", "you", "nothing.", "You", "cannot", "point", "at", "where", "a", "word", "is."],t:[46.815, 47.065, 47.315, 47.665, 47.765, 48.295, 48.465, 48.785, 49.035, 49.165, 49.41, 49.655, 49.701]},
+  {b:'OVALS',a:51.571,z:55.416,w:["Except", "the", "ovals.", "A", "royal", "name", "is", "written", "inside", "a", "ring."],t:[51.571, 52.101, 52.361, 53.091, 53.161, 53.541, 53.831, 53.991, 54.561, 54.971, 55.041]},
+  {b:'MATCH',a:57.266,z:62.112,w:["Four", "survive", "whole", "in", "the", "hieroglyphs.", "The", "Greek", "names", "that", "king", "over", "and", "over."],t:[57.266, 57.516, 58.106, 58.546, 58.726, 58.986, 60.006, 60.206, 60.546, 60.886, 61.236, 61.426, 61.696, 61.896]},
+  {b:'MATCH',a:62.862,z:66.433,w:["Young", "lined", "the", "ring", "up", "against", "the", "Greek", "and", "got", "most", "of", "its", "sounds", "right."],t:[62.872, 63.152, 63.442, 63.612, 63.842, 63.952, 64.362, 64.862, 64.882, 65.002, 65.262, 65.702, 65.782, 65.862, 66.152]},
+  {b:'SCOPE',a:68.283,z:72.068,w:["But", "he", "thought", "sound-spelling", "was", "a", "trick", "the", "Egyptians", "kept", "for", "foreign", "kings."],t:[68.283, 68.423, 68.513, 68.998, 69.483, 69.713, 69.743, 70.043, 70.213, 70.753, 71.043, 71.263, 71.593]},
+  {b:'SCOPE',a:72.818,z:76.393,w:["Champollion", "took", "them", "to", "Egyptian", "names,", "and", "they", "still", "reed."],t:[72.818, 73.638, 73.878, 74.228, 74.358, 75.018, 75.558, 75.718, 75.928, 76.213]},
+  {b:'SCOPE',a:77.143,z:81.203,w:["So", "the", "pictures", "are", "letters.", "It", "is", "writing,", "not", "a", "riddle", "of", "ideas."],t:[77.173, 77.293, 77.523, 78.123, 78.363, 78.923, 79.073, 79.213, 79.913, 80.143, 80.213, 80.693, 80.783]},
+  {b:'BROKEN',a:83.053,z:88.255,w:["The", "key", "itself", "is", "broken.", "Not", "one", "line", "of", "the", "hieroglyphs", "survives", "whole."],t:[83.053, 83.353, 83.653, 84.263, 84.443, 85.273, 85.553, 85.833, 86.233, 86.293, 86.533, 87.483, 87.943]},
+  {b:'END',a:90.105,z:94.923,w:["More", "than", "half", "that", "version", "is", "gone.", "Other", "copies", "of", "the", "same", "decree", "filled", "it", "in."],t:[90.105, 90.355, 90.605, 90.855, 91.105, 91.545, 91.665, 92.145, 92.525, 93.005, 93.135, 93.355, 93.665, 94.145, 94.605, 94.735]},
+];
+// beat boundaries and the frame each scene changes on
+const BEAT={
+  HOOK:{sc:0.0,a:0.8,z:2.877},
+  DECREE:{sc:5.98,a:6.377,z:10.947},
+  TERMS:{sc:12.4,a:12.797,z:24.052},
+  COPIES:{sc:25.5,a:25.902,z:33.864},
+  TWO:{sc:35.31,a:35.714,z:44.965},
+  STUCK:{sc:46.41,a:46.815,z:49.721},
+  OVALS:{sc:51.17,a:51.571,z:55.416},
+  MATCH:{sc:56.87,a:57.266,z:66.433},
+  SCOPE:{sc:67.88,a:68.283,z:81.203},
+  BROKEN:{sc:82.65,a:83.053,z:88.255},
+  END:{sc:89.7,a:90.105,z:94.923},
+};
+const SENT={
+  HOOK:[0],
+  DECREE:[1,2],
+  TERMS:[3,4,5],
+  COPIES:[6,7],
+  TWO:[8,9],
+  STUCK:[10],
+  OVALS:[11],
+  MATCH:[12,13],
+  SCOPE:[14,15,16],
+  BROKEN:[17],
+  END:[18],
+};
+/* ===== #065 rosetta -- THE ONE DIAGRAM ==============================
+   ONE BROKEN SLAB with its three blocks of script drawn as the lines
+   they actually are -- fourteen, thirty two, fifty four -- a stack of
+   the decree's own provisions dropping out of the readable Greek, and
+   ONE OVAL matched sign by sign against a name in that Greek.
+
+   The lines are drawn, not described, because every claim in this
+   piece is a claim about lines: how many there are, how many are
+   whole, and which of them answer to which. */
+
+/* --- what Budge counted, verbatim ----------------------------------- */
+const L_HIER=14, L_DEMO=32, L_GREEK=54;
+const BAD_GREEK=26;        // the last 26 Greek lines are imperfect at the ends
+const BAD_DEMO =14;        // the first 14 Demotic lines are imperfect at the start
+const BAD_HIER =L_HIER;    // "not one of which is complete"
+const COVER_GREEK=28;      // the Greek lines the hieroglyphic block answers to
+const CART_HIER=4, CART_DEMO=13;   // complete cartouches of Ptolemy
+const CLOTH_NUM=2, CLOTH_DEN=3;    // two thirds off the tax on cloth
+const YOUNG=1818, CHAMP=1822, MEMPHIS=196;
+
+/* --- what follows from them, counted here ---------------------------- */
+const L_TOTAL=L_HIER+L_DEMO+L_GREEK;                     // 100
+const WHOLE=(L_GREEK-BAD_GREEK)+(L_DEMO-BAD_DEMO)+(L_HIER-BAD_HIER);
+const WHOLE_PC=WHOLE/L_TOTAL*100;                        // under half
+const COVER_PC=COVER_GREEK/L_GREEK*100;                  // barely half the Greek
+const PACK=COVER_GREEK/L_HIER;                           // Greek lines per line
+/* THE FACT THE LAST BEAT IS BUILT ON: the Greek the key answers to is
+   itself the damaged end of the Greek. */
+const COVERED_BAD=Math.min(BAD_GREEK,COVER_GREEK);
+const COVERED_BAD_PC=COVERED_BAD/COVER_GREEK*100;
+
+(()=>{ const bad=[];
+  if(L_TOTAL!==100)
+    bad.push('the three blocks come to '+L_TOTAL+' lines, not one hundred');
+  if(WHOLE!==46)
+    bad.push('the complete lines come to '+WHOLE+', not 46');
+  if(!(WHOLE_PC<50))
+    bad.push('fewer than half the lines must be complete, got '
+             +WHOLE_PC.toFixed(0)+'%');
+  if(L_HIER-BAD_HIER!==0)
+    bad.push('not one hieroglyphic line is complete, so that count must be zero');
+  /* the key is the SMALLEST and the WORST of the three, which is the
+     only reason the last two rows are in the piece at all */
+  if(!(L_HIER<L_DEMO&&L_HIER<L_GREEK))
+    bad.push('the hieroglyphic block must be the shortest of the three');
+  if(!(COVER_PC>45&&COVER_PC<60))
+    bad.push('the key answers to '+COVER_PC.toFixed(0)
+             +'% of the Greek, which is not "barely half"');
+  if(Math.abs(PACK-2)>1e-9)
+    bad.push('the hieroglyphs pack '+PACK.toFixed(2)
+             +' Greek lines a line, not two');
+  /* THE INDEPENDENT CHECK on the two sets of counts. Budge counted the
+     damage in the Greek from the END and the coverage of the key from
+     the END as well; if those two ranges did not overlap almost
+     completely, one of the quoted counts has been copied wrong. */
+  if(!(BAD_GREEK<=COVER_GREEK))
+    bad.push('the damaged Greek lines ('+BAD_GREEK+') cannot outnumber the '
+             +COVER_GREEK+' the key answers to');
+  if(!(COVERED_BAD_PC>90))
+    bad.push('only '+COVERED_BAD_PC.toFixed(0)+'% of the Greek the key answers '
+             +'to is itself damaged, so the last beat is not true');
+  if(!(CART_DEMO>CART_HIER))
+    bad.push('the name survives more often in the Demotic than in the hieroglyphs');
+  if(CHAMP<=YOUNG) bad.push('the dates are out of order');
+  if(bad.length) console.error('ROSETTA: '+bad.join('  '));
+})();
+
+/* ===== GEOMETRY ======================================================
+   The slab on the left at its real proportions of line count, and one
+   working area on the right that holds exactly one thing at a time. */
+const Q=(()=>{
+  const cx=Math.round((IL+IR)/2), head=IT+4;
+  const S={x:52, w:146, y0:98, y1:556, gap:7};
+  const span=(S.y1-S.y0)-S.gap*2, per=span/L_TOTAL;
+  const B={ hier :{n:L_HIER,  y0:S.y0},
+            demo :{n:L_DEMO},
+            greek:{n:L_GREEK} };
+  B.hier.h =L_HIER*per;  B.demo.y0 =B.hier.y0+B.hier.h+S.gap;
+  B.demo.h =L_DEMO*per;  B.greek.y0=B.demo.y0+B.demo.h+S.gap;
+  B.greek.h=L_GREEK*per;
+  return {cx, head, S, B, per,
+          pane:{x0:214, x1:390},
+          oval:{cx:302, cy:214, w:166, h:56},
+          open:{cx:LW/2, cy:BOX[1]+112, w:116, h:150}};
+})();
+const RND=H.rng(653);
+const JIT=Array.from({length:400},()=>[RND(),RND(),RND()]);
+const dimc=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
+const BK=['hier','demo','greek'];
+const BCOL={hier:'gold', demo:'orange', greek:'cyan'};
+
+/* ===== THE SLAB ======================================================
+   Three blocks of ruled lines in the proportion Budge counted, with
+   the corners that are missing actually missing. A line that is
+   imperfect is drawn short; that is the whole visual argument. */
+function slab(m,o){
+  o=o||{};
+  const k=H.clamp(o.k===undefined?1:o.k); if(k<0.01) return;
+  const S=Q.S;
+  if(SCENE)SCENE.push({x:S.x-6,y:S.y0-10,w:S.w+12,h:(S.y1-S.y0)+20,k:'slabbox'});
+  rect(S.x,S.y0-6,S.w,(S.y1-S.y0)+12,H.rgba(H.mix(P.navy,P.ink,0.56)));
+  /* the three corners that were never found */
+  const cut=(x,y,w,h,dir)=>{
+    for(let i=0;i<h;i++){
+      const ww=Math.round(w*(dir>0?(h-i)/h:(h-i)/h));
+      rect(dir>0?x:x+w-ww,y+i,ww,1,H.rgba(P.ink));
+    }
+  };
+  cut(S.x,S.y0-6,34,30,1); cut(S.x,S.y0-6,34,30,-1);
+  for(let i=0;i<34;i++) rect(S.x+S.w-34+i,S.y1+6-24+Math.round(i*24/34),
+                             34-i,1,H.rgba(P.ink));
+  BK.forEach((key)=>{
+    const b=Q.B[key], c=P[BCOL[key]];
+    const kk=H.clamp(o[key]===undefined?k:o[key]); if(kk<0.02) return;
+    const shown=Math.round(b.n*H.ease.out(kk));
+    for(let i=0;i<shown;i++){
+      const y=Math.round(b.y0+i*Q.per+1);
+      /* which lines are broken, and at WHICH end */
+      let x0=S.x+8, x1=S.x+S.w-8;
+      if(key==='greek'&&i>=b.n-BAD_GREEK) x1-=18+JIT[i][0]*34;
+      if(key==='demo' &&i<BAD_DEMO)       x0+=16+JIT[i][1]*30;
+      if(key==='hier'){ x0+=10+JIT[i][2]*22; x1-=12+JIT[i][0]*26; }
+      const hot=(o.hi===key);
+      rect(Math.round(x0),y,Math.round(x1-x0),2,
+           H.rgba(H.mix(c,P.ink,hot?0.10:0.44)));
+    }
+    if(o.tags){
+      const t=H.clamp(o.tags);
+      if(t>0.1) px(b.n+' LINES',S.x+S.w+6,b.y0+b.h/2-7,14,
+                   H.rgba(H.mix(c,P.ink,0.22)),null,'"Silkscreen"');
+    }
+  });
+  linePix([[S.x,S.y0-6],[S.x+S.w,S.y0-6],[S.x+S.w,S.y1+6],[S.x,S.y1+6],
+           [S.x,S.y0-6]],dimc(0.40),2);
+  /* the four complete rings, marked where Budge found them */
+  if(o.cart>0.01){
+    const c=H.clamp(o.cart), b=Q.B.hier;
+    for(let i=0;i<Math.round(CART_HIER*H.ease.out(c));i++){
+      const y=Math.round(b.y0+(5+i*2)%b.n*Q.per+1);
+      B.strokeStyle=H.rgba(H.mix(P.red,P.ink,0.16)); B.lineWidth=1;
+      B.beginPath(); B.ellipse(S.x+60,y,22,5,0,0,2*Math.PI); B.stroke();
+    }
+  }
+}
+/* which block is which script, and then which of them are one language */
+function scriptTags(m,o){
+  o=o||{};
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const S=Q.S, x=S.x+S.w+6;
+  const rows=[['HIEROGLYPHS','hier'],['DEMOTIC','demo'],['GREEK','greek']];
+  rows.forEach(([t,key],i)=>{
+    const kk=H.clamp(k*3-i*0.7); if(kk<0.05) return;
+    const b=Q.B[key];
+    px(t,x,b.y0+b.h/2-16,14,H.rgba(H.mix(P[BCOL[key]],P.ink,0.22)),
+       null,'"Silkscreen"');
+    px(b.n+' LINES',x,b.y0+b.h/2,14,dimc(0.34),null,'"Silkscreen"');
+  });
+  if(o.braces>0.01){
+    const bb=H.clamp(o.braces), bx=x-4;
+    const y0=Q.B.hier.y0+4, y1=Q.B.demo.y0+Q.B.demo.h-4;
+    const yy=H.lerp(y0,y1,H.ease.out(bb));
+    linePix([[bx,y0],[bx,yy]],H.rgba(H.mix(P.gold,P.ink,0.22)),2);
+    if(bb>0.7) px('ONE LANGUAGE',x,y1+4,14,
+                  H.rgba(H.mix(P.gold,P.ink,0.22)),null,'"Silkscreen"');
+    const g0=Q.B.greek.y0+4, g1=Q.B.greek.y0+Q.B.greek.h-4;
+    if(bb>0.4){
+      linePix([[bx,g0],[bx,H.lerp(g0,g1,H.clamp(bb*2-0.8))]],
+              H.rgba(H.mix(P.cyan,P.ink,0.20)),2);
+      if(bb>0.85) px('NEVER LOST',x,g0-18,14,
+                     H.rgba(H.mix(P.cyan,P.ink,0.20)),null,'"Silkscreen"');
+    }
+  }
+}
+
+/* ===== WHAT IT GRANTS ================================================
+   Dropped out of the Greek block, because the Greek is the block that
+   could always be read. */
+const TERMS=[['TAXES CUT',0],['ARREARS WIPED',1],['PRISONERS OUT',2],
+             ['TEMPLE LANDS BACK',3],
+             [CLOTH_NUM+'/'+CLOTH_DEN+' OFF THE CLOTH TAX',4]];
+function provisions(m,o){
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const x=Q.pane.x0+6, y0=140;
+  if(SCENE)SCENE.push({x:x-6,y:y0-22,w:(Q.pane.x1-x)+6,h:5*30+28,k:'termsbox'});
+  TERMS.forEach(([t,i])=>{
+    const kk=H.clamp(k*5-i*0.9); if(kk<0.04) return;
+    const y=y0+i*30, u=H.ease.out(kk);
+    const xx=H.lerp(Q.S.x+Q.S.w-10,x,u);
+    px(t,Math.round(xx),y,16,H.rgba(H.mix(P.paper,P.ink,0.14)),
+       null,'"Silkscreen"');
+    if(kk>0.95) rect(x-6,y+5,3,3,H.rgba(H.mix(P.cyan,P.ink,0.22)));
+  });
+  if(k>0.2) px('WHAT HE GAVE THEM',x,y0-20,14,dimc(0.30),null,'"Silkscreen"');
+}
+
+/* ===== A COPY FOR EVERY TEMPLE ======================================= */
+function temples(m,o){
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const x0=Q.pane.x0+8, y0=300, n=18;
+  const shown=Math.round(n*H.ease.out(k));
+  for(let i=0;i<shown;i++){
+    const x=x0+(i%6)*28, y=y0+((i/6)|0)*46;
+    rect(x,y+4,18,32,H.rgba(H.mix(P.bone,P.ink,0.52)));
+    rect(x+2,y,14,6,H.rgba(H.mix(P.bone,P.ink,0.52)));
+    for(let j=0;j<4;j++) rect(x+3,y+10+j*6,12,1,H.rgba(H.mix(P.bone,P.ink,0.34)));
+  }
+  if(k>0.5) px('ONE FOR EVERY TEMPLE',x0,y0-18,14,dimc(0.30),
+                null,'"Silkscreen"');
+}
+
+/* ===== THE OVAL ======================================================
+   Seven signs in a ring, each with the sound it stands for, held
+   against the name the Greek spells out. */
+const SIGNS=['P','T','O','L','M','Y','S'];
+function glyphAt(x,y,i,c){
+  const s=H.rgba(c);
+  if(i===0){ rect(x+3,y+4,12,4,s); rect(x+3,y+10,5,8,s); }
+  else if(i===1){ rect(x+2,y+5,14,3,s); rect(x+7,y+8,4,10,s); }
+  else if(i===2){ B.strokeStyle=s; B.lineWidth=2; B.beginPath();
+                  B.arc(x+9,y+11,6,0,2*Math.PI); B.stroke(); }
+  else if(i===3){ rect(x+3,y+4,4,14,s); rect(x+3,y+15,12,3,s); }
+  else if(i===4){ rect(x+3,y+4,3,14,s); rect(x+12,y+4,3,14,s);
+                  rect(x+6,y+8,6,3,s); }
+  else if(i===5){ linePix([[x+3,y+5],[x+9,y+12],[x+15,y+5]],s,2);
+                  rect(x+8,y+12,3,6,s); }
+  else { linePix([[x+4,y+5],[x+14,y+9],[x+4,y+14],[x+14,y+18]],s,2); }
+}
+function oval(m,o){
+  o=o||{};
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const O=o.at||Q.oval;
+  if(SCENE)SCENE.push({x:O.cx-O.w/2-6,y:O.cy-O.h/2-24,w:O.w+12,h:O.h+46,
+                       k:'ovalbox'});
+  const c=o.col||P.gold;
+  B.strokeStyle=H.rgba(H.mix(c,P.ink,0.18)); B.lineWidth=2;
+  B.beginPath();
+  B.ellipse(O.cx,O.cy,(O.w/2)*H.ease.out(k),O.h/2,0,0,2*Math.PI); B.stroke();
+  const n=o.n||SIGNS.length, w=(O.w-28)/n;
+  const shown=Math.round(n*H.ease.out(H.clamp(o.signs===undefined?k:o.signs)));
+  for(let i=0;i<shown;i++){
+    const x=Math.round(O.cx-O.w/2+14+i*w), y=Math.round(O.cy-10);
+    glyphAt(x,y,(i+(o.shift||0))%7,H.mix(c,P.ink,0.14));
+    if(o.sounds>0.01&&H.clamp(o.sounds*n-i)>0.4)
+      px(o.lab?o.lab[i]:SIGNS[i],x+8,O.cy+16,14,
+         H.rgba(H.mix(P.cyan,P.ink,0.18)),'center','"Silkscreen"');
+  }
+  if(o.name) px(o.name,O.cx,O.cy-O.h/2-20,14,dimc(0.28),'center','"Silkscreen"');
+}
+/* the Greek the ring is held against, with the matched letters lit */
+function greekName(m,o){
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const y=o.y||300, s=o.str||'PTOLMYS';
+  const n=Math.round(s.length*H.ease.out(k));
+  for(let i=0;i<n;i++)
+    px(s[i],Q.oval.cx-((s.length-1)*13)/2+i*13,y,16,
+       H.rgba(H.mix(P.cyan,P.ink,0.14)),'center','"Silkscreen"');
+  if(k>0.4) px(o.lab||'IN THE GREEK',Q.oval.cx,y+20,14,dimc(0.32),
+               'center','"Silkscreen"');
+  if(o.ties>0.01){
+    const t=H.clamp(o.ties), w=(Q.oval.w-28)/SIGNS.length;
+    for(let i=0;i<SIGNS.length;i++){
+      if(H.clamp(t*SIGNS.length-i)<0.3) continue;
+      const x0=Q.oval.cx-Q.oval.w/2+22+i*w;
+      const x1=Q.oval.cx-((s.length-1)*13)/2+i*13;
+      linePix([[x0,Q.oval.cy+Q.oval.h/2-2],[x1,y-4]],dimc(0.46),1);
+    }
+  }
+}
+
+/* ===== THE COUNT THAT ENDS IT ========================================
+   The key is the shortest block, nothing in it is whole, and the Greek
+   it answers to is the damaged end of the Greek. */
+function counts(m,o){
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const x=Q.pane.x0+6, y0=150;
+  if(SCENE)SCENE.push({x:x-6,y:y0-24,w:(Q.pane.x1-x)+6,h:132,k:'countbox'});
+  const rows=[[L_HIER+' LINES OF IT',0],
+              ['0 OF THEM WHOLE',1],
+              ['IT ANSWERS TO '+COVER_GREEK,2],
+              ['OF THE '+L_GREEK+' GREEK',3],
+              [BAD_GREEK+' OF THOSE 28',4],
+              ['ARE BROKEN TOO',5]];
+  rows.forEach(([t,i])=>{
+    const kk=H.clamp(k*6-i*0.8); if(kk<0.05) return;
+    px(t,x,y0+i*24,16,H.rgba(H.mix(i>3?P.red:P.paper,P.ink,0.16)),
+       null,'"Silkscreen"');
+  });
+}
+/* the second copy of the same decree, sliding in over the missing top */
+function second(m,o){
+  const k=H.clamp(o.k||0); if(k<0.01) return;
+  const S=Q.S, u=H.ease.inOut(k);
+  const x=Math.round(H.lerp(LW+20,S.x+8,u));
+  const h=Math.round(Q.B.hier.h+22);
+  rect(x,S.y0-10,S.w-16,h,H.rgba(H.mix(P.teal,P.ink,0.56)));
+  for(let i=0;i<L_HIER;i++)
+    rect(x+6,Math.round(S.y0-6+i*Q.per+1),S.w-28,2,
+         H.rgba(H.mix(P.teal,P.ink,0.22)));
+  linePix([[x,S.y0-10],[x+S.w-16,S.y0-10],[x+S.w-16,S.y0-10+h],
+           [x,S.y0-10+h],[x,S.y0-10]],H.rgba(H.mix(P.teal,P.ink,0.26)),2);
+  if(k>0.6) px('ANOTHER COPY',S.x+S.w+6,S.y0+8,14,
+               H.rgba(H.mix(P.teal,P.ink,0.22)),null,'"Silkscreen"');
+}
+
+/* ===== THE COLD OPEN =================================================
+   The slab in a case, lit, and unread. U IS THE HELPER BUNDLE. */
+function COLDOPEN(UU,gag){
+  const o=Q.open;
+  const k=UU.mp(0.30, VO[0].z+0.10);
+  const u=H.ease.out(k);
+  if(SCENE)SCENE.push({x:o.cx-o.w/2-8,y:o.cy-o.h/2-8,w:o.w+16,h:o.h+16,
+                       k:'hookbox'});
+  const h=Math.round(o.h*u);
+  rect(Math.round(o.cx-o.w/2),Math.round(o.cy+o.h/2-h),o.w,h,
+       H.rgba(H.mix(P.navy,P.ink,0.52)));
+  for(let i=0;i<Math.round(16*u);i++)
+    rect(Math.round(o.cx-o.w/2)+8,Math.round(o.cy-o.h/2+8+i*8),
+         Math.round(o.w-16-JIT[i][0]*22),2,dimc(0.40));
+  linePix([[o.cx-o.w/2,o.cy-o.h/2],[o.cx+o.w/2,o.cy-o.h/2],
+           [o.cx+o.w/2,o.cy+o.h/2],[o.cx-o.w/2,o.cy+o.h/2],
+           [o.cx-o.w/2,o.cy-o.h/2]],dimc(0.30),2);
+  if(gag>0.2){
+    const g=H.clamp(gag);
+    for(let i=0;i<4;i++){
+      const a=(g*1.2+i/4)%1;
+      rect(Math.round(o.cx-o.w/2-18+a*(o.w+36)),
+           Math.round(o.cy+o.h/2+14),4,2,dimc(0.46));
+    }
+  }
+}
+
+/* ===== the piece's declarations ====================================== */
+const PARK=[372,598];
+const SPOTS=(()=>{ const S=[{n:0, x:DLG[0]+54, y:DLG[1]+18, s:16, r:[216,560]}];
+  for(let i=1;i<=18;i++) S.push({n:i, x:PX+26, y:CAPY, s:CAPSZ, r:PARK});
+  return S; })();
+/* THE POINTER, twice, and both times across a GAP: row 10, where the
+   whole trouble is that nothing takes you from the block you can read
+   to a place in the block you cannot; and row 13, where a ring has to
+   be carried across to a name. */
+const ACTS=(()=>{
+  const A=[];
+  A.push({t0:+(VO[10].t[5]-0.25).toFixed(3), t1:+(VO[10].t[5]+1.20).toFixed(3),
+          a:[Q.S.x+Q.S.w/2, Math.round(Q.B.greek.y0+30)],
+          b:[Q.S.x+Q.S.w/2, Math.round(Q.B.hier.y0+20)], r:PARK});
+  A.push({t0:+(VO[13].t[4]-0.25).toFixed(3), t1:+(VO[13].t[4]+1.15).toFixed(3),
+          a:[Q.oval.cx, Q.oval.cy+Q.oval.h/2+4],
+          b:[Q.oval.cx, 300], r:PARK});
+  return A;
+})();
+
+const CAPS=[['A TAX DECREE.',1,3],
+            ['PRIESTS, AT MEMPHIS.',2,6],
+            ['WHAT HE GAVE THEM.',3,5],
+            ['MONEY, NOT MYSTERY.',4,6],
+            [CLOTH_NUM+'/'+CLOTH_DEN+' OFF THE CLOTH TAX.',5,5],
+            ['ONE FOR EVERY TEMPLE.',6,6],
+            ['THREE SETS OF READERS.',7,6],
+            ['TWO LANGUAGES, THREE SCRIPTS.',8,5],
+            ['THE GREEK WAS NEVER LOST.',9,6],
+            ['READABLE, AND NO USE.',10,6],
+            ['A NAME IS RINGED.',11,5],
+            [CART_HIER+' RINGS SURVIVE WHOLE.',12,7],
+            ['YOUNG, '+YOUNG+'.',13,8],
+            ['ONLY FOR FOREIGN KINGS?',14,6],
+            ['NO: THEY STILL READ.',15,5],
+            ['PICTURES THAT ARE LETTERS.',16,6],
+            ['NOT ONE LINE IS WHOLE.',17,6],
+            ['FILLED IN FROM ELSEWHERE.',18,7]];
+const BOOSTS=[[1,3,1.52,0.38],[2,6,1.50,0.36],[3,5,1.54,0.40],
+              [4,6,1.56,0.42],[5,5,1.58,0.44],[6,6,1.52,0.38],
+              [7,6,1.54,0.40],[8,5,1.58,0.44],[9,6,1.56,0.42],
+              [10,6,1.58,0.44],[11,5,1.56,0.42],[12,7,1.54,0.40],
+              [13,8,1.52,0.38],[14,6,1.56,0.42],[15,5,1.58,0.44],
+              [16,6,1.56,0.42],[17,6,1.54,0.40],[18,7,1.52,0.38]];
+const BEATLABEL=(T)=>
+    T<BEAT.DECREE.sc ? 'WHAT DOES IT SAY?'
+  : T<BEAT.TERMS.sc  ? 'A TAX DECREE'
+  : T<BEAT.COPIES.sc ? 'WHAT HE GAVE THEM'
+  : T<BEAT.TWO.sc    ? 'A COPY FOR EVERY TEMPLE'
+  : T<BEAT.STUCK.sc  ? 'TWO LANGUAGES, THREE SCRIPTS'
+  : T<BEAT.OVALS.sc  ? 'READABLE AND NO USE'
+  : T<BEAT.MATCH.sc  ? 'A NAME IN A RING'
+  : T<BEAT.SCOPE.sc  ? 'YOUNG, '+YOUNG
+  : T<BEAT.BROKEN.sc ? 'THE SIGNS ARE SOUNDS'
+  : T<BEAT.END.sc    ? L_HIER+' LINES, NONE WHOLE'
+  :                    'FILLED FROM ELSEWHERE';
+const WINNAME='rosetta';
+const MUSIC=[65,[174.61,207.65,261.63,233.08,207.65,196.00,174.61,155.56]];
+function SCORE_EVENTS(add,w){
+  add(BEAT.DECREE.sc+0.2,'open');
+  for(let i=0;i<6;i++) add(VO[1].t[1]+i*0.26,'tag',i%3);     // the slab arrives
+  for(let i=0;i<5;i++) add(VO[3].t[4]+i*0.46,'knock');       // the provisions
+  add(w(5,4),'mos');
+  for(let i=0;i<9;i++) add(VO[6].t[4]+i*0.20,'click');       // the copies cut
+  add(w(8,3),'open');                                        // two, not three
+  add(w(9,4),'draw');                                        // the Greek bracket
+  add(w(10,5),'buzz',1);                                     // and still nothing
+  add(w(11,4),'snap');                                       // the ring
+  for(let i=0;i<4;i++) add(VO[12].t[1]+i*0.30,'tag',i%3);    // four of them
+  for(let i=0;i<7;i++) add(VO[13].t[6]+i*0.22,'blip',i%5);   // sign by sign
+  add(w(14,5),'crack');                                      // the scope struck
+  for(let i=0;i<7;i++) add(VO[15].t[3]+i*0.22,'blip',i%4);   // and they still read
+  add(w(16,4),'mos');
+  for(let i=0;i<6;i++) add(VO[17].t[5]+i*0.26,'knock');      // the count
+  add(BEAT.END.sc,'mos');
+}
+/* ===== THE SHARED EXPLAINER SHELL, part 1 of 2 =====
+   Every piece in this library opened with the same ~150 lines: the typing
+   helpers, the caption stack, the boost table, the cold-open frame, the
+   program window and the clip. Thirty-one copies of it drifted exactly the
+   way honey and halloumi drifted before cathode-lib existed, which is the
+   argument this file is the answer to.
+
+   The piece supplies, from _body.js:
+     COLDOPEN(U,gag)   draw the desktop object and its gag. The card, the
+                       press and the myth stamp are HERE, not there.
+     CAPS              [[text, sentence, word], ...] -- abridged clauses
+     BOOSTS            [[sentence, word, amount, seconds], ...]
+     BEATLABEL(T)      the status bar's middle segment
+     WINNAME           the program window's title, through winTitle()
+   ...and the beat bodies, in _beats.js, which is spliced in between this
+   file and _xtail.js so it shares this function's scope.                 */
+function explainer(ctx,W2,Hh,t){
+  const T=Math.floor(t*12)/12, M=t;
+  const mp=(a,b)=>H.clamp((M-a)/(b-a));
+  const wordAt=(n,i)=>VO[n].t[i];
+  const after=(n,i)=>t>=VO[n].t[i];
+  const said=(n,a,b)=>{const v=VO[n];const lo=a||0,hi=(b===undefined?v.w.length:b);
+    let o=[];for(let i=lo;i<hi;i++) if(t>=v.t[i]) o.push(v.w[i]);return o.join(' ');};
+  let CARET=null;
+  const typeLine=(n,x,y,size,col,shadow,font,a,b)=>{
+    const str=said(n,a,b); const v=VO[n];
+    const lo=a||0, hi=(b===undefined?v.w.length:b);
+    const live=t>=v.t[lo]&&t<=v.z+0.25;
+    const w=str?(shadow?pxShadow(str,x,y,size,col,shadow,null,font):px(str,x,y,size,col,null,font)):0;
+    if(live) CARET={x:x+w+Math.round(size*0.35),y:y,h:size,col:col};
+    return w;};
+  const typeWrap=(n,x,y,size,col,shadow,font,perLine)=>{
+    const ws=VO[n].w, lim=perLine||CAPCH;
+    const rows=[]; let cur=[], len=0;
+    ws.forEach((wd,i)=>{ if(len+wd.length+1>lim&&cur.length){rows.push(cur);cur=[];len=0;}
+                         cur.push(i); len+=wd.length+1; });
+    if(cur.length)rows.push(cur);
+    rows.forEach((rw,k)=>
+      typeLine(n,x,y+k*Math.round(size*1.5),size,col,shadow,font,rw[0],rw[rw.length-1]+1));
+  };
+  const capLine=(str,n,i,x,y,size,col,shadow,font,span)=>{
+    if(!after(n,i)) return 0;
+    const t0=VO[n].t[i], t1=t0+(span||Math.max(0.45,str.length*0.042));
+    const cut=str.slice(0,Math.max(1,Math.round(H.clamp((t-t0)/(t1-t0))*str.length)));
+    const w=shadow?pxShadow(cut,x,y,size,col,shadow,null,font):px(cut,x,y,size,col,null,font);
+    if(t<t1+0.30) CARET={x:x+w+Math.round(size*0.35),y:y,h:size,col:col};
+    return w;};
+  /* The one line that centres a measured string. px(...,'center') centres the
+     ADVANCE width, which is what you want; this exists so a caller that needs
+     the x can have it without measuring twice. */
+  const mid=(str,size,font)=>Math.round(LW/2-glyph(str,size,font||'"Silkscreen"').w/2);
+  const CLICK=VO[VO.length-1].z+0.52, SHUT=CLICK+0.15;
+  const LASTV=VO.length-1;
+
+  /* ===== THE TAKEAWAY STACK -- abridged clauses, never the sentence.
+     Three at a time, each typing in under the one before it and staying, the
+     oldest dimming off the top, so a viewer who looks up mid-piece can see
+     what has been established and a muted viewer has a running summary. ==== */
+  const capStack=()=>{
+    if(after(LASTV,0)) return;
+    const fired=CAPS.filter(c=>after(c[1],c[2]));
+    if(!fired.length) return;
+    const show=fired.slice(-3);
+    show.forEach((c,k)=>{
+      const newest=(k===show.length-1), age=show.length-1-k;
+      const y=CAPY+k*26;
+      const col=newest?P.gold:H.mix(P.gold,P.ink,0.34+age*0.16);
+      if(newest) capLine('· '+c[0],c[1],c[2],PX+26,y,CAPSZ,H.rgba(col),null,
+                         '"VT323"',Math.max(0.5,c[0].length*0.040));
+      else       px('· '+c[0],PX+26,y,CAPSZ,H.rgba(col),null,'"VT323"');
+    });
+  };
+
+  let boost=1;
+  for(const b of BOOSTS){ const t0=wordAt(b[0],b[1]);
+    if(t>t0&&t<t0+(b[3]||0.32)) boost=b[2]; }
+
+  const U={T:T,M:M,t:t,mp:mp,wordAt:wordAt,after:after,said:said,
+           typeLine:typeLine,typeWrap:typeWrap,capLine:capLine,mid:mid,
+           caret:(c)=>{CARET=c;}};
+  const O=Q.open;
+  const okT=VO[0].z+0.52;
+  const FIRST=Object.keys(BEAT)[PIECE.part?2:1];
+  const dlgOut=BEAT[FIRST].sc-0.30;
+  const gag=H.clamp((M-(okT+0.72))/Math.max(0.001,(dlgOut-0.14)-(okT+0.72)));
+  deskSky(T,O.ground);
+
+  /* --- THE COLD OPEN. The object is already there, on the ground line, with
+     the card above it; OK is pressed and the card closes on the press; half a
+     second of nothing; then the object does its one trick. A SERIES PART has
+     no card of its own -- its card asks the series question, and partCard()
+     draws it LAST of the cold open, because a Win95 window is in front of the
+     desktop, always. --- */
+  if(T<dlgOut){
+    if(!PIECE.part) mythStamp(t);
+    COLDOPEN(U,gag);
+    if(PIECE.part) partCard(T,M,t);
+    else if(T<dlgOut-0.02&&M<okT+0.30){
+      const rr=winFrame(DLG[0],DLG[1],DLG[2],DLG[3],'Good To Know Tho',true);
+      winIcon(rr.x+10,rr.y+11,'?');
+      INCHROME=true;
+      typeWrap(0,rr.x+52,rr.y+14,16,'#000',null,'"Silkscreen"',24);
+      button(rr.x+rr.w/2-32,rr.y+rr.h-28,64,20,'OK',M>=okT);
+      INCHROME=false;
+    }
+  }
+
+  if(T>=dlgOut&&T<SHUT){
+    const done=T>=BEAT.END.sc;
+    /* The program window's title bar is the STRAND badge (v4.21) -- the same
+       slot a series part puts its series question in. */
+    const r=winFrame(8,8,PW+8,PH+34,
+                     PIECE.part?PIECE.part.series:winTitle(WINNAME),!done);
+    const CX=r.x,CY=r.y,CWd=r.w,CHd=r.h-18;
+    rect(CX,CY,CWd,CHd,P.ink);bevel(CX,CY,CWd,CHd,'field');
+    statusBar(r,T,BEATLABEL(T));
+    B.save();B.beginPath();B.rect(CX+2,CY+2,CWd-4,CHd-4);B.clip();
+    const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
+    const HEAD=(s)=>px(s,Q.cx,Q.head,16,dim(0.16),'center','"Silkscreen"');
+    const NOTE=(s,x,y,c)=>px(s,x,y,14,c||dim(0.28),null,'"Silkscreen"');
+
+    /* ============ HOOK -- handled by COLDOPEN ======================== */
+
+    /* ============ DECREE -- the slab, and what kind of document it is.
+       The Greek block comes up first because it is the one anybody
+       could ever read. ============================================== */
+    if(T>=BEAT.DECREE.sc&&T<BEAT.TERMS.sc){
+      HEAD(said(2)?'PRIESTS AT MEMPHIS':'IT IS A TAX DECREE');
+      slab(M,{greek:mp(BEAT.DECREE.sc+0.1,VO[1].t[4]),
+              demo :T>=VO[2].t[0]?mp(VO[2].t[0],VO[2].t[6]):0,
+              hier :T>=VO[2].t[3]?mp(VO[2].t[3],VO[2].t[9]):0});
+      if(after(2,2)) NOTE('MEMPHIS, '+MEMPHIS+' BC',Q.pane.x0+6,160,dim(0.30));
+      if(after(2,7)) NOTE('HONOURS FOR A BOY KING',Q.pane.x0+6,180,dim(0.30));
+    }
+
+    /* ============ TERMS -- what the famous object actually grants,
+       dropped out of the block that could always be read. =========== */
+    if(T>=BEAT.TERMS.sc&&T<BEAT.COPIES.sc){
+      HEAD(said(5)?'TWO THIRDS OFF THE CLOTH':'MONEY, NOT MYSTERY');
+      slab(M,{hi:'greek'});
+      provisions(M,{k:mp(VO[3].t[4],VO[5].t[8])});
+    }
+
+    /* ============ COPIES -- the key is an accident of filing: it is
+       one of many, cut in three scripts to reach three readerships. = */
+    if(T>=BEAT.COPIES.sc&&T<BEAT.TWO.sc){
+      HEAD(said(7)?'THREE SETS OF READERS':'ONE FOR EVERY TEMPLE');
+      slab(M,{});
+      temples(M,{k:mp(VO[6].t[4],VO[6].t[10])});
+      scriptTags(M,{k:T>=VO[7].t[0]?mp(VO[7].t[0],VO[7].t[8]):0});
+    }
+
+    /* ============ TWO -- the correction everybody has heard wrong:
+       two languages in three scripts, and one of them never lost. === */
+    if(T>=BEAT.TWO.sc&&T<BEAT.STUCK.sc){
+      HEAD(said(9)?'ONE BLOCK WAS ALWAYS READABLE':'TWO LANGUAGES, NOT THREE');
+      slab(M,{hi:said(9)?'greek':null});
+      scriptTags(M,{k:1, braces:mp(VO[8].t[3],VO[9].t[8])});
+    }
+
+    /* ============ STUCK -- a translation you can read still does not
+       tell you WHERE anything is. The pointer tries and fails. ====== */
+    if(T>=BEAT.STUCK.sc&&T<BEAT.OVALS.sc){
+      HEAD('READABLE, AND NO USE');
+      slab(M,{hi:'greek'});
+      scriptTags(M,{k:1});
+      const k=mp(BEAT.STUCK.sc,VO[10].t[6]);
+      if(k>0.05){
+        const x=Q.pane.x0+70;
+        px('?',x,250,32,H.rgba(H.mix(P.red,P.ink,0.16)),'center','"Silkscreen"');
+        if(k>0.4) NOTE('WHICH WORD IS WHICH?',Q.pane.x0+6,300,
+                       H.rgba(H.mix(P.red,P.ink,0.26)));
+        if(k>0.7) NOTE('NOTHING LINES UP',Q.pane.x0+6,320,
+                       H.rgba(H.mix(P.red,P.ink,0.26)));
+      }
+    }
+
+    /* ============ OVALS -- the one place a word can be pointed at. == */
+    if(T>=BEAT.OVALS.sc&&T<BEAT.MATCH.sc){
+      HEAD('A ROYAL NAME IS RINGED');
+      slab(M,{hi:'hier', cart:mp(VO[11].t[3],VO[11].t[9])});
+      oval(M,{k:mp(VO[11].t[5],VO[11].t[10]), signs:0.3});
+    }
+
+    /* ============ MATCH -- four whole rings against a Greek that names
+       the king over and over, and the signs come out as sounds. ===== */
+    if(T>=BEAT.MATCH.sc&&T<BEAT.SCOPE.sc){
+      HEAD(said(13)?'MOST OF THEM RIGHT':'THE GREEK NAMES HIM OVER AND OVER');
+      slab(M,{hi:'hier', cart:1});
+      oval(M,{k:1, signs:mp(VO[12].t[1],VO[12].t[6]),
+              sounds:T>=VO[13].t[6]?mp(VO[13].t[6],VO[13].t[13]):0});
+      greekName(M,{k:T>=VO[12].t[8]?mp(VO[12].t[8],VO[12].t[13]):0,
+                   ties:T>=VO[13].t[4]?mp(VO[13].t[4],VO[13].t[11]):0});
+      NOTE(CART_HIER+' WHOLE HERE',Q.pane.x0+6,120,
+           H.rgba(H.mix(P.gold,P.ink,0.24)));
+      if(after(12,6)) NOTE(CART_DEMO+' IN THE DEMOTIC',Q.pane.x0+6,138,
+                           H.rgba(H.mix(P.orange,P.ink,0.24)));
+      if(after(13,2)) NOTE('YOUNG, '+YOUNG,Q.pane.x0+6,348,dim(0.30));
+    }
+
+    /* ============ SCOPE -- Young's limit, struck out, and the same
+       signs carried to a native name where they still read. ========= */
+    if(T>=BEAT.SCOPE.sc&&T<BEAT.BROKEN.sc){
+      HEAD(said(16)?'WRITING, NOT A RIDDLE'
+          :said(15)?'CARRIED TO AN EGYPTIAN NAME'
+                   :'A TRICK FOR FOREIGN KINGS?');
+      slab(M,{hi:'hier', cart:1});
+      oval(M,{k:1, signs:1, sounds:1});
+      const strike=said(15)?mp(VO[15].t[0],VO[15].t[4]):0;
+      NOTE('FOREIGN NAMES ONLY',Q.pane.x0+30,120,
+           H.rgba(H.mix(P.red,P.ink,0.26)));
+      if(strike>0.01)
+        linePix([[Q.pane.x0+28,126],
+                 [H.lerp(Q.pane.x0+28,Q.pane.x0+208,H.ease.inOut(strike)),126]],
+                H.rgba(H.mix(P.red,P.ink,0.10)),2);
+      if(said(15)){
+        oval(M,{k:mp(VO[15].t[2],VO[15].t[7]), signs:1, shift:3, col:P.green,
+                at:{cx:Q.oval.cx, cy:330, w:Q.oval.w, h:Q.oval.h},
+                name:'AN EGYPTIAN NAME'});
+        if(after(15,6)) NOTE('AND IT STILL READS',Q.pane.x0+6,378,
+                             H.rgba(H.mix(P.green,P.ink,0.22)));
+      }
+      if(said(16)) NOTE('THE PICTURES ARE LETTERS',Q.pane.x0+6,400,dim(0.28));
+    }
+
+    /* ============ BROKEN -- the key is the shortest block, nothing in
+       it is whole, and the Greek it answers to is the damaged end. == */
+    if(T>=BEAT.BROKEN.sc&&T<BEAT.END.sc){
+      HEAD('THE KEY ITSELF IS BROKEN');
+      slab(M,{hi:'hier', tags:mp(BEAT.BROKEN.sc,BEAT.BROKEN.sc+0.8)});
+      counts(M,{k:mp(VO[17].t[2],VO[17].t[12])});
+    }
+
+    /* ============ END -- another copy of the same decree slides in
+       over the corner that was never found. ======================== */
+    if(T>=BEAT.END.sc){
+      HEAD('FILLED IN FROM OTHER COPIES');
+      slab(M,{hi:'hier'});
+      second(M,{k:mp(VO[18].t[6],VO[18].t[13])});
+      counts(M,{k:1});
+    }
+    capStack();
+    B.restore();
+  }
+  endCard(T,M,SHUT,'it is now safe to','close this window.');
+
+  /* --- the pointer. Hold, then move: sit still and make one decisive move in
+     the last 0.55s before it is needed, rather than drifting across the middle
+     of the diagram for the whole gap. A resting hand drifts +/-1px on two slow
+     out-of-phase sines, because a frozen bitmap is not a hand. --- */
+  const K2=PTRACK, APPROACH=0.70;
+  let cx=K2[0].x, cy=K2[0].y, still=true;
+  for(let i=0;i<K2.length;i++){
+    if(M<K2[i].t){ cx=K2[Math.max(0,i-1)].x; cy=K2[Math.max(0,i-1)].y; break; }
+    if(i===K2.length-1){ cx=K2[i].x; cy=K2[i].y; break; }
+    if(M>=K2[i+1].t) continue;
+    const seg=K2[i+1].t-K2[i].t;
+    if(K2[i+1].d){ still=false;
+      const e=H.ease.inOut(H.clamp((M-K2[i].t)/Math.max(0.001,seg)));
+      cx=Math.round(H.lerp(K2[i].x,K2[i+1].x,e)); cy=Math.round(H.lerp(K2[i].y,K2[i+1].y,e));
+    } else {
+      const go=K2[i+1].t-Math.min(APPROACH,seg);
+      if(M<=go){ cx=K2[i].x; cy=K2[i].y; }
+      else { still=false;
+        const e=H.ease.inOut(H.clamp((M-go)/Math.max(0.001,K2[i+1].t-go)));
+        cx=Math.round(H.lerp(K2[i].x,K2[i+1].x,e)); cy=Math.round(H.lerp(K2[i].y,K2[i+1].y,e)); }
+    }
+    break;
+  }
+  if(still){ cx+=Math.round(Math.sin(M*1.07)); cy+=Math.round(Math.sin(M*0.73+1.3)); }
+  window.pointerPos=()=>({x:cx,y:cy,caret:!!CARET});
+  if(!CARET){ const S=SESSION_SPANS.find(q=>M>=q.a&&M<=q.z);
+    if(S) CARET={x:S.x,y:S.y,h:S.s,col:'#ffffff'}; }
+  if(CARET){ const d=M-Math.floor(M);
+    if(d<0.55){ B.fillStyle=CARET.col; B.fillRect(CARET.x,CARET.y,2,CARET.h); } }
+
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,W2,Hh);
+  ctx.drawImage(BUF,0,0,LW,LH,0,0,W2,Hh);
+  glass(ctx,W2,Hh,t,boost);
+}
+
+/* ===== THE SCORE_EVENTS =====
+   Every key is from the closed bank -- click snap open blip knock tag draw zap
+   mos crack crumble splash sub buzz moo note bass. An invented name is simply
+   a beat with no sound on it: both players wrap each event in try/catch, so
+   the ONLY signal is the render printing "(1 failed)", and a render that
+   prints anything but "(0 failed)" does not ship (v4.20).
+
+   The piece supplies SCORE_EVENTS(add,w) for its own events, and MUSIC = [bpm, [the
+   figure, in Hz]]. */
+function buildScore(){
+  const E=[],add=(t,k,n)=>E.push({t:+t.toFixed(3),k,n});
+  const w=(n,i)=>VO[n].t[i];
+  const LAST=VO.length-1;
+  const FIRST=Object.keys(BEAT)[PIECE.part?2:1];
+  add(0.05,'open');
+  PTRACK.forEach(q=>{ if(q.c) add(q.t,'click'); });
+  RINGS.forEach(q=>add(q.t,'click'));
+  add(BEAT[FIRST].sc-0.35,'open'); add(BEAT.END.sc-0.30,'open');
+  add(VO[LAST].z+0.30,'snap'); add(VO[LAST].z+0.52,'click'); add(VO[LAST].z+0.67,'open');
+  // a print blip on every word of every sentence that carries a caption
+  [...new Set(CAPS.map(c=>c[1]))].forEach(n=>VO[n].t.forEach((tt,i)=>add(tt,'blip',i)));
+  add(VO[0].z+0.52,'snap');
+  SCORE_EVENTS(add,w);
+  for(const k in BEAT) if(BEAT[k].sc>0) add(BEAT[k].sc,'mos');
+  const E8=30/MUSIC[0], FIG=MUSIC[1];
+  for(let i=0,tt=BEAT[FIRST].sc;tt<VO[VO.length-2].t[0];i++,tt+=E8){
+    add(tt,'note',FIG[i%FIG.length]*((i%16)<8?1:1.5));
+    if(i%8===0) add(tt,'bass',FIG[0]/2);
+  }
+  E.sort((a,b)=>a.t-b.t); return E;
+}
