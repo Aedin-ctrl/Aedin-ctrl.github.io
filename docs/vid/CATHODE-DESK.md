@@ -1,6 +1,56 @@
-# CATHODE DESK — house style v4.24
+# CATHODE DESK — house style v4.26
 
 **Locked 2026-11-17. This file is the authority. If a build disagrees with this file, the build is wrong.**
+
+> **`METHOD.md` is how a piece gets checked** — the ten principles and the two
+> checklists (one while building, one before shipping). It is style-agnostic: it
+> came out of building the `mini` style but every line of it applies here too.
+
+> **v4.26 (2026-12-09)** — **a second palette set, `VIVID`, for #053 onward,
+> and an eased glass pass to go with it.** Asked for brighter, more vibrant
+> colour. Three things were in the way and only one of them was the hexes.
+>
+> - **The glass pass was eating the colour, not the palette.** A 0.60 corner
+>   vignette, scanlines at 0.26/0.11 and a `rgba(18,52,28,0.30)` green screen
+>   lift were taking roughly a third of the frame's light and pulling what was
+>   left toward swamp. VIVID runs 0.42 / 0.19+0.08 / 0.16 and bloom 0.34→0.40.
+>   The tube is still a tube. Brighter hexes pushed through the old stack would
+>   have bought almost nothing, which is why the first measurement was taken
+>   before any hex was chosen.
+> - **The sky brightened and the piece did not.** Easing glass and lifting the
+>   sky ramp moved the cold open by +10.2 saturation and the teaching beats by
+>   +2.8 — and the teaching beats are most of the runtime. The field is `ink`,
+>   and `ink` had deliberately been left alone. VIVID tints it: a deep navy or
+>   oxblood drawn from the palette's own darkest sky stop, not a generic black.
+>   Teaching beats now move +15.7 saturation and +5.3 lightness.
+> - **The field can pass WCAG and still be wrong.** The first tinted field was
+>   walked up until contrast hit the floor — `#1d0b60`, legal at 7.7:1, and a
+>   flat saturated purple slab that killed the captions' punch. Luminance
+>   contrast says nothing about a wall of one hue. The shipped value is 28% of
+>   that walk. *Rule: the contrast check is a floor, never a target.*
+> - **The floor is the shipped design's own worst case, 7.65:1**, measured
+>   across the five original palettes rather than picked from the WCAG table.
+>   A first attempt gated on `mix(bone,ink,0.78)` and rejected everything,
+>   including all five palettes already live — that mix is a faded inactive
+>   mark, not text anybody reads. *A check that fails the shipped design is a
+>   broken check.*
+> - **VIVID is a SEPARATE array, and that is the whole point.** Appending five
+>   entries to `PALETTES` would change the modulus from 5 to 10 and silently
+>   re-colour every published piece from #006 on, while the MP4s already on the
+>   platforms stayed as they were — the site and the uploads would disagree and
+>   nothing would say so. `usePalette()` branches on `n >= VIVID_FROM` (53).
+>   A test walks #001–#052 through both the old and new function and asserts
+>   every slot is identical; a control corrupts one slot and asserts it trips.
+
+> **v4.25 (2026-11-21)** — **the buffer was stated wrong in three places and had
+> been since v2.4.** The style block still said 640×360 scaled to 1280×720; the
+> pieces have been **432×768 scaled to 864×1536** since the format went 9:16,
+> and only *Vertical composition* said so. The legibility floor was quoted
+> against the dead buffer too. No build changes: the floor is enforced in BUFFER
+> pixels (≥22 / ≥14 / ≥32, VT323 ≥13) and those never moved, which is exactly
+> why nothing caught it — the numbers stayed right while the frame they were
+> measured in went stale. Caught while deciding whether the second house style
+> should inherit this document's shape.
 
 > **v4.21 (2026-11-17)** — **a piece declares its STRAND, and the strand is a
 > different QUESTION, not a different subject.** Thirty pieces are built and all
@@ -690,15 +740,25 @@ a layer to save effort is what makes it stop reading as a real medium.
 | 3 | **Objects** | Voxel | Anything 3D or quantitative. Charts, props, physical things — isometric cube stacks, three-tone faces, AO in the creases. |
 | 4 | **Glass** | Phosphor | The finishing pass over the whole composite. Scanlines, bloom, vignette, grain, slight green lift. |
 
-**Buffer:** draw everything at **640×360**, scale ×2 nearest-neighbour to 1280×720.
+**Buffer:** draw everything at **432×768**, scale ×2 nearest-neighbour to 864×1536.
 `imageSmoothingEnabled = false` on every blit. Voxel objects draw into the same
-640×360 buffer so they share the pixel grid — never at full res.
+432×768 buffer so they share the pixel grid — never at full res.
 
 ---
 
 ## Palette (32 colours, closed set)
 
 Do not introduce colours. Mix between these only.
+
+**#053 onward draws from `VIVID`** — the same five palettes, same slot names,
+raised. The lift is *derived*, not hand-picked: the sky ramp's saturation boost
+is scaled by each stop's own lightness, so a dark top stop barely moves and the
+horizon sings, and the ramp keeps its dark-to-bright shape instead of
+flattening into one electric slab. `paper` and `bone` are **surfaces that carry
+dark text** — nudged in lightness, never saturated, because a saturated "paper"
+is a coloured card. `ink` is tinted toward the palette's own darkest sky stop
+and no further; see v4.26 for why the legal-but-wrong version was thrown away.
+**Pieces #001–#052 are untouched and must stay that way.**
 
 ```
 CHROME   face #c0c0c0   hi #ffffff   lt #dfdfdf   sh #808080
@@ -729,9 +789,11 @@ with the reference's tints (`[1.0,0.98,0.93]`, `[0.97,0.95,1.0]`, `[0.92,0.92,1.
 | **VT323** | Status line, terminal/log text | 26px |
 | **Inter** | Win95 chrome only, hard-thresholded at alpha 120 | 9px |
 
-**Legibility floor (video is watched on a phone).** At 1280×720 out:
+**Legibility floor (video is watched on a phone).** At 864×1536 out:
 headlines ≥ 44px, any label the story depends on ≥ 28px, key numbers ≥ 64px.
-In the 640×360 buffer that means ≥22, ≥14, ≥32.
+In the 432×768 buffer that means ≥22, ≥14, ≥32 — and VT323 ≥13. Those BUFFER
+numbers are what the sweep enforces (`cathode-run.js`); the output figures are
+just them doubled, which is why they survived the change of buffer unaltered.
 
 ---
 

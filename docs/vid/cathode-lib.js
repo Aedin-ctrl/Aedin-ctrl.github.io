@@ -69,9 +69,50 @@ const PALETTES=[
     paper:'#f2f6f4',bone:'#c5cfc8',earth:'#2c3a36',orange:'#ffa83d',grass:'#9fd96a',
     ice:'#9fd8ff',cyan:'#72f0ff',green:'#7affa0',red:'#ff6050',gold:'#ffd05a',ink:'#05090c' , ground:['#0e171b','#1b2a2e'] },
 ];
+/* ===== VIVID: the same five, brighter -- #053 onward =====
+   Derived from the five above, not invented: the sky ramp's saturation lift is
+   scaled by each stop's own lightness, so a dark top stop barely moves and the
+   horizon sings. paper and bone are SURFACES that carry dark text and are only
+   nudged, never saturated -- a saturated "paper" is a coloured card. ink is
+   untouched: the teaching beats are a dark field because that is what you read
+   numbers off, and that has not changed.
+
+   These are a SEPARATE array, deliberately. Appending them to PALETTES would
+   change the modulus from 5 to 10 and silently re-colour every published piece
+   from #006 on, while the baked MP4s already on the platforms stayed as they
+   were -- the site and the uploads would disagree and nothing would say so. */
+const VIVID_FROM=53;
+const VIVID=[
+  { name:'DUSK+',
+    sky:['#160c3c','#201052','#30136a','#4c1c81','#762594','#af2c97','#da4288','#ff5874','#ff8c77','#ffb682','#ffd89a'],
+    paper:'#fff4e3',bone:'#e5d7c1',earth:'#9a4d2a',orange:'#ff9650',grass:'#ade056',
+    ice:'#7ed3f8',cyan:'#8cfaff',green:'#79ff96',red:'#ff6b61',gold:'#ffd687',ink:'#0f072c' , ground:['#30136a','#4c1c81'] },
+  { name:'EMBER+',
+    sky:['#1d0b14','#31101d','#4f1427','#721727','#9b1c1f','#c72911','#f84500','#ff751b','#ff9e47','#ffc073','#ffdead'],
+    paper:'#fff0d9',bone:'#e0cba7',earth:'#843f1e',orange:'#ff8744',grass:'#d9e76b',
+    ice:'#63ead8',cyan:'#7effef',green:'#c5f669',red:'#ff5f5f',gold:'#ffc859',ink:'#18080d' , ground:['#301611','#471f17'] },
+  { name:'DEEP+',
+    sky:['#04141f','#061f31','#062e46','#043d5c','#005071','#026783','#0c8a96','#1fb1a4','#58c8a1','#8edda3','#cef2b6'],
+    paper:'#ebf7ff',bone:'#bad6df',earth:'#225d74',orange:'#6fd5ff',grass:'#79f7b8',
+    ice:'#8fdaff',cyan:'#7df3ff',green:'#79ffbc',red:'#ff7a87',gold:'#ffe18f',ink:'#031726' , ground:['#04121c','#082637'] },
+  { name:'VIOLET+',
+    sky:['#0d0824','#15113b','#201455','#2d1971','#402088','#592b99','#7b37a7','#a84ab0','#c966a8','#e57fa8','#f8a4b6'],
+    paper:'#f4edff',bone:'#ccbddf',earth:'#4b2e77',orange:'#ff8fd0',grass:'#b0ff6b',
+    ice:'#8fbaff',cyan:'#8fffe9',green:'#a6ff87',red:'#ff6f98',gold:'#ffda7a',ink:'#0d072e' , ground:['#180f32','#28164b'] },
+  { name:'STORM+',
+    sky:['#0b1216','#111d26','#182737','#1f3347','#284057','#354f67','#466074','#62747c','#8a8c76','#b9a26f','#e9c56a'],
+    paper:'#f2f6f4',bone:'#c6d1ca',earth:'#3b544d',orange:'#ffb150',grass:'#a8ec6a',
+    ice:'#8fd1ff',cyan:'#80f1ff',green:'#87ffaa',red:'#ff7062',gold:'#ffd56b',ink:'#0b1419' , ground:['#0f1a1e','#1e3035'] },
+];
 function usePalette(n){
-  const q=PALETTES[((n|0)-1+PALETTES.length*4)%PALETTES.length];
+  n=n|0;
+  const vivid = n>=VIVID_FROM;
+  const set = vivid?VIVID:PALETTES;
+  const i = vivid ? (n-VIVID_FROM)%set.length
+                  : (n-1+set.length*4)%set.length;
+  const q=set[i];
   for(const k in q) if(k!=='name') P[k]=q[k];
+  P.vivid=vivid;                       // glass() reads this; see buildGlass()
   P.paletteName=q.name; return q.name;
 }
 function paintSwatches(){const put=(id,arr)=>{const e=document.getElementById(id); if(!e)return;   // the player pages carry no swatches
@@ -384,22 +425,29 @@ function blockTag(x,y,text,size,bg,col){
 /* --- LAYER 4: GLASS (phosphor CRT) — all cached, composited at output res --- */
 let SCAN=null,GRAIN=null,VIG=null;
 function buildGlass(W,Hh){
+  /* VIVID (#053+) eases the three things that were eating the colour: the
+     scanlines, the corner vignette and the green lift in glass(). The tube is
+     still a tube -- the lines and the falloff are both still there, just not
+     taking a third of the frame's light with them. Pieces before #053 take the
+     original numbers unchanged, so nothing already published moves. */
+  const V=P.vivid;
   SCAN=H.layer(W,Hh);const s=SCAN.getContext('2d');
-  for(let y=0;y<Hh;y+=3){s.fillStyle='rgba(0,0,0,0.26)';s.fillRect(0,y,W,1);
-    s.fillStyle='rgba(0,0,0,0.11)';s.fillRect(0,y+1,W,1);}
+  const sc1=V?0.19:0.26, sc2=V?0.08:0.11;
+  for(let y=0;y<Hh;y+=3){s.fillStyle=`rgba(0,0,0,${sc1})`;s.fillRect(0,y,W,1);
+    s.fillStyle=`rgba(0,0,0,${sc2})`;s.fillRect(0,y+1,W,1);}
   GRAIN=H.layer(W,Hh);const g=GRAIN.getContext('2d'),id=g.createImageData(W,Hh),d=id.data,r=H.rng(3);
   for(let i=0;i<d.length;i+=4){const n=(r()-0.5)*0.055*255,v=n>0?255:0;
     d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?4:1.2));}
   g.putImageData(id,0,0);
   VIG=H.layer(W,Hh);const v=VIG.getContext('2d');
   const rg=v.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*0.30,W/2,Hh/2,Math.hypot(W,Hh)*0.56);
-  rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,0.60)');
+  rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,`rgba(0,0,0,${V?0.42:0.60})`);
   v.fillStyle=rg;v.fillRect(0,0,W,Hh);}
 const BLOOM=H.layer(216,384),BL=BLOOM.getContext('2d');
 function glass(ctx,W,Hh,t,boost){
   // bloom: downscale, blur, add back
   BL.clearRect(0,0,216,384);BL.filter='blur(2.4px)';BL.drawImage(BUF,0,0,216,384);BL.filter='none';
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.34*boost;
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(P.vivid?0.40:0.34)*boost;
   ctx.imageSmoothingEnabled=true;ctx.drawImage(BLOOM,0,0,W,Hh);ctx.restore();
   ctx.drawImage(SCAN,0,0);
   // hum bar rolling up the tube
@@ -409,7 +457,9 @@ function glass(ctx,W,Hh,t,boost){
   hg.addColorStop(0,'rgba(80,220,120,0)');hg.addColorStop(0.5,'rgba(80,220,120,0.05)');hg.addColorStop(1,'rgba(80,220,120,0)');
   ctx.fillStyle=hg;ctx.fillRect(0,hy-60,W,120);ctx.restore();
   // phosphor green lift + vignette + grain
-  ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(18,52,28,0.30)';ctx.fillRect(0,0,W,Hh);ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='screen';
+  ctx.fillStyle=P.vivid?'rgba(18,52,28,0.16)':'rgba(18,52,28,0.30)';
+  ctx.fillRect(0,0,W,Hh);ctx.restore();
   ctx.drawImage(VIG,0,0);
   ctx.save();ctx.globalAlpha=0.5;ctx.drawImage(GRAIN,0,0);ctx.restore();}
 
