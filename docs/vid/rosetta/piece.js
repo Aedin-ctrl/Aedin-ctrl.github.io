@@ -53,7 +53,7 @@
    - NOT that hieroglyphs are only sounds. The narrow claim is the one
      spoken: the signs in a ringed name stand for sounds, and the same
      signs still read in native Egyptian names. */
-const PIECE={ no:65, slug:'rosetta', tags:['HISTORY','LANGUAGE'],
+const PIECE={ no:65, slug:'rosetta', tags:['HISTORY'],
   strand:'THE DOCUMENT',
   verbatim:[0],
   myth:"not three languages",
@@ -198,7 +198,7 @@ const Q=(()=>{
   B.greek.h=L_GREEK*per;
   return {cx, head, S, B, per,
           pane:{x0:214, x1:390},
-          oval:{cx:302, cy:214, w:166, h:56},
+          oval:{cx:300, cy:214, w:176, h:56},
           open:{cx:LW/2, cy:BOX[1]+112, w:116, h:150}};
 })();
 const RND=H.rng(653);
@@ -265,6 +265,9 @@ function scriptTags(m,o){
   o=o||{};
   const k=H.clamp(o.k||0); if(k<0.01) return;
   const S=Q.S, x=S.x+S.w+6;
+  /* the naming column is a container: without it the frame's centre is
+     decided by the slab alone */
+  if(SCENE)SCENE.push({x:x-6,y:S.y0-10,w:194,h:(S.y1-S.y0)+20,k:'tagsbox'});
   const rows=[['HIEROGLYPHS','hier'],['DEMOTIC','demo'],['GREEK','greek']];
   rows.forEach(([t,key],i)=>{
     const kk=H.clamp(k*3-i*0.7); if(kk<0.05) return;
@@ -278,13 +281,13 @@ function scriptTags(m,o){
     const y0=Q.B.hier.y0+4, y1=Q.B.demo.y0+Q.B.demo.h-4;
     const yy=H.lerp(y0,y1,H.ease.out(bb));
     linePix([[bx,y0],[bx,yy]],H.rgba(H.mix(P.gold,P.ink,0.22)),2);
-    if(bb>0.7) px('ONE LANGUAGE',x,y1+4,14,
+    if(bb>0.7) px('ONE LANGUAGE',x+86,(y0+y1)/2-7,14,
                   H.rgba(H.mix(P.gold,P.ink,0.22)),null,'"Silkscreen"');
     const g0=Q.B.greek.y0+4, g1=Q.B.greek.y0+Q.B.greek.h-4;
     if(bb>0.4){
       linePix([[bx,g0],[bx,H.lerp(g0,g1,H.clamp(bb*2-0.8))]],
               H.rgba(H.mix(P.cyan,P.ink,0.20)),2);
-      if(bb>0.85) px('NEVER LOST',x,g0-18,14,
+      if(bb>0.85) px('NEVER LOST',x+86,(g0+g1)/2-7,14,
                      H.rgba(H.mix(P.cyan,P.ink,0.20)),null,'"Silkscreen"');
     }
   }
@@ -295,7 +298,7 @@ function scriptTags(m,o){
    could always be read. */
 const TERMS=[['TAXES CUT',0],['ARREARS WIPED',1],['PRISONERS OUT',2],
              ['TEMPLE LANDS BACK',3],
-             [CLOTH_NUM+'/'+CLOTH_DEN+' OFF THE CLOTH TAX',4]];
+             [CLOTH_NUM+'/'+CLOTH_DEN+' OFF CLOTH TAX',4]];
 function provisions(m,o){
   const k=H.clamp(o.k||0); if(k<0.01) return;
   const x=Q.pane.x0+6, y0=140;
@@ -315,6 +318,7 @@ function provisions(m,o){
 function temples(m,o){
   const k=H.clamp(o.k||0); if(k<0.01) return;
   const x0=Q.pane.x0+8, y0=300, n=18;
+  if(SCENE)SCENE.push({x:x0-6,y:y0-22,w:6*28+6,h:3*46+8,k:'templesbox'});
   const shown=Math.round(n*H.ease.out(k));
   for(let i=0;i<shown;i++){
     const x=x0+(i%6)*28, y=y0+((i/6)|0)*46;
@@ -331,17 +335,32 @@ function temples(m,o){
    against the name the Greek spells out. */
 const SIGNS=['P','T','O','L','M','Y','S'];
 function glyphAt(x,y,i,c){
+  /* THESE MUST NOT LOOK LIKE LETTERS. The first draft drew shapes that
+     read as F T O L H Y Z, which hands the viewer the answer the piece
+     is about -- that unfamiliar marks turn out to be sounds. */
   const s=H.rgba(c);
-  if(i===0){ rect(x+3,y+4,12,4,s); rect(x+3,y+10,5,8,s); }
-  else if(i===1){ rect(x+2,y+5,14,3,s); rect(x+7,y+8,4,10,s); }
-  else if(i===2){ B.strokeStyle=s; B.lineWidth=2; B.beginPath();
-                  B.arc(x+9,y+11,6,0,2*Math.PI); B.stroke(); }
-  else if(i===3){ rect(x+3,y+4,4,14,s); rect(x+3,y+15,12,3,s); }
-  else if(i===4){ rect(x+3,y+4,3,14,s); rect(x+12,y+4,3,14,s);
-                  rect(x+6,y+8,6,3,s); }
-  else if(i===5){ linePix([[x+3,y+5],[x+9,y+12],[x+15,y+5]],s,2);
-                  rect(x+8,y+12,3,6,s); }
-  else { linePix([[x+4,y+5],[x+14,y+9],[x+4,y+14],[x+14,y+18]],s,2); }
+  if(i===0){                       // a stool
+    rect(x+2,y+2,14,4,s); rect(x+2,y+6,4,12,s); rect(x+10,y+6,4,12,s);
+  } else if(i===1){                // a loaf
+    B.fillStyle=s; B.beginPath();
+    B.arc(x+9,y+16,8,Math.PI,2*Math.PI); B.fill();
+    rect(x+1,y+16,16,2,s);
+  } else if(i===2){                // a lasso
+    B.strokeStyle=s; B.lineWidth=2; B.beginPath();
+    B.arc(x+9,y+7,5,0,2*Math.PI); B.stroke(); rect(x+8,y+12,2,7,s);
+  } else if(i===3){                // a lion
+    rect(x+1,y+8,16,4,s); rect(x+14,y+3,3,5,s);
+    rect(x+2,y+12,2,6,s); rect(x+6,y+12,2,6,s);
+    rect(x+10,y+12,2,6,s); rect(x+14,y+12,2,6,s);
+  } else if(i===4){                // an owl
+    rect(x+5,y+4,8,12,s); rect(x+3,y+16,12,2,s);
+    rect(x+6,y+6,2,2,H.rgba(P.ink)); rect(x+10,y+6,2,2,H.rgba(P.ink));
+  } else if(i===5){                // two reeds
+    rect(x+4,y+4,2,14,s); rect(x+11,y+4,2,14,s);
+    rect(x+3,y+2,4,2,s);  rect(x+10,y+2,4,2,s);
+  } else {                         // a folded cloth
+    rect(x+8,y+2,3,16,s); rect(x+4,y+4,11,3,s); rect(x+4,y+15,8,3,s);
+  }
 }
 function oval(m,o){
   o=o||{};
@@ -353,13 +372,13 @@ function oval(m,o){
   B.strokeStyle=H.rgba(H.mix(c,P.ink,0.18)); B.lineWidth=2;
   B.beginPath();
   B.ellipse(O.cx,O.cy,(O.w/2)*H.ease.out(k),O.h/2,0,0,2*Math.PI); B.stroke();
-  const n=o.n||SIGNS.length, w=(O.w-28)/n;
+  const n=o.n||SIGNS.length, w=(O.w-20)/n;
   const shown=Math.round(n*H.ease.out(H.clamp(o.signs===undefined?k:o.signs)));
   for(let i=0;i<shown;i++){
-    const x=Math.round(O.cx-O.w/2+14+i*w), y=Math.round(O.cy-10);
+    const x=Math.round(O.cx-O.w/2+10+i*w), y=Math.round(O.cy-10);
     glyphAt(x,y,(i+(o.shift||0))%7,H.mix(c,P.ink,0.14));
     if(o.sounds>0.01&&H.clamp(o.sounds*n-i)>0.4)
-      px(o.lab?o.lab[i]:SIGNS[i],x+8,O.cy+16,14,
+      px(o.lab?o.lab[i]:SIGNS[i],x+8,O.cy+14+(i%2)*17,14,
          H.rgba(H.mix(P.cyan,P.ink,0.18)),'center','"Silkscreen"');
   }
   if(o.name) px(o.name,O.cx,O.cy-O.h/2-20,14,dimc(0.28),'center','"Silkscreen"');
@@ -370,17 +389,17 @@ function greekName(m,o){
   const y=o.y||300, s=o.str||'PTOLMYS';
   const n=Math.round(s.length*H.ease.out(k));
   for(let i=0;i<n;i++)
-    px(s[i],Q.oval.cx-((s.length-1)*13)/2+i*13,y,16,
+    px(s[i],Q.oval.cx-((s.length-1)*20)/2+i*20,y,16,
        H.rgba(H.mix(P.cyan,P.ink,0.14)),'center','"Silkscreen"');
   if(k>0.4) px(o.lab||'IN THE GREEK',Q.oval.cx,y+20,14,dimc(0.32),
                'center','"Silkscreen"');
   if(o.ties>0.01){
-    const t=H.clamp(o.ties), w=(Q.oval.w-28)/SIGNS.length;
+    const t=H.clamp(o.ties), w=(Q.oval.w-20)/SIGNS.length;
     for(let i=0;i<SIGNS.length;i++){
       if(H.clamp(t*SIGNS.length-i)<0.3) continue;
-      const x0=Q.oval.cx-Q.oval.w/2+22+i*w;
-      const x1=Q.oval.cx-((s.length-1)*13)/2+i*13;
-      linePix([[x0,Q.oval.cy+Q.oval.h/2-2],[x1,y-4]],dimc(0.46),1);
+      const x0=Q.oval.cx-Q.oval.w/2+18+i*w;
+      const x1=Q.oval.cx-((s.length-1)*20)/2+i*20;
+      linePix([[x0,Q.oval.cy+Q.oval.h/2+34],[x1,y-4]],dimc(0.46),1);
     }
   }
 }
@@ -496,7 +515,7 @@ const BEATLABEL=(T)=>
   : T<BEAT.TERMS.sc  ? 'A TAX DECREE'
   : T<BEAT.COPIES.sc ? 'WHAT HE GAVE THEM'
   : T<BEAT.TWO.sc    ? 'A COPY FOR EVERY TEMPLE'
-  : T<BEAT.STUCK.sc  ? 'TWO LANGUAGES, THREE SCRIPTS'
+  : T<BEAT.STUCK.sc  ? 'TWO LANGUAGES'
   : T<BEAT.OVALS.sc  ? 'READABLE AND NO USE'
   : T<BEAT.MATCH.sc  ? 'A NAME IN A RING'
   : T<BEAT.SCOPE.sc  ? 'YOUNG, '+YOUNG
@@ -654,8 +673,11 @@ function explainer(ctx,W2,Hh,t){
       slab(M,{greek:mp(BEAT.DECREE.sc+0.1,VO[1].t[4]),
               demo :T>=VO[2].t[0]?mp(VO[2].t[0],VO[2].t[6]):0,
               hier :T>=VO[2].t[3]?mp(VO[2].t[3],VO[2].t[9]):0});
-      if(after(2,2)) NOTE('MEMPHIS, '+MEMPHIS+' BC',Q.pane.x0+6,160,dim(0.30));
-      if(after(2,7)) NOTE('HONOURS FOR A BOY KING',Q.pane.x0+6,180,dim(0.30));
+      /* the notice has to be a container, or the frame's centre is
+         decided by the slab alone and sits a third of the way left */
+      if(SCENE)SCENE.push({x:Q.pane.x0,y:146,w:170,h:54,k:'noticebox'});
+      NOTE('MEMPHIS, '+MEMPHIS+' BC',Q.pane.x0+6,160,dim(0.30));
+      if(after(2,5)) NOTE('FOR A BOY KING',Q.pane.x0+6,180,dim(0.30));
     }
 
     /* ============ TERMS -- what the famous object actually grants,
@@ -663,7 +685,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.TERMS.sc&&T<BEAT.COPIES.sc){
       HEAD(said(5)?'TWO THIRDS OFF THE CLOTH':'MONEY, NOT MYSTERY');
       slab(M,{hi:'greek'});
-      provisions(M,{k:mp(VO[3].t[4],VO[5].t[8])});
+      provisions(M,{k:mp(BEAT.TERMS.sc+0.05,VO[5].t[8])});
     }
 
     /* ============ COPIES -- the key is an accident of filing: it is
@@ -671,7 +693,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.COPIES.sc&&T<BEAT.TWO.sc){
       HEAD(said(7)?'THREE SETS OF READERS':'ONE FOR EVERY TEMPLE');
       slab(M,{});
-      temples(M,{k:mp(VO[6].t[4],VO[6].t[10])});
+      temples(M,{k:mp(BEAT.COPIES.sc+0.05,VO[6].t[10])});
       scriptTags(M,{k:T>=VO[7].t[0]?mp(VO[7].t[0],VO[7].t[8]):0});
     }
 
@@ -704,7 +726,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.OVALS.sc&&T<BEAT.MATCH.sc){
       HEAD('A ROYAL NAME IS RINGED');
       slab(M,{hi:'hier', cart:mp(VO[11].t[3],VO[11].t[9])});
-      oval(M,{k:mp(VO[11].t[5],VO[11].t[10]), signs:0.3});
+      oval(M,{k:mp(BEAT.OVALS.sc+0.05,VO[11].t[10]), signs:0.3});
     }
 
     /* ============ MATCH -- four whole rings against a Greek that names
@@ -732,11 +754,11 @@ function explainer(ctx,W2,Hh,t){
       slab(M,{hi:'hier', cart:1});
       oval(M,{k:1, signs:1, sounds:1});
       const strike=said(15)?mp(VO[15].t[0],VO[15].t[4]):0;
-      NOTE('FOREIGN NAMES ONLY',Q.pane.x0+30,120,
+      NOTE('FOREIGN NAMES ONLY',Q.pane.x0+6,120,
            H.rgba(H.mix(P.red,P.ink,0.26)));
       if(strike>0.01)
-        linePix([[Q.pane.x0+28,126],
-                 [H.lerp(Q.pane.x0+28,Q.pane.x0+208,H.ease.inOut(strike)),126]],
+        linePix([[Q.pane.x0+4,126],
+                 [H.lerp(Q.pane.x0+4,Q.pane.x0+184,H.ease.inOut(strike)),126]],
                 H.rgba(H.mix(P.red,P.ink,0.10)),2);
       if(said(15)){
         oval(M,{k:mp(VO[15].t[2],VO[15].t[7]), signs:1, shift:3, col:P.green,
@@ -745,15 +767,15 @@ function explainer(ctx,W2,Hh,t){
         if(after(15,6)) NOTE('AND IT STILL READS',Q.pane.x0+6,378,
                              H.rgba(H.mix(P.green,P.ink,0.22)));
       }
-      if(said(16)) NOTE('THE PICTURES ARE LETTERS',Q.pane.x0+6,400,dim(0.28));
+      if(said(16)) NOTE('PICTURES ARE LETTERS',Q.pane.x0+6,400,dim(0.28));
     }
 
     /* ============ BROKEN -- the key is the shortest block, nothing in
        it is whole, and the Greek it answers to is the damaged end. == */
     if(T>=BEAT.BROKEN.sc&&T<BEAT.END.sc){
       HEAD('THE KEY ITSELF IS BROKEN');
-      slab(M,{hi:'hier', tags:mp(BEAT.BROKEN.sc,BEAT.BROKEN.sc+0.8)});
-      counts(M,{k:mp(VO[17].t[2],VO[17].t[12])});
+      slab(M,{hi:'hier'});
+      counts(M,{k:mp(BEAT.BROKEN.sc+0.05,VO[17].t[12])});
     }
 
     /* ============ END -- another copy of the same decree slides in
