@@ -400,8 +400,15 @@ function clock(m,o){
   const bar=(y,h,c,lab)=>{
     const ww=Math.round((bx(h)-R.x0)*u);
     rect(R.x0,y,ww,22,H.rgba(H.mix(c,P.ink,0.22)));
-    if(u>0.85) px(lab,R.x0+6,y+4,14,H.rgba(H.mix(P.ink,c,0.18)),
-                  null,'"Silkscreen"');
+    if(u>0.85){
+      /* dark-on-bright only while the words actually fit inside the bar.
+         'AT FULL CURRENT' is 141px against a 147px bar, so its last letters
+         fell off the end and became dark text on the dark panel. */
+      const fits=lab.length*9.4+12<=ww;
+      px(lab, fits?R.x0+6:R.x0+ww+8, y+4, 14,
+         H.rgba(fits?H.mix(P.ink,c,0.18):H.mix(c,P.ink,0.18)),
+         null,'"Silkscreen"');
+    }
   };
   bar(R.y,T_FULL,P.cyan,'AT FULL CURRENT');
   if(u>0.35) bar(R.y+R.gap,T_SHEET,P.gold,'WHAT THE SHEET SAYS');

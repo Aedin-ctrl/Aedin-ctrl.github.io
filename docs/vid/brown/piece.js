@@ -320,7 +320,7 @@ function sockets(M,opts){
   const o=opts||{};
   boxPix(FR,H.rgba(H.mix(P.bone,P.ink,0.52)),2);
   boxReg(FR,'framebox');
-  px('REACTION',FR.x+FR.w/2,FR.y-10,14,H.rgba(H.mix(P.bone,P.ink,0.30)),
+  px('REACTION',FR.x+FR.w/2,FR.y-18,14,H.rgba(H.mix(P.bone,P.ink,0.30)),
      'center','"Silkscreen"');
   for(let s=0;s<SOCK.length;s++){
     const S=SOCK[s];
@@ -964,10 +964,10 @@ function explainer(ctx,W2,Hh,t){
           const t=wordAt(13,2)+g*0.40;
           const on=M<t, y=FR.y-34-g*0;
           const bx=FR.x+6+g*((FR.w-12)/GENES), bw=(FR.w-12)/GENES-3;
-          rect(Math.round(bx),Math.round(SOCK[0].y-lift+22),Math.round(bw),8,
+          rect(Math.round(bx),Math.round(SOCK[0].y-lift+34),Math.round(bw),8,
                H.rgba(on?H.mix(P.gold,P.ink,0.10):H.mix(P.bone,P.ink,0.78)));
         }
-        px(GENES+' PPO GENES',FR.x+FR.w/2,SOCK[0].y-lift+44,14,dim(0.34),
+        px('PPO GENES',FR.x+FR.w/2,SOCK[0].y-lift+52,14,dim(0.34),
            'center','"Silkscreen"');
       }
       if(after(12,7))

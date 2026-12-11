@@ -425,7 +425,11 @@ function sunAngle(m,k){
     for(let i=0;i<=16;i++){ const a=-0.72+i/16*0.72;
       pts.push([tgt[0]+30*Math.cos(a),tgt[1]+30*Math.sin(a)]); }
     linePix(pts,H.rgba(H.mix(P.gold,P.ink,0.22)),2);
-    px('ONE ANGLE',tgt[0]-12,tgt[1]-26,14,dimc(0.22),'right','"Silkscreen"');
+    /* the target sits ON the globe and the globe fills the frame, so there is
+       no clear space to move this into. A measured plate is the house answer:
+       blockTag registers 'tag:ONE ANGLE', which is the one case checkOverlap
+       allows a label to cover what is behind it. */
+    blockTag(tgt[0]-54,tgt[1]-20,'ONE ANGLE',14,P.gold,P.ink);
   }
 }
 

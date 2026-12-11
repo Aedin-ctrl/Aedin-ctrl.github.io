@@ -431,7 +431,11 @@ function journey(m,o){
        H.rgba(H.mix(P.cyan,P.ink,0.44)));
   px('SEA',x0-13,y+48,14,dimc(0.34),'center','"Silkscreen"');
   linePix([[x1-10,y+46],[x1-10,y+30]],H.rgba(H.mix(P.ice,P.ink,0.26)),2);
-  px('THE ICE SHEET',x1+2,y+48,14,dimc(0.34),null,'"Silkscreen"');
+  /* CLEAR OF THE GAUGES. x1+2 is 118, and the isotope gauge stands at
+     112..144 from this same beat, so the word "THE" was drawn inside it and
+     the label read as "ICE SHEET" starting nowhere. The arrival tick above
+     still marks the end of the journey. */
+  px('THE ICE SHEET',Q.fld.x0+4,y+48,14,dimc(0.34),null,'"Silkscreen"');
   const u=H.ease.inOut(k);
   const px0=H.lerp(x0,x1,u), py=y-H.lerp(0,30,u);
   /* the parcel thins as it goes, and the marked ones leave first */

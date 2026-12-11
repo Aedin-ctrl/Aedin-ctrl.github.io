@@ -778,8 +778,8 @@ function explainer(ctx,W2,Hh,t){
        them, because row 16 asks the viewer to look back at the grid. */
     const FRAME=(o)=>{
       o=o||{};
-      if(T>=BEAT.GUESS.sc){
-        strip(M,{k:mp(VO[3].t[2],VO[3].t[2]+1.3),
+      if(T>=BEAT.GUESS.sc&&!o.bare){
+        if(!o.quiet) strip(M,{k:mp(VO[3].t[2],VO[3].t[2]+1.3),
                  steps:o.steps, digits:o.digits, spoil:o.spoil});
         grid(M,{k:mp(VO[4].t[3]-0.2,VO[4].t[3]+1.6),
                 blank:o.blank===undefined
@@ -843,7 +843,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.CASE.sc&&T<BEAT.DATA.sc){
       HEAD(after(10,0)?'MULTIPLY IT BACK'
           :after(9,0) ?'THEY PART AT THE FIFTH':'ONE REAL DIVISION');
-      FRAME({steps:1, spoil:9});
+      FRAME({steps:1, spoil:9, quiet:true});
       operands(M,mp(VO[8].t[0],VO[8].t[6]));
       if(T>=VO[9].t[0]) answers(M,{k:mp(VO[9].t[0],VO[9].t[11]), mark:T<VO[10].t[3]});
       if(T>=VO[10].t[3]) residue(M,{k:mp(VO[10].t[3],VO[10].t[12])});

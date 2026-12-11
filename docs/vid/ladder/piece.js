@@ -450,7 +450,7 @@ function distStrip(m,o){
   o=o||{};
   const st=o.state; if(!st) return;
   const y=stripY(m), x0=IL+24, x1=IR-24, w=x1-x0;
-  if(SCENE)SCENE.push({x:x0-6,y:y-34,w:w+12,h:62,k:'stripbox'});
+  if(SCENE)SCENE.push({x:x0-6,y:y-64,w:w+12,h:116,k:'stripbox'});
   const open=H.clamp(o.open===undefined?1:o.open);
   const ww=Math.round(w*open);
   B.save(); if(o.grey) B.globalAlpha=0.30;
@@ -462,12 +462,22 @@ function distStrip(m,o){
     rect(x,y+2,2,6,dimc(0.24));
     px(st.fmt(v),x,y+10,14,dimc(0.32),'center','"Silkscreen"');
   }
-  px(st.unit,x1,y-18,16,H.rgba(H.mix(P.gold,P.ink,0.18)),'right','"Silkscreen"');
+  px(st.unit,x1,y+28,16,H.rgba(H.mix(P.gold,P.ink,0.18)),'right','"Silkscreen"');
   (o.marks||[]).forEach((mk,i)=>{
     const x=Math.round(X(mk.v)); if(x>x0+ww) return;
-    const up=(i%2)?30:14;
+    const up=10;
     rect(x-2,y-up,5,up,H.rgba(mk.c||P.gold));
-    if(mk.lab) px(mk.lab,x,y-up-18,14,H.rgba(mk.c||P.gold),'center','"Silkscreen"');
+    if(mk.lab){
+      /* Bars used to alternate 14 and 30 tall, so a tall bar reached into the
+         row the SHORT bar's label was using: the cloud at 62k and the answer
+         at 68k are 26px apart on a 70k axis, and the cloud's bar ran through
+         the answer's words. Every bar is now the same short height and every
+         label sits above all of them, on one of two rows. */
+      const row=y-28-(i%2)*18;
+      const near=(x>x1-56)?'right':((x<x0+56)?null:'center');
+      px(mk.lab, near==='right'?x1:(near===null?x0:x), row,14,
+         H.rgba(mk.c||P.gold),near,'"Silkscreen"');
+    }
   });
   B.restore();
 }

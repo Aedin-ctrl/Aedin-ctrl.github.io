@@ -377,10 +377,14 @@ function trips(m,o){
     linePix([[I.x0,ym],[x1,ym]],H.rgba(H.mix(P.red,P.ink,0.06)),3);
     /* at storm scale a bare red line reads as an altitude, not as a
        cancellation, so it has to say what it is */
-    if(s>0.9) px('NOT THIS',plain?I.x0+6:(I.x0+I.x1)/2,
-                 plain?ym-20:I.y1+24,14,
-                 H.rgba(H.mix(P.red,P.ink,0.18)),
-                 plain?null:'center','"Silkscreen"');
+    if(s>0.9){
+      /* at storm scale the zigzag trips cross the whole plot, so there is no
+         clear ground inside it: the word sits on a measured plate. Outside
+         the plot (the non-plain case) plain text is still readable. */
+      if(plain) blockTag(I.x0+52,ym-14,'NOT THIS',14,P.red,P.ink);
+      else px('NOT THIS',(I.x0+I.x1)/2,I.y1+24,14,
+              H.rgba(H.mix(P.red,P.ink,0.18)),'center','"Silkscreen"');
+    }
   }
 }
 

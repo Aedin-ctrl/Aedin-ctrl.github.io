@@ -395,8 +395,11 @@ function shortfall(m,o){
             H.rgba(H.mix(P.red,P.ink,0.44)),1);
   linePix([[x,y],[x+PL.w,y],[x+PL.w,y+h],[x,y+h],[x,y]],
           H.rgba(H.mix(P.red,P.ink,0.18)),2);
-  if(o.lab) px(o.lab,x+PL.w/2,y-20,16,H.rgba(H.mix(P.red,P.ink,0.14)),
-                'center','"Silkscreen"');
+  /* centred over the hatched block, this 118px label reached back across the
+     gold bar while the block was sliding between the two stacks -- red on
+     gold, unreadable. The ground to the right of the block is empty. */
+  if(o.lab) px(o.lab,x+PL.w+10,y+h/2+8,16,H.rgba(H.mix(P.red,P.ink,0.14)),
+                null,'"Silkscreen"');
 }
 
 /* ===== THE BRACKET -- two lengths held against each other =========== */

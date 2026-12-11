@@ -414,9 +414,18 @@ function rankCurve(m,o){
     B.restore();
   }
   if(o.mark>0.01){
-    const y0=C.y, y1=C.y+C.h;
-    linePix([[X(NC),y0],[X(NC),y1]],H.rgba(H.mix(P.gold,P.ink,0.18)),2);
-    px(NC.toFixed(1),X(NC)+6,y0+2,32,H.rgba(P.gold),null,'"Silkscreen"');
+    const y0=C.y, y1=C.y+C.h, gx=X(NC);
+    /* BROKEN AROUND THE TWO CAPTIONS. Both of them span the whole plot, so
+       a rule drawn in one piece from y0 to y1 went straight through the U
+       of "A RADIUS IN METRES" and between the words of "A COUNT OF
+       NEIGHBOURS". A ruled line that stops at a label is ordinary; a label
+       with a line through it is not. */
+    const col=H.rgba(H.mix(P.gold,P.ink,0.18));
+    if(o.rules>0.01){
+      linePix([[gx,y0],[gx,Y(0.62)-26]],col,2);
+      linePix([[gx,Y(0.62)+26],[gx,y1]],col,2);
+    } else linePix([[gx,y0],[gx,y1]],col,2);
+    px(NC.toFixed(1),gx+6,y0+2,32,H.rgba(P.gold),null,'"Silkscreen"');
   }
   B.restore();
 }

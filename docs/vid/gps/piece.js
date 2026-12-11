@@ -883,7 +883,10 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.BENCH.sc&&T<BEAT.CHECK.sc){
       HEAD(after(15,0)?'BUILT WRONG ON PURPOSE':'FIXED BEFORE IT FLIES');
       FRAME({rlabel:gapAt(M)<0.04?'LOCKED':'ORBIT'});
-      benchDial(M,{x:Q.bars.net-94, k:mp(VO[14].t[6],VO[14].t[11]),
+      /* LEFT of the bar is where the axis and its tick numbers live, and a
+         34px dial put its rim through '20' and buried '10' entirely. The
+         right half of the chart is empty. */
+      benchDial(M,{x:Q.bars.net+96, k:mp(VO[14].t[6],VO[14].t[11]),
                    turn:H.ease.inOut(mp(VO[15].t[2],VO[15].t[6]))});
       if(after(15,8)) DIALNOTE('SEEN FROM THE GROUND: RIGHT',
                                H.rgba(H.mix(P.green,P.ink,0.20)));

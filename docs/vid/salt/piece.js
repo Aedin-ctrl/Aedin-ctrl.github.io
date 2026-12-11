@@ -362,7 +362,8 @@ function tempScale(M,o){
   for(let c=SCALE_TOP;c>=SCALE_BOT;c-=5){
     const y=Math.round(degY(c,M));
     rect(S.x-5,y,5,1,dimc(0.34));
-    px(String(c),S.x-10,y-7,14,dimc(c===0?0.18:0.40),'right','"Silkscreen"');
+    if(c%10===0)
+      px(String(c),S.x-10,y-7,14,dimc(c===0?0.18:0.40),'right','"Silkscreen"');
   }
   if(o.mark!==undefined){                       // the travelling marker
     const y=Math.round(degY(o.mark,M));
@@ -542,7 +543,7 @@ function heatBudget(M,p){
   };
   bar(Math.round(C.x+C.w*0.22),LFUS+' J',  'MELT 1 g OF ICE',P.red);
   bar(Math.round(C.x+C.w*0.62),GRAMS+' g', 'COOLED BY 1 DEG',P.cyan);
-  px('THE SAME HEAT',Math.round(C.x+C.w*0.45),y0-12,14,
+  px('THE SAME HEAT',Math.round(C.x+C.w*0.45),y0-20,14,
      e>0.7?H.rgba(P.gold):dimc(0.42),'center','"Silkscreen"');
   if(SCENE)SCENE.push({x:C.x,y:C.y,w:C.w,h:C.h,k:'budgetbox'});
 }

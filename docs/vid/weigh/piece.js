@@ -515,9 +515,12 @@ function barRow(m,o){
     rect(x-1,R.y-hh,3,2*hh+2,
          H.rgba(H.mix(last?P.red:P.bone,P.ink,last?0.14:0.30)));
     rect(x-6,R.y-1,13,3,H.rgba(H.mix(last?P.red:P.bone,P.ink,0.22)));
-    if(u>0.6) px(NAMES[i],x,R.y+14,14,
+    /* GRAVITY'S BAR IS THE ONLY ONE WITH HEIGHT, and it is drawn symmetric
+       about R.y: it reaches R.y+48, straight down through a centred label.
+       The other four are hairlines and keep theirs underneath. */
+    if(u>0.6) px(NAMES[i],last?x-8:x,R.y+14,14,
                  H.rgba(H.mix(last?P.red:P.bone,P.ink,last?0.18:0.34)),
-                 'center','"Silkscreen"');
+                 last?'right':'center','"Silkscreen"');
   }
   if(u>0.8) px('HOW WELL EACH IS KNOWN',R.x0,R.y-48,14,dimc(0.32),
                null,'"Silkscreen"');

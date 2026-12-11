@@ -291,8 +291,8 @@ function tempScale(m,o){
   if(SCENE)SCENE.push({x:S.x-96,y:S.y1-18,w:112,h:(S.y0-S.y1)+32,k:'scalebox'});
   B.save(); B.globalAlpha=k;
   rect(S.x,S.y1,2,S.y0-S.y1,dimc(0.26));
-  for(const [t,lab,c] of [[T_POOL,'85 C -- THE POOL',P.orange],
-                          [T_BOIL,'350 C -- WAX BOILS',P.cyan],
+  for(const [t,lab,c] of [[T_POOL,'85 C THE POOL',P.orange],
+                          [T_BOIL,'350 C WAX BOILS',P.cyan],
                           [T_MAX,'1400 C MAX',P.gold]]){
     const y=Math.round(scY(t));
     rect(S.x-8,y,10,2,H.rgba(H.mix(c,P.ink,0.30)));
@@ -378,17 +378,17 @@ function faradayTube(m,o){
 function steadyBars(m,o){
   o=o||{}; const k=H.clamp(o.k||0); if(k<=0.01) return;
   const x=IL+16, y=Q.sc.y0-8, w=112;
-  if(SCENE)SCENE.push({x:x-6,y:y-50,w:w+12,h:64,k:'steadybox'});
+  if(SCENE)SCENE.push({x:x-6,y:y-58,w:w+12,h:92,k:'steadybox'});
   B.save(); B.globalAlpha=k;
   const wob=0.5+0.5*Math.sin(m*3.1);
   for(const [i,lab,c] of [[0,'MADE',P.cyan],[1,'BURNED',P.gold]]){
-    const yy=y-30+i*16;
+    const yy=y-30+i*28;
     rect(x,yy,w,8,H.rgba(H.mix(P.ink,c,0.14)));
     const f=0.82+0.10*(i?1-wob:wob);
     rect(x,yy,Math.round(w*f),8,H.rgba(H.mix(c,P.ink,0.40)));
-    px(lab,x+4,yy-2,14,H.rgba(H.mix(c,P.ink,0.28)),null,'"Silkscreen"');
+    px(lab,x,yy-14,14,H.rgba(H.mix(c,P.ink,0.28)),null,'"Silkscreen"');
   }
-  px(MLR_MGS.toFixed(2)+' MG/S  '+Math.round(POWER_W)+' W',x,y+6,14,
+  px(MLR_MGS.toFixed(2)+' MG/S  '+Math.round(POWER_W)+' W',x,y+14,14,
      H.rgba(H.mix(P.green,P.ink,0.18)),null,'"Silkscreen"');
   B.restore();
 }
@@ -666,7 +666,10 @@ function explainer(ctx,W2,Hh,t){
        candle's foot already carries the balance's own readout */
     const CANNOTE=(s,col)=>px(s,IL+4,Q.can.bot+4,14,col||dim(0.26),
                               null,'"Silkscreen"');
-    const TUBENOTE=(s,col)=>px(s,Q.tube.c[0],Q.tube.c[1]-34,14,col||dim(0.26),
+    /* measured: the note is 122px wide and the gap between the flame's right
+       edge and the small flame is 100px, so it cannot sit beside the tube at
+       all. Above the flame tip is clear from the headline down. */
+    const TUBENOTE=(s,col)=>px(s,Q.tube.c[0],IT+70,14,col||dim(0.26),
                                'center','"Silkscreen"');
 
     /* ===== THE DRIVING VARIABLES =======================================

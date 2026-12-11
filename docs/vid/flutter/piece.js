@@ -659,11 +659,14 @@ function mphScale(m,o){
    assertion that the textbook is wrong, which the brief forbids. */
 function rhythmStrips(m,o){
   o=o||{};
-  const y=Q.stripY, x0=Q.stage.x+10, w=Q.stage.w-96;
-  if(SCENE)SCENE.push({x:x0-6,y:y-14,w:w+12,h:44,k:'stripbox'});
+  /* THE LABELS SIT IN A LEFT GUTTER, not above the rail. Printed at yy-13
+     they were crossed by every tick that scrolled past: a tick is drawn
+     yy-8..yy+9, so the bottom half of each name had a bar through it. */
+  const y=Q.stripY, lab0=Q.stage.x+2, x0=lab0+102, w=(IR-10)-x0;
+  if(SCENE)SCENE.push({x:lab0-6,y:y-14,w:(x0+w)-lab0+12,h:44,k:'stripbox'});
   const row=(yy,rate,t0,col,lab)=>{
     rect(x0,yy,w,2,dimc(0.34));
-    px(lab,x0,yy-13,14,H.rgba(H.mix(col,P.ink,0.18)),null,'"Silkscreen"');
+    px(lab,lab0,yy-6,14,H.rgba(H.mix(col,P.ink,0.18)),null,'"Silkscreen"');
     const span=12;                                   // seconds shown
     const k0=Math.ceil((m-span-t0)*rate);
     for(let k=k0;;k++){
@@ -702,12 +705,17 @@ function phaseArrows(m,o){
     const ux=dx/L, uy=dy/L;
     linePix([[t[0]-ux*6-uy*4,t[1]-uy*6+ux*4],t,
              [t[0]-ux*6+uy*4,t[1]-uy*6-ux*4]],col,1);
-    if(lab) px(lab,Math.round(r[0]),Math.round(labAbove?r[1]-46:r[1]+34),14,col,'center','"Silkscreen"');
+    /* THE FORCE LABEL IS RIGHT-ALIGNED off the metronome's left edge. Centred
+       on the arrow root it ran from x94 to x178 and the metronome, clamped
+       under the pivot at x148..188, stood in its last three letters. */
+    if(lab) px(lab,labAbove?Math.round(r[0]):Q.deck.x-26,
+               Math.round(labAbove?r[1]-46:r[1]+34),14,col,
+               labAbove?'center':'right','"Silkscreen"');
   };
   if(!o.forceOnly)
     arrow(rootM,tipM,H.rgba(P.gold),o.labels?'MOTION':null,true);
   arrow(rootF,tipF,H.rgba(o.sign>0?P.red:(o.sign<0?P.cyan:P.orange)),
-        o.labels?(o.sign>0?'AIR: ADDS':(o.sign<0?'AIR: REMOVES':'AIR')):null,false);
+        o.labels?(o.sign>0?'AIR ADDS':(o.sign<0?'AIR REMOVES':'AIR')):null,false);
 }
 
 /* ===== THE COLD OPEN =================================================
@@ -1114,7 +1122,7 @@ function explainer(ctx,W2,Hh,t){
       FRAME();
       phaseArrows(M,{src:'vel',sign:after(10,0)?-1:0,labels:true});
       if(after(10,10))
-        px('OUT',Q.bar.x-8,Q.barZero+12,14,H.rgba(P.cyan),'right','"Silkscreen"');
+        blockTag(Q.bar.x-30,Q.barZero+18,'OUT',14,P.cyan,P.ink);
     }
 
     /* ============ SIGN -- the same bar crosses zero and fills, and the
@@ -1125,8 +1133,9 @@ function explainer(ctx,W2,Hh,t){
       HEAD(after(12,0)?'WHAT THE TUNNELS MEASURED':'PAST A SPEED, IT FEEDS');
       FRAME();
       phaseArrows(M,{src:'vel',sign:barVal(M)>0?1:-1,labels:true});
-      px('IN',Q.bar.x-8,Q.barZero-24,14,
-         H.rgba(barVal(M)>0?P.red:H.mix(P.red,P.ink,0.52)),'right','"Silkscreen"');
+      /* ON A PLATE. The vortex train drifts right at exactly this height, so
+         a bare label has a spiral through it every shed cycle. */
+      blockTag(Q.bar.x-30,Q.barZero-18,'IN',14,P.red,P.ink);
     }
 
     /* ============ BAND -- row 14 is the one sentence in the piece with no

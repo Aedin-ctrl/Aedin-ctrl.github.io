@@ -580,7 +580,11 @@ function sensor(M,u){
 function pool(M,u,feed){
   const e=H.clamp(u);
   if(e<=0) return;
-  const b={x:LB.x+LB.w+34,y:LB.y+6,w:76,h:48};
+  /* the pool was placed off the LOOP box (x 160..236) and the sample strip
+     runs 150..246, so the two were drawn on top of each other: the arriving
+     numbers printed inside the pool and across its border. Place it off the
+     STRIP instead, which is what it is actually fed by. */
+  const b={x:ST.x+ST.w+16,y:LB.y+6,w:76,h:48};
   boxPix(b,dimc(0.46),1); boxReg(b,'poolbox');
   const lv=Math.round(b.h*H.clamp(e));
   for(let y=0;y<lv;y++){

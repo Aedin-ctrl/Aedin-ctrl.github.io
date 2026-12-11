@@ -366,7 +366,7 @@ function oval(m,o){
   o=o||{};
   const k=H.clamp(o.k||0); if(k<0.01) return;
   const O=o.at||Q.oval;
-  if(SCENE)SCENE.push({x:O.cx-O.w/2-6,y:O.cy-O.h/2-24,w:O.w+12,h:O.h+46,
+  if(SCENE)SCENE.push({x:O.cx-O.w/2-6,y:O.cy-O.h/2-24,w:O.w+12,h:O.h+64,
                        k:'ovalbox'});
   const c=o.col||P.gold;
   B.strokeStyle=H.rgba(H.mix(c,P.ink,0.18)); B.lineWidth=2;
@@ -378,7 +378,7 @@ function oval(m,o){
     const x=Math.round(O.cx-O.w/2+10+i*w), y=Math.round(O.cy-10);
     glyphAt(x,y,(i+(o.shift||0))%7,H.mix(c,P.ink,0.14));
     if(o.sounds>0.01&&H.clamp(o.sounds*n-i)>0.4)
-      px(o.lab?o.lab[i]:SIGNS[i],x+8,O.cy+14+(i%2)*17,14,
+      px(o.lab?o.lab[i]:SIGNS[i],x+8,O.cy+30+(i%2)*17,14,
          H.rgba(H.mix(P.cyan,P.ink,0.18)),'center','"Silkscreen"');
   }
   if(o.name) px(o.name,O.cx,O.cy-O.h/2-20,14,dimc(0.28),'center','"Silkscreen"');
