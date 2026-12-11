@@ -323,8 +323,13 @@ function explainer(ctx,W2,Hh,t){
       if(after(4,1)){
         const st=mp(wordAt(4,1),wordAt(4,1)+0.55*SPD);
         const w=glyph('0 J',34,'"Silkscreen"').w;
-        B.fillStyle=P.red;
-        B.fillRect(Math.round(G.x1-w/2),G.num+18,Math.round(w*st),5);
+        /* THIN, AND NOT THE NUMBER'S OWN COLOUR. At 5px in P.red over a 34px
+           red '0 J' the strike stopped reading as a strike: the glyphs filled
+           in and the pair read as a pictogram. A strike has to cross a number
+           that is still there, so it is 2px and in the bone the row labels
+           use -- the same way jam's strike works. */
+        B.fillStyle='#cdd6d0';
+        B.fillRect(Math.round(G.x1-w/2),G.num+20,Math.round(w*st),2);
       }
       typeWrap(4,PX+26,CAPY,CAPSZ,'#cdd6d0',null,'"VT323"',CAPCH);
     }

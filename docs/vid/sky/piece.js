@@ -325,7 +325,11 @@ function explainer(ctx,W2,Hh,t){
       if(GBOX)GBOX.push({x:IL,y:G.air,w:IR-IL,h:G.arc-G.air,k:'airbox'});
       B.fillStyle=H.rgba(H.mix(P.earth,P.ink,0.30)); B.fillRect(IL,G.arc,IR-IL,8);
       INCHROME=true;
-      px('AIR',IL+8,G.air+8,14,H.rgba(H.mix(P.ice,P.ink,0.35)),null,'"Silkscreen"');
+      /* RIGHT SIDE. At IL+8 the label sat exactly where the gold x40 path is
+         launched from -- (IL+6, G.air+6) -- so the line was drawn through the
+         A's apex and crossbar and it read "HIR". The right half of the slab is
+         empty for the whole beat. */
+      px('AIR',IR-8,G.air+8,14,H.rgba(H.mix(P.ice,P.ink,0.35)),'right','"Silkscreen"');
       INCHROME=false;
       linePix([[cx2,G.top],[cx2,G.arc]],P.paper,3);
       blockTag(cx2+40,G.air-22,'x1',14,P.paper,P.ink);

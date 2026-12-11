@@ -345,7 +345,11 @@ function explainer(ctx,W2,Hh,t){
       B.fillRect(R.cx-R.span,R.waf,2*R.span,20);
       B.fillStyle=H.rgba(H.mix(P.cyan,P.bone,0.42));
       B.fillRect(R.cx-R.span,R.waf-11,2*R.span,11);
-      px('RESIST',R.cx-R.span-2,R.waf-30,14,P.cyan);
+      /* UNDER THE WAFER. The light columns run from R.mask+10 down to
+         R.waf-11, so a label at R.waf-30 is inside the beam band and the S and
+         I were drawn pale-gold on gold -- it read "RE__ST". Below the slab is
+         clear for the whole beat. */
+      px('RESIST',R.cx-R.span-2,R.waf+26,14,P.cyan);
       // the flash: every opening lands at the same instant, which is the beat
       if(flash>0){
         R.gaps.forEach(gx=>{

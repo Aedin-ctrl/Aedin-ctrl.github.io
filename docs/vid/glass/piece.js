@@ -333,7 +333,11 @@ function explainer(ctx,W2,Hh,t){
       px(S.hi+' nm',S.ax+S.aw,S.ay+S.ah+10,14,'#cdd6d0','right','"Silkscreen"');
       // the edge: everything shorter than this is taken in
       const ex=at(EDGE);
-      B.fillStyle=H.rgba(H.hex(P.red),packed?0.25:1); B.fillRect(ex,S.ay-22,3,S.ah+44);
+      /* THE RULE STOPS AT THE BAR. It ran 22px past the bottom edge, and the
+         axis row sits 10px below that: at EDGE=320 the rule lands on x115..118
+         and "240 nm" runs x70..126, so the rule was drawn through the N. It
+         keeps its 22px overhang at the TOP, which is where its own callout is. */
+      B.fillStyle=H.rgba(H.hex(P.red),packed?0.25:1); B.fillRect(ex,S.ay-22,3,S.ah+22);
       px('EDGE '+EDGE,ex+8,S.ay-44,14,P.red,null,'"Silkscreen"');
       B.fillStyle=H.rgba(H.hex(P.red),0.16);
       B.fillRect(S.ax,S.ay,ex-S.ax,S.ah);
