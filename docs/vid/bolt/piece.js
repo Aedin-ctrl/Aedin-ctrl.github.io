@@ -482,7 +482,10 @@ function explainer(ctx,W2,Hh,t){
         linePix([[E[0],by-bh-34],[E[0]+Math.sin(a)*len,by-bh-34-Math.cos(a)*len]],
                 H.rgba(H.mix(P.gold,P.ink,0.18)),2);
       }
-      if(n>0) px(n+(after(14,10)?' A YEAR':''),E[0],by-bh-88,20,
+      /* ABOVE THE FAN. The strike lines run up to 42px from by-bh-34, so they
+         reach by-bh-76 and the count sat inside them -- gold on gold, the digit
+         merging with the strokes into one blob. */
+      if(n>0) px(n+(after(14,10)?' A YEAR':''),E[0],by-bh-104,20,
                  H.rgba(P.gold),'center','"Silkscreen"');
       if(after(14,11)) px('THE REASON IS STILL THERE',L.cx,by+26,14,
                           H.rgba(H.mix(P.bone,P.ink,0.22)),'center','"Silkscreen"');

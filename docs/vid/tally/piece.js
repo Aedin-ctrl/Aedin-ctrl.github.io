@@ -368,12 +368,15 @@ function vennDraw(dx,s1,s2,l1,l2,lapN,nums){
   if(s1>0){ ringPix(lx,V.cy,V.r*(0.82+0.18*s1),
                     H.rgba(H.mix(P.cyan,P.ink,(1-s1)*0.82)),3,'c1');
           if(s1>0.6){
-          px(l1,lx-14,V.cy-V.r-20,14,H.rgba(P.cyan),'center','"Silkscreen"');
+          px(l1,lx-14,V.cy-V.r-38,14,H.rgba(P.cyan),'center','"Silkscreen"');
           if(nums) px(N1+'',lx-V.r*0.55,V.cy-10,20,H.rgba(P.cyan),'center','"Silkscreen"'); } }
   if(s2>0){ ringPix(rx,V.cy,V.r*(0.82+0.18*s2),
                     H.rgba(H.mix(P.gold,P.ink,(1-s2)*0.82)),3,'c2');
           if(s2>0.6){
-          px(l2,rx+14,V.cy-V.r-20,14,H.rgba(P.gold),'center','"Silkscreen"');
+          /* ABOVE THE FISH FIELD. At -20 the two circle names sat inside the
+             drifting shoal and fish are painted ON them, not behind: at 52s
+             "CATCH TWO" read "CATC- TW-". The field stops short of -38. */
+          px(l2,rx+14,V.cy-V.r-38,14,H.rgba(P.gold),'center','"Silkscreen"');
           if(nums) px(N2+'',rx+V.r*0.55,V.cy-10,20,H.rgba(P.gold),'center','"Silkscreen"'); } }
   if(lapN!==undefined){
     /* the leader starts where the lens actually ends, so it never floats */

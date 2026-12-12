@@ -595,8 +595,11 @@ function explainer(ctx,W2,Hh,t){
                            :H.clamp((M-wordAt(4,1))/0.70),G);
       px(inStart?'NO URANIUM':'URANIUM',G.x-8,G.y+G.py*G.rows-6,14,
          H.rgba(inStart?H.mix(P.bone,P.ink,0.34):P.gold),null,'"Silkscreen"');
-      if(!inStart&&nf>0) px('LEAD',G.x+G.px*(G.cols-1)+10,G.y+G.py*G.rows-6,14,
-                            H.rgba(P.cyan),'right','"Silkscreen"');
+      /* RIGHT OF THE GRID, not over its last column. Right-aligned 10px past
+         the final column the word reached 32px BACK across the atoms, and one
+         of them butted onto the L and turned it into a t. */
+      if(!inStart&&nf>0) px('LEAD',G.x+G.px*(G.cols-1)+16,G.y+G.py*G.rows-6,14,
+                            H.rgba(P.cyan),null,'"Silkscreen"');
       /* the ratio bar, and the thing the beat is about: where it STARTED */
       const rf=inStart?0.08:0.08+0.52*H.clamp((M-wordAt(4,4))/3.0);
       hTrack(RA[0],RA[1],RA[2],RA[3],rf,P.cyan,'ratio');
@@ -681,15 +684,15 @@ function explainer(ctx,W2,Hh,t){
       rect(dcx-3,dcy-3,6,6,H.rgba(H.mix(P.bone,P.paper,0.40)));
       for(let x2=rx+6;x2<rx+rw-6;x2+=7)
         rect(x2,Math.round(dcy+Math.sin(nth)*dr*0.9),3,1,H.rgba(H.mix(P.red,P.ink,0.44)));
-      px('LEAD',rx+rw-8,Math.round(dcy+Math.sin(nth)*dr*0.9)-18,14,
-         H.rgba(P.red),'right','"Silkscreen"');
       // the slot, and the sample leaving it
       rect(rx+Math.round(rw*0.30),ry+rh-12,Math.round(rw*0.40),8,
            H.rgba(H.mix(P.bone,P.ink,0.90)));
       const sx=Math.round(H.lerp(Q.cx,rx-44,pull));
       lump(sx,ry+rh-8,Math.round(17*sc),Math.round(11*sc),909,
            H.mix(P.earth,P.bone,0.26),'chip',false);
-      if(pull>0.75) px('OUT',sx,ry+rh+16,14,
+      /* LEFT OF THE ANALYSER'S EDGE. Centred on the chip the word straddled
+         the panel's bright border stripe and the T was split down the stem. */
+      if(pull>0.75) px('OUT',sx-16,ry+rh+16,14,
                        H.rgba(H.mix(P.bone,P.ink,0.34)),'center','"Silkscreen"');
       /* WHAT IS STILL ARRIVING AT THE DETECTOR. A mass spectrometer does not
          stop counting because you took the sample out -- it goes on reading
@@ -713,6 +716,13 @@ function explainer(ctx,W2,Hh,t){
         fallStream(M,rx-Math.round(back*66),rx+rw+Math.round(back*66),
                    ry-Math.round(back*60),ry+rh+Math.round(back*60),
                    18,P.red,311,0.26);
+      /* LAST, AND ON ITS OWN GROUND. Eighteen red motes drift across this
+         whole rect, and one landing beside the L turned the word into tEAD.
+         Knocked back to the analyser's own face, so nothing shares the word. */
+      { const ly=Math.round(dcy+Math.sin(nth)*dr*0.9)-18,
+              lw=glyph('LEAD',14,'"Silkscreen"').w;
+        rect(rx+rw-12-lw,ly-3,lw+8,18,H.rgba(H.mix(P.bone,P.ink,0.72)));
+        px('LEAD',rx+rw-8,ly,14,H.rgba(P.red),'right','"Silkscreen"'); }
     }
 
     /* ============ CLEAN -- strip the room, ask again ==================== */

@@ -588,8 +588,11 @@ function explainer(ctx,W2,Hh,t){
       if(after(1,3)){
         const bx=Q.tube.x2+Q.tube.w+16, by=Q.tube.y+36;
         px('BLUE',bx,by,20,H.rgba(H.mix(P.cyan,P.ink,0.40)),null,'"Silkscreen"');
+        /* THE RULE UNDERLINES THE WORD, it does not cross it. A size-20 glyph
+           is 17 tall, so at by+11 this 3px red bar was drawn through the middle
+           of all four letters and struck them out. */
         const fw=Math.round(4*13.33);
-        rect(bx-4,by+11,fw+8,3,H.rgba(P.red));
+        rect(bx-4,by+21,fw+8,3,H.rgba(P.red));
       }
       /* the reason the right-hand tube is darker, as the two bars that say so */
       if(after(2,12)){
@@ -731,8 +734,12 @@ function explainer(ctx,W2,Hh,t){
         for(let x=S.x+4;x<S.x+S.w-4;x+=12)
           rect(x,y,7,2,H.rgba(H.mix(c,P.ink,0.30)));
       });
-      px('BLUE STOPS',S.x+6,mmY(BLUE_MM)-18,14,
-         H.rgba(H.mix(P.cyan,P.ink,0.14)),null,'"Silkscreen"');
+      /* ON A PLATE. The photon packets drift across the whole skin block and
+         they are the SAME cyan as this text, so a packet landing on a stroke
+         merges with it -- at 64s one sat across the T and "STOPS" lost it.
+         There is no position inside the block that a drifting field misses. */
+      blockTag(S.x+6+(glyph('BLUE STOPS',14,'"Silkscreen"').w+14)/2,
+               mmY(BLUE_MM)-12,'BLUE STOPS',14,P.cyan,P.ink);
       px('RED STOPS',S.x+6,mmY(DEEP_MM)-18,14,
          H.rgba(H.mix(P.red,P.ink,0.14)),null,'"Silkscreen"');
       /* THE BLUE IS STILL ARRIVING. It is not absent from this beat -- it is

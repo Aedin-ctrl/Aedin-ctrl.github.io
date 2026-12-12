@@ -270,8 +270,12 @@ function levels(x,dLift,sDrop,lab,gapLab,col,M){
   }
   px(lab,x+w/2,L.bot+16,14,H.rgba(H.mix(P.bone,P.ink,0.34)),
      'center','"Silkscreen"');
-  if(gapLab) px(gapLab,x+w-4,Math.round((dY+sY2)/2)-7,14,
-                H.rgba(col),'right','"Silkscreen"');
+  /* UNDER THE COLUMN. The jump arrow runs down the column's centre line and
+     the label was right-aligned across it at the midpoint -- the arrowhead was
+     drawn on top of the 2 of "2.3 EV" and wiped the glyph out entirely. The
+     arrow stops at dY, so the row below it is clear whatever the gap is. */
+  if(gapLab) px(gapLab,x+w/2,dY+12,14,
+                H.rgba(col),'center','"Silkscreen"');
   if(GBOX)GBOX.push({x:x,y:sY2-10,w:w,h:dY-sY2+20,k:lab+'box'});
   return {dY:dY,sY:sY2};
 }
@@ -736,7 +740,9 @@ function explainer(ctx,W2,Hh,t){
       if(after(13,2)){
         const x=nmX(NM_AG);
         for(let y=S.y-16;y<S.y+S.h+16;y+=8) rect(x,y,2,5,H.rgba(P.paper));
-        px(EV_AG+' EV',x+6,S.y-34,14,H.rgba(P.cyan),null,'"Silkscreen"');
+        /* CLEAR OF THE PHOTON FIELD, which drifts through the row above the
+           spectrum: a violet packet sat on the V and a magenta one on the 5. */
+        px(EV_AG+' EV',x+6,S.y-66,14,H.rgba(P.cyan),null,'"Silkscreen"');
         px('ULTRAVIOLET',x+6,S.y-52,14,H.rgba(H.mix(P.bone,P.ink,0.40)),
            null,'"Silkscreen"');
       }

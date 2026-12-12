@@ -656,7 +656,12 @@ function explainer(ctx,W2,Hh,t){
         rect(x-30,y-2,60,5,H.rgba(P.cyan));
         disc(x,y,6,H.rgba(P.cyan));
         rect(x-26,ym-1,52,3,H.rgba(H.mix(P.cyan,P.paper,0.34)));
-        px('CHIPMUNK '+CHIP_MPA,x+10,ym+12,14,H.rgba(P.cyan),null,'"Silkscreen"');
+        /* BELOW THE WHOLE BAND, and left of the 20 KG rule. The stride marker
+           travels the full ylo..yhi range, so every row inside the band is
+           crossed at some point in the cycle -- at 31.8s the bar had merged
+           with the C and the word read "HIPMUNK". x+10 also ran the label
+           through the dashed 20 KG rule at the 5. */
+        px('CHIPMUNK '+CHIP_MPA,x-30,ylo+10,14,H.rgba(P.cyan),null,'"Silkscreen"');
       }
       if(after(3,9)){
         const y=sY(BREAK_MPA);

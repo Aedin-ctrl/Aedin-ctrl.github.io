@@ -136,8 +136,10 @@ const ACTS=(()=>{
   // ladder rather than on it: a registered THING may not be sat on
   drag(W(4,2), W(4,2)+1.10*SPD, [J.lx-34, J.ly-24], [J.lx-34, J.ly-J.step*2-10],
        [IR-26, MIDY+176]);
-  // WIDE -- tap beside the cut line
-  tap (W(7,1), [S.ax+40, S.ay-42], [PX+40, MIDY+180]);
+  // WIDE -- tap beside the cut line. The rest used to sit BELOW the axis, so
+  // the travel to the target crossed the "240 nm" label and the arrow was
+  // drawn over its 2. Resting above it keeps the whole path clear of that row.
+  tap (W(7,1), [S.ax+40, S.ay-42], [PX+40, MIDY-150]);
   // UV -- tap on the blocked side, clear of the band itself
   tap (W(9,1), [S.ax+24, S.ay+S.ah+72], [IR-24, MIDY-150]);
   // METAL -- tap beside the packed rungs

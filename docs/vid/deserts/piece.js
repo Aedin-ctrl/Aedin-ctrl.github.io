@@ -609,7 +609,9 @@ function explainer(ctx,W2,Hh,t){
         const p=pts[pts.length-1];
         disc(p[0],p[1],6,H.rgba(P.red));
         if(u<0.34&&after(5,0)===false&&after(3,12))
-          px('AIR',p[0]+10,p[1]-7,14,H.rgba(P.red),null,'"Silkscreen"');
+          /* BELOW the parcel, not above it. The sinking-air triangles live in
+             the same band as p[1]-7 and one was drawn over the A. */
+          px('AIR',p[0]+10,p[1]+14,14,H.rgba(P.red),null,'"Silkscreen"');
       }
       /* at the top: the temperature, and the jet it cannot pass */
       if(after(5,9)) px(T_TOP+' C',lx(6),ly(12)-24,20,

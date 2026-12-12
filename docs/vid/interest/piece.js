@@ -324,8 +324,11 @@ function explainer(ctx,W2,Hh,t){
       typeWrap(2,IL+6,IT+26,16,H.rgba(P.paper),P.ink,'"Silkscreen"',29);
       if(after(3,0)) typeWrap(3,IL+6,IT+104,16,H.rgba(P.gold),P.ink,'"Silkscreen"',29);
       const g=after(3,0)?mp(wordAt(3,1),wordAt(3,7)):0;
-      px('LENT',120,324,14,H.rgba(P.bone),'center','"Silkscreen"');
-      px('REPAID',312,324,14,H.rgba(P.red),'center','"Silkscreen"');
+      /* BELOW THE BARS. The cursor travels the row above (x279..300), and it
+         was drawn through the R of REPAID; both bars share a baseline at 418,
+         so captioning underneath is symmetric and nothing crosses it. */
+      px('LENT',120,424,14,H.rgba(P.bone),'center','"Silkscreen"');
+      px('REPAID',312,424,14,H.rgba(P.red),'center','"Silkscreen"');
       const bh0=70, bh1=Math.round(bh0*H.lerp(1,0.5,g));
       if(GBOX)GBOX.push({x:96,y:348,w:48,h:bh0,k:'lentbar'});
       rect(96,348,48,bh0,H.rgba(H.mix(P.gold,P.ink,0.22)));

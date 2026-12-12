@@ -558,9 +558,12 @@ function explainer(ctx,W2,Hh,t){
       const S=Q.sec;
       venusSection(M);
       if(after(10,2)){
-        px(BAR_VE+' BARS',S.x+6,S.cloud+40,20,H.rgba(P.gold),
+        /* RIGHT OF THE SUNLIGHT RAYS. The rays occupy S.x+40..S.x+96 for the
+           whole beat, and at S.x+6 these two ran straight under them: the A of
+           BARS and the % of 96.5% were each cut in half. */
+        px(BAR_VE+' BARS',S.x+110,S.cloud+40,20,H.rgba(P.gold),
            null,'"Silkscreen"');
-        px(CO2_VE+'% CO2',S.x+6,S.cloud+66,20,H.rgba(P.gold),
+        px(CO2_VE+'% CO2',S.x+110,S.cloud+66,20,H.rgba(P.gold),
            null,'"Silkscreen"');
       }
       /* sunlight: most of it turned round at the cloud, the rest straight in */
@@ -589,7 +592,12 @@ function explainer(ctx,W2,Hh,t){
           if(g>0.5) arrow(x+10,S.ground-64,x+10,S.ground-18,
                           H.mix(P.red,P.ink,0.30),2);
         }
-        px('INFRARED',S.x+134,S.ground-84,14,H.rgba(P.red),
+        /* OUT OF THE BLOCK ALTOGETHER. The IR packets are the same salmon as
+           this text and they fill the whole slab, so every row inside it has a
+           packet on a glyph sooner or later -- lifting the label 14px just
+           moved it from the I to the gap between R and A, which fused them.
+           Under the ground line the background is plain. */
+        px('INFRARED',S.x+134,S.ground+16,14,H.rgba(P.red),
            null,'"Silkscreen"');
       }
       /* ABSORBED, RADIATED AGAIN, ABSORBED AGAIN -- the sentence, running,

@@ -560,7 +560,13 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.SUN.sc&&T<BEAT.END.sc){
       const gy=SK[1]+SK[3]-44;
       rect(SK[0],gy,SK[2],1,H.rgba(H.mix(P.bone,P.ink,0.62)));
-      px('HORIZON',SK[0],gy+8,14,H.rgba(H.mix(P.bone,P.ink,0.50)),null,'"Silkscreen"');
+      /* AT THE RIGHT END OF ITS OWN RULE. The 42-degree circle sinks through
+         this row across the beat and it was drawn straight through all seven
+         letters at 87s -- but the circle only ever occupies the left third of
+         the sky, so the far end of the horizon line is clear the whole time.
+         A plate reads far too heavy for a frame this empty. */
+      px('HORIZON',SK[0]+SK[2]-6,gy+34,14,
+         H.rgba(H.mix(P.bone,P.ink,0.50)),'right','"Silkscreen"');
       /* the sun rises across the sentence; the antisolar point sinks with it,
          and the 42-degree circle goes down with that */
       const g=H.ease.inOut(H.clamp((M-wordAt(16,0))/4.0));
