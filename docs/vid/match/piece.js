@@ -142,8 +142,8 @@ const VO=[
   {b:'OLD',a:59.165,z:64.62,w:["It", "lit", "on", "anything.", "It", "was", "white", "phosphorus,", "and", "the", "people", "who", "made", "it", "lost", "their", "jaws", "to", "it."],t:[59.165, 59.305, 59.525, 59.665, 60.485, 60.655, 60.915, 61.755, 62.365, 62.435, 62.495, 62.755, 62.885, 63.195, 63.515, 63.725, 63.805, 64.175, 64.365]},
   {b:'COUNT',a:66.47,z:71.736,w:["Government", "men", "walked", "the", "factories", "and", "asked", "the", "managers.", "Sixteen", "cases."],t:[66.48, 67.41, 67.71, 68.01, 68.08, 68.82, 69.065, 69.31, 69.55, 70.395, 71.24]},
   {b:'COUNT',a:72.486,z:77.046,w:["Then", "one", "man", "walked", "the", "workers'", "houses", "at", "three", "of", "those", "factories.", "Eighty", "two."],t:[72.496, 72.736, 72.926, 73.116, 73.556, 73.686, 74.186, 74.576, 74.876, 75.166, 75.276, 75.546, 76.206, 76.866]},
-  {b:'LAW',a:78.896,z:83.318,w:["The", "country", "did", "not", "ban", "them.", "It", "taxed", "them,", "two", "cents", "a", "hundred,", "and", "shut", "the", "border."],t:[78.896, 79.066, 79.476, 79.646, 79.816, 80.216, 80.436, 80.586, 80.966, 81.276, 81.886, 81.916, 81.956, 82.536, 82.846, 82.886, 82.976]},
-  {b:'LAW',a:84.068,z:89.983,w:["What", "is", "left", "is", "the", "thing", "you", "carry.", "Half", "a", "device.", "The", "other", "half", "is", "printed", "on", "the", "box."],t:[84.068, 84.388, 84.548, 85.028, 85.108, 85.268, 85.668, 85.898, 86.588, 86.968, 87.058, 87.828, 88.048, 88.408, 88.868, 89.088, 89.388, 89.538, 89.758]},
+  {b:'END',a:78.896,z:83.318,w:["The", "country", "did", "not", "ban", "them.", "It", "taxed", "them,", "two", "cents", "a", "hundred,", "and", "shut", "the", "border."],t:[78.896, 79.066, 79.476, 79.646, 79.816, 80.216, 80.436, 80.586, 80.966, 81.276, 81.886, 81.916, 81.956, 82.536, 82.846, 82.886, 82.976]},
+  {b:'END',a:84.068,z:89.983,w:["What", "is", "left", "is", "the", "thing", "you", "carry.", "Half", "a", "device.", "The", "other", "half", "is", "printed", "on", "the", "box."],t:[84.068, 84.388, 84.548, 85.028, 85.108, 85.268, 85.668, 85.898, 86.588, 86.968, 87.058, 87.828, 88.048, 88.408, 88.868, 89.088, 89.388, 89.538, 89.758]},
 ];
 // beat boundaries and the frame each scene changes on
 const BEAT={
@@ -157,7 +157,7 @@ const BEAT={
   SHARED:{sc:48.94,a:49.341,z:54.353},
   OLD:{sc:55.8,a:56.203,z:64.62},
   COUNT:{sc:66.07,a:66.47,z:77.046},
-  LAW:{sc:78.5,a:78.896,z:89.983},
+  END:{sc:78.5,a:78.896,z:89.983},
 };
 const SENT={
   HOOK:[0],
@@ -170,7 +170,7 @@ const SENT={
   SHARED:[10],
   OLD:[11,12],
   COUNT:[13,14],
-  LAW:[15,16],
+  END:[15,16],
 };
 /* ===== every number, with where it came from ========================
    HEAD: US 5,476,557 Example 2, DRY WEIGHT per cent.  The two
@@ -261,7 +261,7 @@ function stack(o){
   if(thin.length&&on>0.92){
     rect(Math.round(x),Math.round(top+h-4),STW,4,COLOF('phos',k*0.9));
     if(o.lab){
-      const s='TRACES, NOT TO SCALE';
+      const s='TOO THIN TO DRAW';
       if(o.lab==='right') px(s,x+STW+10,Math.round(top+h)-7,14,
                             H.rgba(H.mix(P.red,P.ink,0.20),k*0.9),null,'"Silkscreen"');
       else                px(s,x-10,Math.round(top+h)-7,14,
@@ -382,7 +382,7 @@ const BEATLABEL=(T)=>
   : T<BEAT.SHARED.sc  ? 'HALF A DEVICE'
   : T<BEAT.OLD.sc     ? 'ONE IS IN BOTH'
   : T<BEAT.COUNT.sc   ? 'IT USED TO BE ONE THING'
-  : T<BEAT.LAW.sc     ? 'SIXTEEN, OR EIGHTY TWO'
+  : T<BEAT.END.sc     ? 'SIXTEEN, OR EIGHTY TWO'
   :                     'TAXED, NOT BANNED';
 const WINNAME='match';
 const MUSIC=[72,[110.00,130.81,164.81,196.00,164.81,146.83,130.81,110.00]];
@@ -402,7 +402,7 @@ function SCORE_EVENTS(add,w){
   for(let i=0;i<8;i++) add(VO[13].t[4]+i*0.16,'blip',i%4);
   for(let i=0;i<10;i++) add(VO[14].t[4]+i*0.14,'blip',i%4);
   add(w(15,4),'mos');
-  add(BEAT.LAW.sc+0.3,'bass');
+  add(BEAT.END.sc+0.3,'bass');
 }
 /* ===== THE SHARED EXPLAINER SHELL, part 1 of 2 =====
    Every piece in this library opened with the same ~150 lines: the typing
@@ -541,13 +541,13 @@ function explainer(ctx,W2,Hh,t){
         const u=H.clamp(a*3-i);
         if(u<0.02) continue;
         px(NM[i],56,TR[i]+18,14,FAINT,null,'"Silkscreen"');
-        strike({k:1,y:TR[i],u:u,live:false});
-        if(u>0.96) px('NOTHING',386,TR[i]+18,14,RED,'right','"Silkscreen"');
+        strike({k:1,y:TR[i],u:u,live:false,x0:160,x1:286});
+        if(u>0.96) px('NOTHING',388,TR[i]+18,14,RED,'right','"Silkscreen"');
       }
       if(b>0.02){
         px('THE BOX',56,436,14,GOLD,null,'"Silkscreen"');
-        strike({k:1,y:418,u:b,live:true});
-        if(b>0.7) px('IT GOES',386,436,14,GOLD,'right','"Silkscreen"');
+        strike({k:1,y:418,u:b,live:true,x0:160,x1:286});
+        if(b>0.7) px('IT GOES',388,436,14,GOLD,'right','"Silkscreen"');
       }
       NOTE('THE SAME HEAD, FOUR SURFACES',560);
     }
@@ -557,8 +557,9 @@ function explainer(ctx,W2,Hh,t){
       HEAD('OPEN THE HEAD');
       const a=H.clamp(mp(VO[3].t[4],VO[3].z));
       const b=H.clamp(mp(VO[4].t[2],VO[4].z));
-      stack({k:1,x:90,rows:HEAD95,on:0.18+a*0.3+b*0.6,lab:'right'});
-      if(a>0.5) px('ROUGHLY HALF',90,196,14,CYAN,null,'"Silkscreen"');
+      stack({k:1,x:74,rows:HEAD95,on:0.18+a*0.3+b*0.6,lab:'right'});
+      if(a>0.5) px('ROUGHLY HALF',74,196,14,CYAN,null,'"Silkscreen"');
+      if(b>0.75) px('PHOSPHORUS 1.03%, ARYLAN 0.09%',56,536,14,RED,null,'"Silkscreen"');
       NOTE('US 5,476,557 EXAMPLE 2, DRY WEIGHT',560);
     }
 
@@ -566,14 +567,14 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.GAP.sc&&T<BEAT.STRIP.sc){
       HEAD('NOTHING THAT STARTS IT');
       const a=H.clamp(mp(VO[5].t[2],VO[5].z));
-      stack({k:1,x:90,rows:HEAD95,on:1,slot:a});
+      stack({k:1,x:74,rows:HEAD95,on:1,slot:a});
       px('EVERYTHING',248,250,14,CYAN,null,'"Silkscreen"');
       px('A FIRE NEEDS',248,272,14,CYAN,null,'"Silkscreen"');
       if(a>0.4){
         px('AND NOTHING',248,330,14,RED,null,'"Silkscreen"');
         px('THAT STARTS ONE',248,352,14,RED,null,'"Silkscreen"');
       }
-      if(a>0.8) px('THE SLOT IS EMPTY',90,534,14,RED,null,'"Silkscreen"');
+      if(a>0.8) px('THE SLOT IS EMPTY',74,534,14,RED,null,'"Silkscreen"');
       NOTE('THE HEAD HOLDS NO IGNITER',584);
     }
 
@@ -582,17 +583,17 @@ function explainer(ctx,W2,Hh,t){
       HEAD('NOW OPEN THE BOX');
       const a=H.clamp(mp(VO[6].t[4],VO[6].z));
       const b=H.clamp(mp(VO[7].t[2],VO[7].z));
-      const gs=stack({k:1,x:90,rows:STRIP,on:0.3+a*0.45+b*0.4,lab:'right'});
+      const gs=stack({k:1,x:74,rows:STRIP,on:0.3+a*0.45+b*0.4,lab:'right'});
       if(a>0.55){                       /* the patent gives a BAND */
         const h=STH, top=gs.top;
         const y0=top+h*(1-P_HI/100), y1=top+h*(1-P_LO/100);
-        linePix([[76,y0],[76,y1]],GOLD,2);
-        linePix([[70,y0],[82,y0]],GOLD,2);
-        linePix([[70,y1],[82,y1]],GOLD,2);
-        px('25',40,Math.round(y1)-7,14,GOLD,null,'"Silkscreen"');
-        px('50',40,Math.round(y0)-7,14,GOLD,null,'"Silkscreen"');
+        linePix([[58,y0],[58,y1]],GOLD,2);
+        linePix([[52,y0],[64,y0]],GOLD,2);
+        linePix([[52,y1],[64,y1]],GOLD,2);
+        px('25',24,Math.round(y1)-7,14,GOLD,null,'"Silkscreen"');
+        px('50',24,Math.round(y0)-7,14,GOLD,null,'"Silkscreen"');
       }
-      if(a>0.8) px('A QUARTER TO A HALF',90,196,14,GOLD,null,'"Silkscreen"');
+      if(a>0.8) px('A QUARTER TO A HALF',74,196,14,GOLD,null,'"Silkscreen"');
       NOTE('US 4,315,961, PER CENT AS MIXED, WET',560);
     }
 
@@ -600,13 +601,13 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.DEADTOO.sc&&T<BEAT.JOIN.sc){
       HEAD('THE STRIP IS DEAD TOO');
       const a=H.clamp(mp(VO[8].t[2],VO[8].z));
-      stack({k:1,x:90,rows:STRIP,on:1,slot:a});
+      stack({k:1,x:74,rows:STRIP,on:1,slot:a});
       px('AN IGNITER',248,250,14,GOLD,null,'"Silkscreen"');
       if(a>0.35){
         px('AND NO',248,330,14,RED,null,'"Silkscreen"');
         px('OXIDISER',248,352,14,RED,null,'"Silkscreen"');
       }
-      if(a>0.8) px('THE SAME SLOT, THE OTHER WAY',90,534,14,RED,null,'"Silkscreen"');
+      if(a>0.8) px('THE SAME SLOT, THE OTHER WAY',74,534,14,RED,null,'"Silkscreen"');
       NOTE('NEITHER OBJECT IS A MATCH',584);
     }
 
@@ -614,18 +615,17 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.JOIN.sc&&T<BEAT.SHARED.sc){
       HEAD('HALF A DEVICE');
       const a=H.clamp(mp(VO[9].t[2],VO[9].z));
-      px('THE HEAD',56,200,14,CYAN,null,'"Silkscreen"');
-      px('THE STRIP',236,200,14,GOLD,null,'"Silkscreen"');
-      stack({k:1,x:56, rows:HEAD95,on:1,slot:1});
-      stack({k:1,x:236,rows:STRIP, on:1,slot:1});
-      if(a>0.25){
+      px('THE HEAD',56,212,14,CYAN,null,'"Silkscreen"');
+      px('THE STRIP',236,212,14,GOLD,null,'"Silkscreen"');
+      stack({k:1,x:56, rows:HEAD95,on:1,slot:1,h:230,b:470});
+      stack({k:1,x:236,rows:STRIP, on:1,slot:1,h:230,b:470});
+      if(a>0.25){                      /* each one fills the other */
         const u=H.clamp(a*1.6-0.25);
-        const y=STB+25;
-        linePix([[196,y],[196+40*u,y]],CYAN,2);
-        linePix([[376,y+0],[376-40*u,y]],GOLD,2);
+        linePix([[126,488],[126+180*u,488]],CYAN,2);
+        linePix([[306,502],[306-180*u,502]],GOLD,2);
       }
-      if(a>0.75) px('EACH ONE FILLS THE OTHER',56,576,14,FAINT,null,'"Silkscreen"');
-      NOTE('YOU ARE CARRYING HALF OF ONE',556);
+      if(a>0.75) px('EACH ONE FILLS THE OTHER',56,532,14,FAINT,null,'"Silkscreen"');
+      NOTE('YOU ARE CARRYING HALF OF ONE',584);
     }
 
     /* ============ SHARED -- the one that does no chemistry ========= */
@@ -663,27 +663,29 @@ function explainer(ctx,W2,Hh,t){
     }
 
     /* ============ COUNT -- who you asked ========================== */
-    if(T>=BEAT.COUNT.sc&&T<BEAT.LAW.sc){
+    if(T>=BEAT.COUNT.sc&&T<BEAT.END.sc){
       HEAD('SIXTEEN, OR EIGHTY TWO');
       const a=H.clamp(mp(VO[13].t[4],VO[13].z));
       const b=H.clamp(mp(VO[14].t[4],VO[14].z));
+      px('THE SAME DISEASE, COUNTED TWICE',56,150,14,FAINT,null,'"Silkscreen"');
       cases({k:1,a:a,b:b});
+      linePix([[88,484],[348,484]],dim(0.72),1);
       if(a>0.2){
-        px(FACT_MGR+' FACTORIES',96,382,14,FAINT,null,'"Silkscreen"');
-        px('THE MANAGERS',96,398,14,FAINT,null,'"Silkscreen"');
-        px(''+CASES_MGR,96,418,32,FAINT,null,'"Silkscreen"');
+        px(FACT_MGR+' FACTORIES',96,364,14,FAINT,null,'"Silkscreen"');
+        px('THE MANAGERS',96,380,14,FAINT,null,'"Silkscreen"');
+        px(''+CASES_MGR,96,404,32,FAINT,null,'"Silkscreen"');
       }
       if(b>0.2){
-        px(FACT_HOME+' OF THOSE',256,281,14,RED,null,'"Silkscreen"');
-        px('THE HOUSES',256,297,14,RED,null,'"Silkscreen"');
-        px(''+CASES_HOME,256,317,32,RED,null,'"Silkscreen"');
+        px(FACT_HOME+' OF THOSE',256,269,14,RED,null,'"Silkscreen"');
+        px('THE HOUSES',256,285,14,RED,null,'"Silkscreen"');
+        px(''+CASES_HOME,256,309,32,RED,null,'"Silkscreen"');
       }
       if(b>0.8) px('FEWER FACTORIES. FIVE TIMES THE CASES.',56,512,14,GOLD,null,'"Silkscreen"');
       NOTE('BUREAU OF LABOR BULLETIN 86, 1910',560);
     }
 
     /* ============ LAW -- taxed, not banned ======================== */
-    if(T>=BEAT.LAW.sc){
+    if(T>=BEAT.END.sc){
       HEAD('TAXED, NOT BANNED');
       const a=H.clamp(mp(VO[15].t[3],VO[15].z));
       const b=H.clamp(mp(VO[16].t[2],VO[16].z));
@@ -692,17 +694,16 @@ function explainer(ctx,W2,Hh,t){
         px(TAX_C+' CENTS',112,222,20,GOLD,null,'"Silkscreen"');
         px('PER '+TAX_PER+' MATCHES',112,252,14,GOLD,null,'"Silkscreen"');
       }
-      if(a>0.45) px('IMPORT AND EXPORT SHUT',56,306,14,RED,null,'"Silkscreen"');
-      if(a>0.7)  px('MAKING THEM WAS NOT',56,328,14,RED,null,'"Silkscreen"');
+      if(a>0.45) px('IMPORT AND EXPORT SHUT',56,296,14,RED,null,'"Silkscreen"');
+      if(a>0.7)  px('MAKING THEM WAS NOT',56,312,14,RED,null,'"Silkscreen"');
       if(b>0.1){
-        const sm=0.62;
-        stack({k:1,x:56, rows:HEAD95,on:1,h:150,b:520,slot:1});
-        stack({k:1,x:236,rows:STRIP, on:1,h:150,b:520,slot:1});
-        px('THE HEAD',56,352,14,CYAN,null,'"Silkscreen"');
-        px('THE STRIP',236,352,14,GOLD,null,'"Silkscreen"');
+        stack({k:1,x:56, rows:HEAD95,on:1,h:146,b:498,slot:1});
+        stack({k:1,x:236,rows:STRIP, on:1,h:146,b:498,slot:1});
+        px('THE HEAD',56,332,14,CYAN,null,'"Silkscreen"');
+        px('THE STRIP',236,332,14,GOLD,null,'"Silkscreen"');
         if(b>0.5){
-          linePix([[196,562],[236,562]],dim(0.70),2);
-          px('HALF A DEVICE. THE REST IS THE BOX.',56,584,14,FAINT,null,'"Silkscreen"');
+          linePix([[196,558],[236,558]],dim(0.70),2);
+          px('HALF A DEVICE. THE REST IS THE BOX.',56,580,14,FAINT,null,'"Silkscreen"');
         }
       }
     }
