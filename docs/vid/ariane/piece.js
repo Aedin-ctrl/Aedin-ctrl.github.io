@@ -173,12 +173,12 @@ const T_LIFTOFF=T_FAULT-30;                      /* approx H0 + 6.7 */
 /* ===== the register. ONE row of sixteen cells, and a ceiling line the
    viewer watches being counted into existence. Nothing on screen is
    invented after row 3. ============================================= */
-const REG={x:48,y:252,cw:19,ch:46,n:NBITS};
+const REG={x:48,y:296,cw:19,ch:56,n:NBITS};
 const RW=REG.cw*REG.n;                           /* 304 */
 const RX1=REG.x+RW;
 /* the sixty-four-bit bar the value came out of, same cell pitch, so the
    width difference is read off the frame and never asserted */
-const WIDE={x:REG.x,y:174,cw:RW/64,ch:22,n:64};
+const WIDE={x:REG.x,y:212,cw:RW/64,ch:26,n:64};
 
 function cells(o){
   o=o||{};
@@ -215,12 +215,12 @@ function cells(o){
 function ceiling(k,lab){
   k=H.clamp(k||0); if(k<=0.01) return;
   const x=Math.round(REG.x+(REG.n-1)*REG.cw)-1;
-  rect(x,REG.y-62,2,REG.ch+74,H.rgba(H.mix(P.red,P.ink,0.22),k));
+  rect(x,REG.y-62,2,532-(REG.y-62),H.rgba(H.mix(P.red,P.ink,0.22),k));
   for(let y=REG.y-62;y<REG.y-10;y+=8)
     rect(x-4,y,3,2,H.rgba(H.mix(P.red,P.ink,0.34),k));
   if(lab) px(lab,x-6,REG.y-80,14,
      H.rgba(H.mix(P.red,P.ink,0.20),k),'right','"Silkscreen"');
-  if(GBOX)GBOX.push({x:x-5,y:REG.y-66,w:9,h:REG.ch+78,k:'ceil'});
+  if(GBOX)GBOX.push({x:x-5,y:REG.y-66,w:9,h:602-REG.y,k:'ceil'});
 }
 /* the counting-out of the sixteen, cell by cell, with the sign taken
    away at the end. This is where the ceiling comes from. */
@@ -249,15 +249,15 @@ function climb(o){
   const f4=H.clamp(o.f4||0), f5=H.clamp(o.f5||0);
   const bar=(f,y,c,lab)=>{
     if(f<=0.001) return;
-    const w=Math.round(RW*H.clamp(f));
+    const w=Math.round(RW*Math.max(0,Math.min(f,1.09))*(REG.n-1)/REG.n);
     rect(REG.x,y,w,14,c);
     linePix([[REG.x,y+16],[RX1,y+16]],H.rgba(H.mix(P.bone,P.ink,0.72)),1);
     if(lab) px(lab,REG.x,y-16,14,H.rgba(H.mix(P.bone,P.ink,0.40)),
        null,'"Silkscreen"');
     if(GBOX)GBOX.push({x:REG.x,y:y-2,w:w+2,h:18,k:'bar'+(lab||'')});
   };
-  bar(f4*R4,o.y4==null?430:o.y4,H.rgba(H.mix(P.bone,P.ink,0.46),k),o.l4);
-  bar(f5*R5,o.y5==null?480:o.y5,H.rgba(H.mix(P.cyan,P.ink,0.30),k),o.l5);
+  bar(f4*R4,o.y4==null?456:o.y4,H.rgba(H.mix(P.bone,P.ink,0.46),k),o.l4);
+  bar(f5*R5,o.y5==null?504:o.y5,H.rgba(H.mix(P.cyan,P.ink,0.30),k),o.l5);
 }
 
 /* ===== the clock, started when the climb starts, and run out at the
@@ -299,7 +299,7 @@ function unit(o){
   if(o.state) px(o.state,x+(w>>1),y+42,14,
      H.rgba(H.mix(dark>0.5?P.red:P.bone,P.ink,0.22),k),
      'center','"Silkscreen"');
-  if(GBOX)GBOX.push({x:x-2,y:y-2,w:w+4,h:h+4,k:'unit'+(o.lab||'')});
+  if(GBOX)GBOX.push({x:x-2,y:y+14,w:w+4,h:18,k:'unit'+(o.lab||'')});
 }
 
 /* ===== the message travelling out of a dead unit =================== */
@@ -334,18 +334,39 @@ function vehicle(o){
   const cx=o.cx==null?216:o.cx, cy=o.cy==null?420:o.cy;
   const ang=(o.angle||0)*Math.PI/180;
   const defl=H.clamp(o.defl||0);
+  /* the reference the angle is measured FROM, drawn before the tilt */
+  for(let y=cy-186;y<cy+96;y+=10)
+    rect(cx-1,y,2,5,H.rgba(H.mix(P.bone,P.ink,0.66),k));
   B.save(); B.translate(cx,cy); B.rotate(ang); B.translate(-cx,-cy);
-  rect(cx-16,cy-96,32,150,H.rgba(H.mix(P.bone,P.ink,0.62),k));
-  linePix([[cx-16,cy-96],[cx,cy-128],[cx+16,cy-96]],
+  rect(cx-22,cy-134,44,208,H.rgba(H.mix(P.bone,P.ink,0.62),k));
+  linePix([[cx-22,cy-134],[cx,cy-180],[cx+22,cy-134]],
           H.rgba(H.mix(P.bone,P.ink,0.40),k),1);
   /* the nozzles, driven to full deflection */
   [-1,1].forEach(s=>{
-    const nx=cx+s*22, ny=cy+54;
-    linePix([[nx,ny],[nx+s*defl*16,ny+26]],H.rgba(P.red,0.9*k),2);
-    rect(nx-4,ny-10,8,12,H.rgba(H.mix(P.bone,P.ink,0.56),k));
+    const nx=cx+s*30, ny=cy+74;
+    linePix([[nx,ny],[nx+s*defl*22,ny+34]],H.rgba(P.red,0.9*k),2);
+    rect(nx-5,ny-14,10,16,H.rgba(H.mix(P.bone,P.ink,0.56),k));
   });
   B.restore();
-  if(GBOX)GBOX.push({x:cx-60,y:cy-132,w:120,h:200,k:'veh'});
+  /* the arc between them, swept out as the nose comes round */
+  if(Math.abs(o.angle||0)>0.6){
+    const p=[]; const R=150;
+    for(let i=0;i<=24;i++){ const t2=ang*i/24;
+      p.push([cx+Math.sin(t2)*R, cy-Math.cos(t2)*R]); }
+    linePix(p,H.rgba(H.mix(P.red,P.ink,0.24),k),1);
+    if(Math.abs(o.angle)>=19.5){
+      const a2=20*Math.PI/180;
+      linePix([[cx+Math.sin(a2)*(R-9),cy-Math.cos(a2)*(R-9)],
+               [cx+Math.sin(a2)*(R+9),cy-Math.cos(a2)*(R+9)]],
+              H.rgba(H.mix(P.red,P.ink,0.14),k),2);
+      px('20 DEG',Math.round(cx+Math.sin(a2)*(R+16)),
+         Math.round(cy-Math.cos(a2)*(R+16))-6,14,
+         H.rgba(H.mix(P.red,P.ink,0.14),k),null,'"Silkscreen"');
+    }
+  }
+  /* register the hull, not the cone the tilt sweeps through: a box over
+     the whole swept area claims the arc's own label as an obstruction */
+  if(GBOX)GBOX.push({x:cx-46,y:cy-152,w:92,h:246,k:'veh'});
 }
 
 /* ===== the seven conversion sites, four fenced =================== */
@@ -353,24 +374,24 @@ const SITES=[{g:1},{g:1},{g:1},{g:1},{g:0},{g:0},{g:0}];
 function sites(o){
   o=o||{};
   const k=H.clamp(o.k||0); if(k<=0.01) return;
-  const x0=58, y=o.y==null?300:o.y, w=38, gap=12;
+  const x0=58, y=o.y==null?292:o.y, w=38, gap=12, hh=112;
   SITES.forEach((s,i)=>{
     const on=H.clamp(k*SITES.length*1.2-i*0.9); if(on<=0.01) return;
     const x=x0+i*(w+gap);
     const bare=(s.g===0);
-    rect(x,y,w,52,H.rgba(H.mix(bare?P.red:P.bone,P.ink,bare?0.60:0.72),on));
-    linePix([[x,y],[x+w,y],[x+w,y+52],[x,y+52],[x,y]],
+    rect(x,y,w,hh,H.rgba(H.mix(bare?P.red:P.bone,P.ink,bare?0.60:0.72),on));
+    linePix([[x,y],[x+w,y],[x+w,y+hh],[x,y+hh],[x,y]],
             H.rgba(H.mix(P.bone,P.ink,0.54),on),1);
     if(!bare&&o.fence){
       const f=H.clamp(o.fence*4-i*0.9);
-      if(f>0.01) for(let j=0;j<4;j++)
-        rect(x-5,y-7+j*17,w+10,3,H.rgba(H.mix(P.cyan,P.ink,0.22),f));
+      if(f>0.01) for(let j=0;j<5;j++)
+        rect(x-5,y-7+j*30,w+10,3,H.rgba(H.mix(P.cyan,P.ink,0.22),f));
     }
     if(bare&&o.mark&&i===4)
-      px('THIS ONE',x+(w>>1),y+60,14,
+      px('THIS ONE',x+(w>>1),y+hh+10,14,
          H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(o.mark)),
          'center','"Silkscreen"');
-    if(GBOX)GBOX.push({x:x-6,y:y-10,w:w+12,h:70,k:'site'+i});
+    if(GBOX)GBOX.push({x:x-6,y:y-10,w:w+12,h:hh+16,k:'site'+i});
   });
 }
 
@@ -436,7 +457,7 @@ const BOOSTS=[[1,4,1.56,0.42],[2,6,1.54,0.40],[3,4,1.52,0.38],
 const BEATLABEL=(T)=>
     T<BEAT.CEILING.sc  ? 'A SLOT SIXTEEN WIDE'
   : T<BEAT.BORROWED.sc ? 'THE CEILING IS COUNTED'
-  : T<BEAT.FASTER.sc   ? 'TEN YEARS OF NOT REACHING IT'
+  : T<BEAT.FASTER.sc   ? 'IT NEVER GOT NEAR IT'
   : T<BEAT.FAULT.sc    ? 'FIVE TIMES FASTER'
   : T<BEAT.STOP.sc     ? 'NOWHERE TO PUT IT'
   : T<BEAT.WORD.sc     ? 'REPORT, SAVE, STOP'
@@ -606,8 +627,8 @@ function explainer(ctx,W2,Hh,t){
       counter(cnt);
       if(after(2,8)){
         cells({sign:true});
-        ceiling(mp(VO[2].t[8],VO[2].z+0.4),'THE CEILING');
-        px('ONE FOR THE SIGN',RX1,REG.y-20,14,
+        ceiling(mp(VO[2].t[8],VO[2].z+0.4),null);
+        px('ONE FOR THE SIGN',320,REG.y-20,14,
            H.rgba(H.mix(P.red,P.ink,0.22),H.clamp(mp(VO[2].t[8],VO[2].z))),
            'right','"Silkscreen"');
       }
@@ -620,8 +641,8 @@ function explainer(ctx,W2,Hh,t){
       cells({sign:true,lit:Math.round(3+2.4*Math.abs(Math.sin(M*0.55)))});
       ceiling(1,'THE CEILING');
       climb({k:1,f4:(0.5+0.5*Math.sin(M*0.55-1.57)),f5:0,
-             y4:430,l4:'THE ROCKET BEFORE THIS ONE'});
-      px('IT NEVER GOT NEAR IT',REG.x,470,14,
+             y4:456,l4:'THE ROCKET BEFORE THIS ONE'});
+      px('IT NEVER GOT NEAR IT',REG.x,498,14,
          dim(0.40),null,'"Silkscreen"');
     }
 
@@ -632,10 +653,10 @@ function explainer(ctx,W2,Hh,t){
       const go=mp(VO[4].t[5],VO[5].t[8]);
       cells({sign:true,lit:Math.round(H.clamp(go)*15)});
       ceiling(1,'THE CEILING');
-      climb({k:1,f4:go*0.98,f5:go*0.98,y4:430,y5:480,
+      climb({k:1,f4:go*0.98,f5:go*0.98,y4:456,y5:504,
              l4:'BEFORE',l5:'NOW'});
       if(go>0.25)
-        px('FIVE TIMES THE RATE',RX1,470,14,
+        px('FIVE TIMES THE RATE',322,430,14,
            H.rgba(H.mix(P.cyan,P.ink,0.26),H.clamp(go*2)),
            'right','"Silkscreen"');
       clock({k:1,turn:CLK});
@@ -647,10 +668,10 @@ function explainer(ctx,W2,Hh,t){
       const ov=T>=VO[6].t[6]?mp(VO[6].t[6],VO[6].z):0;
       cells({sign:true,lit:16,over:ov});
       ceiling(1,'THE CEILING');
-      climb({k:1,f4:1,f5:1,y4:430,y5:480,l4:'BEFORE',l5:'NOW'});
+      climb({k:1,f4:1,f5:1+ov*0.08,y4:456,y5:504,l4:'BEFORE',l5:'NOW'});
       clock({k:1,turn:CLK});
       if(ov>0.2)
-        px('OPERAND ERROR',RX1,REG.y+REG.ch+28,14,
+        px('OPERAND ERROR',322,REG.y+REG.ch+28,14,
            H.rgba(H.mix(P.red,P.ink,0.18),H.clamp(ov*2)),
            'right','"Silkscreen"');
     }
@@ -676,7 +697,7 @@ function explainer(ctx,W2,Hh,t){
         unit({x:34,y:300,w:150,dark:1,lab:'THE SPARE',state:'STOPPED'});
         unit({x:248,y:300,w:150,dark:dark,lab:'THE ACTIVE UNIT',
               state:dark>0.5?'STOPPED':'HEALTHY'});
-        px('A MOMENT EARLIER',109,404,14,
+        px('A MOMENT EARLIER',116,404,14,
            H.rgba(H.mix(P.red,P.ink,0.22),two),'center','"Silkscreen"');
         px('IDENTICAL SOFTWARE',216,448,14,dim(0.36),
            'center','"Silkscreen"');
@@ -710,7 +731,7 @@ function explainer(ctx,W2,Hh,t){
       HEAD(after(11,0)?'PAST TWENTY DEGREES':'A CORRECTION FOR NOTHING');
       const d=mp(VO[10].t[4],VO[10].z);
       const a=T>=VO[11].t[0]?H.ease.inOut(mp(VO[11].t[0],VO[11].t[6])):0;
-      vehicle({k:1,cx:216,cy:400,defl:d,angle:a*22});
+      vehicle({k:1,cx:216,cy:420,defl:d,angle:a*22});
       px('FULL DEFLECTION',216,210,14,
          H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(d*2)),
          'center','"Silkscreen"');
@@ -726,13 +747,13 @@ function explainer(ctx,W2,Hh,t){
       HEAD(after(13,0)?'THREE LEFT BARE':'SEVEN COULD OVERFLOW');
       const k=mp(VO[12].t[1],VO[12].t[6]);
       const f=T>=VO[12].t[6]?mp(VO[12].t[6],VO[12].z):0;
-      sites({k:k,fence:f,y:300,
+      sites({k:k,fence:f,y:292,
              mark:T>=VO[13].t[0]?mp(VO[13].t[0],VO[13].t[3]):0});
       px('FOUR WERE GIVEN A GUARD',216,228,14,
          H.rgba(H.mix(P.cyan,P.ink,0.26),H.clamp(f*2)),
          'center','"Silkscreen"');
       if(after(13,3))
-        px('BELIEVED PHYSICALLY LIMITED',216,418,14,
+        px('BELIEVED PHYSICALLY LIMITED',216,448,14,
            H.rgba(H.mix(P.red,P.ink,0.22),H.clamp(mp(VO[13].t[3],VO[13].z))),
            'center','"Silkscreen"');
       clock({k:1,turn:CLK});
@@ -746,13 +767,13 @@ function explainer(ctx,W2,Hh,t){
       ceiling(1,'THE CEILING');
       wire({k:1,cut:true,x0:RX1-120,y0:REG.y+REG.ch+30,x1:RX1,y1:REG.y+REG.ch+30});
       px('BEFORE LAUNCH',REG.x,REG.y-20,14,dim(0.40),null,'"Silkscreen"');
-      px('NOTHING DOWNSTREAM WAS LISTENING',216,REG.y+REG.ch+52,14,
-         dim(0.38),'center','"Silkscreen"');
+      px('NOTHING DOWNSTREAM',322,REG.y+REG.ch+52,14,
+         dim(0.38),'right','"Silkscreen"');
+      px('WAS LISTENING',322,REG.y+REG.ch+70,14,
+         dim(0.38),'right','"Silkscreen"');
       if(after(15,0)){
         const a=H.clamp(mp(VO[15].t[0],VO[15].z));
-        px('A COUNTDOWN TRICK',216,440,14,dim(0.36),
-           'center','"Silkscreen"');
-        px('USED ONCE, IN NINETEEN EIGHTY NINE',216,462,14,
+        px('1989',216,448,16,
            H.rgba(H.mix(P.gold,P.ink,0.22),a),'center','"Silkscreen"');
       }
       clock({k:1,turn:CLK});
@@ -772,8 +793,9 @@ function explainer(ctx,W2,Hh,t){
          dim(0.40),null,'"Silkscreen"');
       if(GBOX)GBOX.push({x:REG.x,y:458,w:Math.max(w,2)+2,h:18,k:'left'});
       clock({k:1,turn:CLK});
-      px('IT WOULD HAVE SWITCHED ITSELF OFF',216,520,14,
-         dim(0.38),'center','"Silkscreen"');
+      px('IT WOULD HAVE SWITCHED',322,548,14,
+         dim(0.38),'right','"Silkscreen"');
+      px('ITSELF OFF',322,566,14,dim(0.38),'right','"Silkscreen"');
     }
     capStack();
     B.restore();
