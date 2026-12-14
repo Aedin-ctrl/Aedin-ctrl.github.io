@@ -181,29 +181,45 @@ const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
 /* ===== OBJECT ONE: the gut wall, seen edge-on ======================
    a lumen lane above, the wall itself, the blood below.  Enzyme
    molecules sit inside the wall and are counted.  Rows 1-5 and 13.  */
-const WX=56, WY=168, WW=320, WH=58;
-const LUM=WY-26, BLD=WY+WH+20;
+const WX=56, WY=186, WW=320, WH=84;
+const LUM=WY-30, BLD=WY+WH+24;
 /* a fixed order the molecules leave in, so the drain is not a dissolve */
 const EORD=(()=>{ let s=7, a=[];
   for(let i=0;i<ENZ;i++) a.push(i);
   for(let i=ENZ-1;i>0;i--){ s=(s*16807)%2147483647; const j=s%(i+1);
     const t=a[i]; a[i]=a[j]; a[j]=t; }
   return a; })();
-const ecell=(i)=>({x:WX+14+(i%10)*30, y:WY+10+Math.floor(i/10)*17});
+const ecell=(i)=>({x:WX+16+(i%10)*30, y:WY+14+Math.floor(i/10)*24});
 
 function wall(o){
   const k=o.k===undefined?1:o.k;
-  /* the two faces */
-  linePix([[WX,WY],[WX+WW,WY]],dim(0.56),1);
-  linePix([[WX,WY+WH],[WX+WW,WY+WH]],dim(0.56),1);
+  /* the wall body, so it reads as tissue and not as empty space */
+  rect(WX,WY,WW,WH,H.rgba(H.mix(P.ink,P.bone,0.07),k*0.9));
+  for(let y=WY+4;y<WY+WH;y+=8) linePix([[WX,y],[WX+WW,y]],dim(0.84),1);
+  linePix([[WX,WY],[WX+WW,WY]],dim(0.50),1);
+  linePix([[WX,WY+WH],[WX+WW,WY+WH]],dim(0.50),1);
   const n=o.n===undefined?ENZ:o.n;
   const live=new Set(EORD.slice(0,Math.max(0,Math.min(ENZ,Math.round(n)))));
   for(let i=0;i<ENZ;i++){
     if(!live.has(i)) continue;
     const c=ecell(i), w=(o.idle===undefined?0:Math.sin(o.idle*2.1+i*1.7))*1.5;
-    rect(c.x+w,c.y,9,9,H.rgba(H.mix(P.cyan,P.ink,0.26),k));
+    rect(c.x+w,c.y,11,11,H.rgba(H.mix(P.cyan,P.ink,0.26),k));
   }
   return live.size;
+}
+
+/* the enzyme population, counted under the wall */
+const CTX=56, CTY=352, CTW=320;
+function counter(o){
+  const k=o.k===undefined?1:o.k, n=Math.max(0,Math.round(o.n));
+  for(let i=0;i<ENZ;i++)
+    rect(CTX+i*10,CTY,7,12,i<n?H.rgba(H.mix(P.cyan,P.ink,0.26),k)
+                             :H.rgba(H.mix(P.bone,P.ink,0.82),k));
+  px('ENZYME',CTX,CTY+20,14,dim(0.58),null,'"Silkscreen"');
+  px(String(n),CTX+CTW,CTY+16,32,
+     H.rgba(n<ENZ?H.mix(P.gold,P.ink,0.16):H.mix(P.bone,P.ink,0.40),k),
+     'right','"Silkscreen"');
+  return n;
 }
 
 /* one sugar travelling the lumen.  t 0..1 across the wall.
@@ -211,7 +227,9 @@ function wall(o){
 function sugar(o){
   const k=o.k===undefined?1:o.k, t=H.clamp(o.t), cut=o.cut===undefined?-1:o.cut;
   if(cut<0||t<cut){
-    rect(WX+t*WW-7,LUM-7,14,14,H.rgba(H.mix(P.gold,P.ink,0.16),k));
+    /* o.drop: it is not caught, so at the far end it falls to the bacteria */
+    const d=(o.drop&&t>0.84)?((t-0.84)/0.16)*(BLD-LUM):0;
+    rect(WX+t*WW-7,LUM-7+d,14,14,H.rgba(H.mix(P.gold,P.ink,0.16),k));
     return;
   }
   /* split: two halves leave the wall downward and travel on */
@@ -245,7 +263,7 @@ function reader(o){
 /* ===== OBJECT TWO: one line of sequence, drawn in row 6 ===========
    positions are spread out so four letters a hundred bases apart are
    four separate marks on screen.  The scale is stated on the frame. */
-const SX=50, SW=332, SY=150;
+const SX=50, SW=332, SY=196;
 const MARKX=[70,116,162,208];          /* left to right, -14010 first */
 const LCTX=[286,382];                  /* where LCT is outlined       */
 const MCMX=[56,236];                   /* where MCM6 is outlined      */
@@ -302,23 +320,26 @@ function pops(o){
     const f=POPS[i][1], on=!only||only.indexOf(POPS[i][0])>=0;
     const kk=k*(on?1:0.18);
     if(kk<0.03) continue;
-    const h=Math.max(1,Math.round(qh(f)*g));
+    /* a lit stack at zero must still be visible: it is the whole point */
+    const flat=on&&only&&f===0;
+    const h=Math.max(flat?6:1,Math.round(qh(f)*g));
     if(f>HALF) over++;
     rect(QX+i*QP,QB-h,QW,h,
-      H.rgba(f>HALF?H.mix(P.gold,P.ink,0.16):H.mix(P.cyan,P.ink,0.26),kk));
+      H.rgba(flat?H.mix(P.red,P.ink,0.20)
+                 :f>HALF?H.mix(P.gold,P.ink,0.16):H.mix(P.cyan,P.ink,0.26),kk));
   }
   return over;
 }
 /* a callout naming one stack, drawn above it */
 function popTag(code,lab,o){
   const i=POPS.findIndex(p=>p[0]===code), k=o.k===undefined?1:o.k;
-  const x=QX+i*QP+QW/2, y=QB-qh(POPS[i][1])-10;
-  linePix([[x,y],[x,y-14]],H.rgba(H.mix(P.gold,P.ink,0.16),k),1);
-  px(lab,x,y-30,14,H.rgba(H.mix(P.gold,P.ink,0.16),k),'center','"Silkscreen"');
+  const x=QX+i*QP+QW/2, y=QB-Math.max(8,qh(POPS[i][1]))-6;
+  linePix([[x,y],[x,y-16]],H.rgba(H.mix(P.red,P.ink,0.20),k),1);
+  px(lab,x,y-32,14,H.rgba(H.mix(P.red,P.ink,0.20),k),'center','"Silkscreen"');
 }
 
 /* two stacks on one baseline, drawn large.  rows 9. */
-const PR2X=120, PR2W=56, PR2P=104, PR2B=430, PR2H=190;
+const PR2X=120, PR2W=56, PR2P=104, PR2B=404, PR2H=250;
 function pair(o){
   const k=o.k===undefined?1:o.k, g=H.clamp(o.g===undefined?1:o.g);
   linePix([[PR2X-16,PR2B],[PR2X+PR2P+PR2W+16,PR2B]],dim(0.56),1);
@@ -327,7 +348,7 @@ function pair(o){
     const f=set[i][1]/set[i][2], h=Math.round(PR2H*f*g), x=PR2X+i*PR2P;
     rect(x,PR2B-h,PR2W,Math.max(1,h),
          H.rgba(i===0?H.mix(P.gold,P.ink,0.16):H.mix(P.cyan,P.ink,0.26),k));
-    if(g>0.7){
+    if(g>0.35){
       px(set[i][1]+'/'+set[i][2],x+PR2W/2,PR2B+8,14,dim(0.46),'center','"Silkscreen"');
       px(Math.round(f*100)+'%',x+PR2W/2,PR2B-h-22,20,
          H.rgba(i===0?H.mix(P.gold,P.ink,0.16):H.mix(P.cyan,P.ink,0.26),k),
@@ -341,15 +362,17 @@ const F5X=70, F5W=40, F5P=62, F5B=430;
 function five(o){
   const k=o.k===undefined?1:o.k, done=Math.round(H.clamp(o.c)*EAS_CHR);
   linePix([[F5X-10,F5B],[F5X+4*F5P+F5W+10,F5B]],dim(0.56),1);
+  const per=done/5, h=Math.round(150*per/(EAS_CHR/5));
   for(let i=0;i<5;i++){
     const x=F5X+i*F5P;
-    rect(x,F5B-3,F5W,3,H.rgba(H.mix(P.cyan,P.ink,0.26),k));
+    /* what was READ is an empty outline; the only SOLID thing is the
+       stack itself, and it stays flat on the floor */
+    if(h>2) linePix([[x+2,F5B-2],[x+2,F5B-h],[x+F5W-2,F5B-h],[x+F5W-2,F5B-2]],
+                    dim(0.74),1);
+    rect(x,F5B-6,F5W,6,H.rgba(H.mix(P.cyan,P.ink,0.26),k));
     px(EAS5[i],x+F5W/2,F5B+8,14,dim(0.46),'center','"Silkscreen"');
-    /* the chromosomes counted into this group, stacked as faint ticks */
-    const per=Math.round(done/5);
-    for(let j=0;j<Math.min(28,Math.floor(per/8));j++)
-      rect(x+2,F5B-10-j*4,F5W-4,2,dim(0.74));
   }
+  if(h>20) px('READ, AND EMPTY',F5X+2,F5B-h-20,14,dim(0.66),null,'"Silkscreen"');
   return done;
 }
 
@@ -373,14 +396,14 @@ function crowd(o){
 }
 
 /* two unmarked glasses, and the two severity bars they drive */
-const GBX=96, GBW=72, GBP=130, GBB=524, GBH=96;
+const GBX=96, GBW=72, GBP=130, GBB=524, GBH=130;
 function glasses(o){
   const k=o.k===undefined?1:o.k, g=H.clamp(o.g===undefined?0:o.g);
   for(let i=0;i<2;i++){
-    const x=GBX+i*GBP;
-    linePix([[x,GBB-GBH-34],[x,GBB-GBH-6],[x+GBW,GBB-GBH-6],[x+GBW,GBB-GBH-34]],
-            dim(0.56),1);
-    /* both bars rise together and stop level: one height, used twice */
+    const x=GBX+i*GBP, c=x+GBW/2;
+    /* two unmarked tumblers, identical on purpose: this was blinded */
+    linePix([[c-17,330],[c-13,380],[c+13,380],[c+17,330]],dim(0.50),1);
+    rect(c-12,344,24,34,H.rgba(H.mix(P.bone,P.ink,0.72),k));
     const h=Math.round(GBH*g);
     if(h>0) rect(x,GBB-h,GBW,h,H.rgba(H.mix(P.cyan,P.ink,0.26),k));
   }
@@ -602,16 +625,19 @@ function explainer(ctx,W2,Hh,t){
       HEAD('BORN MAKING IT');
       const a=H.clamp(mp(VO[1].t[2],VO[1].z+0.2));      /* the journey  */
       const b=H.clamp(mp(VO[2].t[2],VO[2].z));          /* the drain    */
-      const n=Math.round(ENZ-(ENZ-4)*b);
+      const n=ENZ-(ENZ-4)*b;
       wall({k:1,n:n,idle:M});
-      if(a>0.01&&b<0.05) sugar({k:1,t:a,cut:0.46});
-      px('MILK SUGAR',WX,LUM-30,14,GOLD,null,'"Silkscreen"');
-      px('ENZYME  '+n,WX,WY+WH+44,14,b>0.05?GOLD:FAINT,null,'"Silkscreen"');
-      if(a>0.72&&b<0.05) px('TWO SMALLER PIECES',WX+180,BLD+4,14,GOLD,null,'"Silkscreen"');
-      if(b>0.35){ CARD(56,470,276,52);
-        px('AFTER WEANING IT IS SWITCHED OFF',66,476,14,MID,null,'"Silkscreen"');
-        px('IN ALMOST EVERY MAMMAL',66,498,14,CYAN,null,'"Silkscreen"'); }
-      NOTE('ONE ENZYME, CUTTING ONE SUGAR IN HALF',560);
+      counter({k:1,n:n});
+      if(a>0.01&&b<0.05){
+        sugar({k:1,t:a,cut:0.46});
+        px('MILK SUGAR',WX,LUM-26,14,GOLD,null,'"Silkscreen"');
+        if(a>0.72) px('TWO SMALLER PIECES',WX+WW,BLD+4,14,GOLD,'right','"Silkscreen"');
+      }
+      if(b>0.05) px('THEY LEAVE ONE AT A TIME',WX,LUM-26,14,GOLD,null,'"Silkscreen"');
+      if(b>0.35){ CARD(56,420,276,52);
+        px('AFTER WEANING IT IS SWITCHED OFF',66,426,14,MID,null,'"Silkscreen"');
+        px('IN ALMOST EVERY MAMMAL',66,448,14,CYAN,null,'"Silkscreen"'); }
+      NOTE('ONE ENZYME, ONE SUGAR, CUT IN HALF',560);
     }
 
     /* ============ GAS -- it goes past, and the breath counts it ===== */
@@ -620,10 +646,10 @@ function explainer(ctx,W2,Hh,t){
       const a=H.clamp(mp(VO[3].t[2],VO[3].z));          /* uncaught run */
       const b=H.clamp(mp(VO[4].t[1],VO[4].z));          /* the reader   */
       wall({k:1,n:4,idle:M});
-      if(a>0.01) sugar({k:1,t:a,cut:-1});
+      if(a>0.01) sugar({k:1,t:a,cut:-1,drop:true});
       bugs({k:1,lit:a>0.85});
-      px('ENZYME  4',WX,WY+WH+44,14,FAINT,null,'"Silkscreen"');
-      if(a>0.85) px('THE BACTERIA EAT IT',WX+WW-16,BLD+30,14,RED,'right','"Silkscreen"');
+      counter({k:1,n:4});
+      if(a>0.85) px('THE BACTERIA EAT IT',WX,WY+WH+6,14,RED,null,'"Silkscreen"');
       if(b>0.05){
         /* gas rising out of the bacteria and leaving through a breath */
         for(let i=0;i<6;i++){
@@ -645,6 +671,12 @@ function explainer(ctx,W2,Hh,t){
       if(b>0.02) strandMarks({k:1,at:[0,0,b*1.6,0]});
       if(a>0.6){
         const over=pops({k:1,grow:b,rule:b>0.5});
+        /* the letter, joined to the three groups it is the majority in */
+        if(b>0.55) for(let i=0;i<3;i++){
+          const x=QX+i*QP+QW/2, kk=H.clamp(b*2-1.1-i*0.12);
+          if(kk>0.02) linePix([[MARKX[EUR_MARK],SY+16],[x,QB-qh(POPS[i][1])-8]],
+                              H.rgba(H.mix(P.gold,P.ink,0.16),kk*0.6),1);
+        }
         px(CHROMS+' CHROMOSOMES',QX,QB+18,14,FAINT,null,'"Silkscreen"');
         if(b>0.9) px('ABOVE HALF IN '+over+' OF '+NPOP,QX,QB+44,20,GOLD,null,'"Silkscreen"');
       }
@@ -680,19 +712,33 @@ function explainer(ctx,W2,Hh,t){
       strandLine({k:1,draw:1});
       strandMarks({k:1,at:[0,0,1,0]});
       if(a>0.02) geneBox(LCTX,GENE,{k:1,g:a});
-      if(a>0.9&&b<0.05) px('THE MARK IS OUTSIDE IT',SX,SY+44,14,GOLD,null,'"Silkscreen"');
+      if(a>0.9&&b<0.05) px('THE MARK IS OUTSIDE IT',SX,SY+46,14,GOLD,null,'"Silkscreen"');
       if(b>0.02){
         /* the strand travelled, letters counting past */
         const x0=MARKX[EUR_MARK], x1=LCTX[0], xx=x0+(x1-x0)*b;
-        linePix([[x0,SY+28],[xx,SY+28]],GOLD,1);
+        linePix([[x0,SY+46],[xx,SY+46]],GOLD,1);
         px(Math.round(UPSTREAM*b).toLocaleString('en-US')+' LETTERS',
-           SX,SY+56,20,GOLD,null,'"Silkscreen"');
+           SX,SY+62,20,GOLD,null,'"Silkscreen"');
         geneBox(MCMX,NEIGHBOUR,{k:1,g:H.clamp(b*1.4)});
-        if(b>0.85){ CARD(56,470,276,52);
-          px('IT IS INSIDE THE NEXT GENE ALONG',66,476,14,MID,null,'"Silkscreen"');
-          px('A CONTROL REGION, NOT THE ENZYME',66,498,14,CYAN,null,'"Silkscreen"'); }
+        if(b>0.85){ CARD(56,316,276,52);
+          px('IT IS INSIDE THE NEXT GENE ALONG',66,322,14,MID,null,'"Silkscreen"');
+          px('A CONTROL REGION, NOT THE ENZYME',66,344,14,CYAN,null,'"Silkscreen"'); }
       }
-      NOTE('POSITIONS SPREAD OUT TO BE SEEN',560);
+      /* the same line again, this time to scale: the four letters are one
+         tick and the gene is 14,010 away, which is why the top is spread */
+      if(b>0.9){
+        const Y2=450, X2=50, W2=332;
+        linePix([[X2,Y2],[X2+W2,Y2]],dim(0.50),1);
+        rect(X2-2,Y2-9,5,11,GOLD);
+        linePix([[X2+W2-56,Y2-10],[X2+W2,Y2-10],[X2+W2,Y2+10],[X2+W2-56,Y2+10]],
+                H.rgba(H.mix(P.bone,P.ink,0.46)),1);
+        px(GENE,X2+W2-28,Y2+16,14,dim(0.52),'center','"Silkscreen"');
+        px('ALL FOUR LETTERS',X2,Y2-34,14,GOLD,null,'"Silkscreen"');
+        linePix([[X2+16,Y2+24],[X2+W2-60,Y2+24]],dim(0.62),1);
+        px(UPSTREAM.toLocaleString('en-US')+' LETTERS, TO SCALE',
+           X2,Y2+34,14,MID,null,'"Silkscreen"');
+      }
+      NOTE('THE TOP LINE IS SPREAD OUT TO BE SEEN',560);
     }
 
     /* ============ ONLY -- Europe only, and the reader disagrees ===== */
@@ -730,12 +776,12 @@ function explainer(ctx,W2,Hh,t){
                   H.rgba(i===EUR_MARK?H.mix(P.gold,P.ink,0.16)
                                      :H.mix(P.cyan,P.ink,0.26),k2),1);
         }
-        if(b>0.6) px('FOUR BACKGROUNDS, NONE SHARED',SX,SY+174,14,MID,null,'"Silkscreen"');
+        if(b>0.6) px('FOUR BACKGROUNDS, NONE SHARED',SX,SY+170,14,MID,null,'"Silkscreen"');
       }
-      if(a>0.3) px('LETTERS ON THE LINE  '+n,SX,SY+54,20,GOLD,null,'"Silkscreen"');
-      if(b>0.8){ CARD(56,420,276,52);
-        px('EACH AFTER CATTLE ARRIVED THERE',66,426,14,MID,null,'"Silkscreen"');
-        px('NO DATE IS CLAIMED',66,448,14,CYAN,null,'"Silkscreen"'); }
+      if(a>0.3) px('LETTERS ON THE LINE  '+n,SX,SY+196,20,GOLD,null,'"Silkscreen"');
+      if(b>0.8){ CARD(56,444,276,52);
+        px('EACH AFTER CATTLE ARRIVED THERE',66,450,14,MID,null,'"Silkscreen"');
+        px('NO DATE IS CLAIMED',66,472,14,CYAN,null,'"Silkscreen"'); }
       NOTE('ONE IN EUROPE, THREE IN EAST AFRICA',560);
     }
 
@@ -756,9 +802,27 @@ function explainer(ctx,W2,Hh,t){
         px('MILK',GBX+GBW/2,GBB+10,14,MID,'center','"Silkscreen"');
         px('NO LACTOSE',GBX+GBP+GBW/2,GBB+10,14,MID,'center','"Silkscreen"');
         px('SYMPTOM SEVERITY, BLINDED',GBX-12,GBB+34,14,CYAN,null,'"Silkscreen"');
-        if(c>0.85) px('THE SAME',372,GBB-GBH-2,20,GOLD,'right','"Silkscreen"');
+        if(c>0.55) px('THE SAME',372,GBB-GBH-2,20,GOLD,'right','"Silkscreen"');
       }
       NOTE(DOSE_ML+' ML A DAY, A WEEK EACH WAY',582);
+    }
+
+    /* ============ END -- the line, the stacks, and a label moved ==== */
+    if(T>=BEAT.END.sc){
+      strandLine({k:1,draw:1});
+      strandMarks({k:1,at:[1,1,1,1]});
+      pops({k:1,grow:1});
+      /* the plate leaves the short stack and lands on the tall one */
+      const mv=H.clamp(mp(BEAT.END.sc+1.6,BEAT.END.sc+3.4));
+      const xa=QX+4*QP, xb=QX+0*QP;
+      const x=xa+(xb-xa)*mv, y=QB-qh(POPS[4][1])-26-(qh(POPS[0][1])-qh(POPS[4][1]))*mv;
+      px('INTOLERANT',x,y,14,H.rgba(H.mix(P.red,P.ink,0.20)),null,'"Silkscreen"');
+      CARD(56,452,276,114);
+      const BL=['THE QUIET ENZYME IS ORDINARY','FOUR LETTERS HOLD IT OPEN',
+                'NONE OF THEM IS IN THAT GENE'];
+      BL.forEach((s,i)=>{ const kk=H.clamp(mp(BEAT.END.sc+0.5+i*0.9,BEAT.END.sc+1.1+i*0.9));
+        if(kk>0.02) px('· '+s,66,462+i*32,14,H.rgba(H.mix(P.bone,P.ink,0.36),kk),null,'"Silkscreen"'); });
+      NOTE(PEOPLE+' PEOPLE, AND THIRTY MORE',582);
     }
     capStack();
     B.restore();
