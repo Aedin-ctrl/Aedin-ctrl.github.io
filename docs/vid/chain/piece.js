@@ -107,7 +107,7 @@
         1994, after Copenhagen.
      6. NOT "measured" about any flame temperature here.
    ===================================================================== */
-const PIECE={ no:85, slug:'chain', tags:['CHEMISTRY','SAFETY'],
+const PIECE={ no:85, slug:'chain', tags:['CHEMISTRY','TECH'],
   strand:'MECHANISM',
   verbatim:[0],
   myth:"not the triangle",
@@ -204,14 +204,15 @@ const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
 const BUX=216, BUY=512;
 function burner(o){
   const k=o.k===undefined?1:o.k, f=H.clamp(o.flame===undefined?1:o.flame);
-  rect(BUX-28,BUY,56,26,H.rgba(H.mix(P.bone,P.ink,0.62),k));
-  rect(BUX-24,BUY+4,48,18,H.rgba(H.mix(P.ink,P.bone,0.08),k));
-  rect(BUX-6,BUY+26,12,22,H.rgba(H.mix(P.bone,P.ink,0.62),k));
+  const BY=BUY+(o.dy||0);
+  rect(BUX-28,BY,56,26,H.rgba(H.mix(P.bone,P.ink,0.62),k));
+  rect(BUX-24,BY+4,48,18,H.rgba(H.mix(P.ink,P.bone,0.08),k));
+  rect(BUX-6,BY+26,12,22,H.rgba(H.mix(P.bone,P.ink,0.62),k));
   if(f<=0.01) return;
   const Hh=Math.round(96*f);
   for(let i=0;i<Hh;i+=2){
     const u=i/Hh, w=Math.round(18*(1-u*u));
-    rect(BUX-w,BUY-i-2,w*2,2,H.rgba(H.mix(P.gold,P.ink,0.14+0.30*u),k*(0.9-0.3*u)));
+    rect(BUX-w,BY-i-2,w*2,2,H.rgba(H.mix(P.gold,P.ink,0.14+0.30*u),k*(0.9-0.3*u)));
   }
 }
 
@@ -507,16 +508,16 @@ function explainer(ctx,W2,Hh,t){
       const pull=H.clamp(mp(VO[1].t[8],VO[1].z));
       const back=H.clamp(mp(VO[2].t[0],VO[2].t[8]));
       const out=pull*(1-back);
-      burner({k:1,flame:1-0.9*out});
+      burner({k:1,flame:1-0.9*out,dy:-110});
       for(let i=0;i<3;i++){
         const bx=84+i*94, k2=H.clamp(mp(VO[1].t[3]+i*0.40,VO[1].t[3]+i*0.40+0.6));
-        const dy=(i===1?Math.round(out*70):0);
-        CARD(bx,560+dy,80,30);
-        px(LBL[i],bx+40,566+dy,14,H.rgba(H.mix(P.bone,P.ink,0.36),k2),'center','"Silkscreen"');
+        const dy=(i===1?Math.round(out*96):0);
+        CARD(bx,452+dy,80,30);
+        px(LBL[i],bx+40,458+dy,14,H.rgba(H.mix(P.bone,P.ink,0.36),k2*(1-0.75*out)),'center','"Silkscreen"');
       }
-      if(back>0.3){ CARD(232,430,150,52);
-        px('TAKE NONE OF IT',242,436,14,MID,null,'"Silkscreen"');
-        px('AND IT STILL STOPS',242,458,14,CYAN,null,'"Silkscreen"'); }
+      if(back>0.3){ CARD(222,286,184,52);
+        px('TAKE NONE OF IT',232,292,14,MID,null,'"Silkscreen"');
+        px('AND IT STILL STOPS',232,314,14,CYAN,null,'"Silkscreen"'); }
       NOTE('THE THREE ARE NOT WRONG',582);
     }
 
@@ -524,12 +525,12 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.BRANCH.sc&&T<BEAT.RACE.sc){
       HEAD('A CROWD, NOT A SUBSTANCE');
       const a=H.clamp(mp(VO[3].t[5],VO[3].z));
-      burner({k:1-0.75*a,flame:1-0.75*a});
+      burner({k:1-0.75*a,flame:1-0.75*a,dy:-110});
       /* the flame comes apart into the tokens it was made of */
       for(let i=0;i<24;i++){
         const u=i/24, ang=u*Math.PI*2*3.1;
         const x=H.lerp(216+Math.cos(ang)*12,76+(i%8)*20,a);
-        const y=H.lerp(470-(i%12)*7,330+Math.floor(i/8)*22,a);
+        const y=H.lerp(360-(i%12)*7,330+Math.floor(i/8)*22,a);
         token(x,y,H.mix(P.cyan,P.ink,0.26),1);
       }
       const b=H.clamp(mp(VO[4].t[0],VO[4].z));
@@ -553,7 +554,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.RACE.sc&&T<BEAT.SCAVENGE.sc){
       HEAD('TWO COUNTS, ONE RACE');
       const g=H.clamp(mp(VO[5].t[0],VO[5].z));
-      const d=H.clamp(mp(VO[6].t[0],VO[6].z));
+      const d=H.clamp(mp(VO[6].t[0],VO[6].z))*0.6;
       const made=tree({k:1,gens:g});
       const gone=d>0.02?dying({k:1,prog:d}):0;
       px('BRANCHING',LCX,112,14,CYAN,'center','"Silkscreen"');
@@ -570,10 +571,11 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.SCAVENGE.sc&&T<BEAT.MEASURE.sc){
       HEAD('SPEED UP THE OTHER SIDE');
       const b=H.clamp(mp(VO[8].t[0],VO[8].z));
-      tree({k:0.55,gens:1});
-      const gone=dying({k:1,prog:0.45,boost:b});
+      const made=tree({k:0.55,gens:1});
+      const gone=dying({k:1,prog:0.6,boost:b});
       px('BRANCHING',LCX,112,14,H.rgba(H.mix(P.cyan,P.ink,0.28),0.6),'center','"Silkscreen"');
       px('PAIRING OFF',RCX,112,14,RED,'center','"Silkscreen"');
+      px(String(made),LCX,372,14,H.rgba(H.mix(P.gold,P.ink,0.16),0.55),'center','"Silkscreen"');
       px(String(gone),RCX,372,14,GOLD,'center','"Silkscreen"');
       cycle(RCX,432,52,(M-BEAT.SCAVENGE.sc)*0.55,1);
       CARD(48,406,172,74);
@@ -606,37 +608,42 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.HEAT.sc&&T<BEAT.ROOM.sc){
       HEAD('IT IS NOT A SPONGE');
       const a=H.clamp(mp(VO[11].t[2],VO[11].z));
-      /* the two heat capacities, on one axis from zero */
-      const HX=70, HW=52, HB=300, SC=5.2;
+      const c=H.clamp(mp(VO[12].t[2],VO[12].z));
+      const HB=300;
+      /* two separate charts, each from zero, split by a rule */
+      linePix([[216,96],[216,344]],dim(0.72),1);
+      px('HEAT HELD',127,104,14,FAINT,'center','"Silkscreen"');
+      const HX=58, HW=52;
       for(let i=0;i<2;i++){
         const v=i?CP_N2:CP_BR, x=HX+i*86;
-        const h=Math.round(v*SC*a);
+        const h=Math.round(v*5.2*a);
         rect(x,HB-h,HW,h,H.rgba(H.mix(i?P.red:P.cyan,P.ink,i?0.20:0.26),1));
         px(v.toFixed(2),x+HW/2,HB+8,14,GOLD,'center','"Silkscreen"');
       }
-      px('HEAT HELD, J/MOL K',70,HB+30,14,FAINT,null,'"Silkscreen"');
-      /* the two flame temperatures, on one axis from zero */
-      const TX=246, TW=52, TB=300, TS=0.072;
-      const c=H.clamp(mp(VO[12].t[2],VO[12].z));
+      px('J/MOL K',127,330,14,FAINT,'center','"Silkscreen"');
       if(c>0.02){
+        px('FLAME',300,104,14,FAINT,'center','"Silkscreen"');
+        const TX=240, TW=52, TS=0.072;
+        let tops=[];
         for(let i=0;i<2;i++){
           const v=i?TF_N2:TF_BR, x=TX+i*68;
           const h=Math.round(v*TS*c);
-          rect(x,TB-h,TW,h,H.rgba(H.mix(i?P.red:P.gold,P.ink,i?0.20:0.16),1));
-          px(String(v),x+TW/2,TB+8,14,GOLD,'center','"Silkscreen"');
+          tops.push(HB-h);
+          rect(x,HB-h,TW,h,H.rgba(H.mix(i?P.red:P.gold,P.ink,i?0.20:0.16),1));
+          px(String(v),x+TW/2,HB+8,14,GOLD,'center','"Silkscreen"');
         }
-        px('FLAME, K',246,TB+30,14,FAINT,null,'"Silkscreen"');
+        px('KELVIN',300,330,14,FAINT,'center','"Silkscreen"');
         if(c>0.5){
-          const y1=TB-Math.round(TF_BR*TS), y2=TB-Math.round(TF_N2*TS);
-          linePix([[TX+TW+6,y1],[TX+TW+12,y1],[TX+TW+12,y2],[TX+TW+6,y2]],GOLD,1);
-          px('+'+DTF,TX+TW+16,(y1+y2)/2-6,14,GOLD,null,'"Silkscreen"');
+          linePix([[TX+TW+4,tops[0]],[TX+TW+10,tops[0]],
+                   [TX+TW+10,tops[1]],[TX+TW+4,tops[1]]],GOLD,1);
+          px('+'+DTF,TX+TW+14,tops[1]-20,14,GOLD,null,'"Silkscreen"');
         }
       }
       if(c>0.55){ CARD(60,430,296,52);
         px('SAME HEAT HELD',70,436,14,MID,null,'"Silkscreen"');
         px('AND THE KILLED FLAME IS HOTTER',70,458,14,CYAN,null,'"Silkscreen"'); }
       NOTE('FLAME FIGURES ARE CALCULATED',560);
-      NOTE('BOTH AXES START AT ZERO',582);
+      NOTE('BOTH CHARTS START AT ZERO',582);
     }
 
     /* ============ ROOM -- the air is still in the room =============== */
@@ -652,7 +659,7 @@ function explainer(ctx,W2,Hh,t){
         const half=!gone&&idx<eaten+1&&eaten%1>0.05&&idx===Math.floor(eaten);
         if(gone) continue;
         rect(GX2+c2*GP,GY2+r*GP,half?5:11,11,
-             H.rgba(H.mix(P.cyan,P.ink,0.26),1));
+             H.rgba(idx<21?H.mix(P.gold,P.ink,0.16):H.mix(P.cyan,P.ink,0.26),1));
       }
       px('ONE HUNDRED PARTS OF AIR',112,GY2+190,14,FAINT,null,'"Silkscreen"');
       px('ABOUT 21 ARE OXYGEN',112,GY2+212,14,FAINT,null,'"Silkscreen"');
@@ -672,7 +679,7 @@ function explainer(ctx,W2,Hh,t){
       rect(70,SY2,276,4,H.rgba(H.mix(P.bone,P.ink,0.62),1));
       const a=H.clamp(mp(VO[15].t[2],VO[15].z));
       const lift=H.ease.inOut(a);
-      cylinder(96,SY2-Math.round(lift*150),XA_BR,1-0.8*lift,H.mix(P.cyan,P.ink,0.26));
+      cylinder(96,SY2-Math.round(lift*150),XA_BR,H.clamp(1-lift*1.5),H.mix(P.cyan,P.ink,0.26));
       cylinder(246,SY2,XA_N2,1,H.mix(P.red,P.ink,0.20));
       px('NITROGEN',268,SY2+12,14,RED,'center','"Silkscreen"');
       if(a>0.5) px('GONE',118,SY2+12,14,FAINT,'center','"Silkscreen"');
@@ -684,7 +691,7 @@ function explainer(ctx,W2,Hh,t){
         px('ONE ATOM TAKES',224,426,14,MID,null,'"Silkscreen"');
         px('MANY THOUSANDS',224,448,14,CYAN,null,'"Silkscreen"');
       }
-      NOTE('SPECIES UNNAMED: A RHYME, NOT A DIAGRAM',582);
+      NOTE('SPECIES UNNAMED: A RHYME',582);
     }
 
     /* ============ END ================================================ */
