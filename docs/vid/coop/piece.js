@@ -174,8 +174,8 @@ const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
    a wins column on the left, the row of ten pairings in the middle,
    a totals column on the right.  The piece is which margin you read. */
 const ROWY0=116, ROWH=22;
-const NAMEX=46, CELLX=152, CELLW=10, CELLP=12, TOTR=352, WINR=390;
-const BARX=286, BARW=62;
+const NAMEX=46, CELLX=152, CELLW=10, CELLP=12, TOTR=374, WINR=408;
+const BARX=280, BARW=40;
 const ry=(i)=>ROWY0+i*ROWH;
 
 function tableHead(o){
@@ -236,7 +236,7 @@ function payoff(o){
 
 /* one row set against the rows facing it: ten margins about zero */
 function margins(o){
-  const k=o.k===undefined?1:o.k, X=58, Y=o.y||300, W=300, SC=9;
+  const k=o.k===undefined?1:o.k, X=58, Y=o.y||300, W=300, SC=8;
   linePix([[X,Y],[X+W,Y]],dim(0.62),1);
   const n=Math.round(H.clamp(o.show===undefined?1:o.show)*o.rows.length);
   for(let i=0;i<n;i++){
@@ -280,7 +280,7 @@ function COLDOPEN(UU,gag){
   const X=120, Y=352, RH=22;
   for(let i=0;i<5;i++){
     const y=Y+i*RH, top=(i===0), bot=(i===4);
-    rect(X,y,120,12,H.rgba(H.mix(P.bone,P.ink,top?0.30:0.70),k));
+    rect(X,y,[120,114,110,96,82][i],12,H.rgba(H.mix(P.bone,P.ink,top?0.30:0.70),k));
     if(g>0.15){
       const w=(i===0||i===1)?'0':(i===4?'10':String(4-i));
       px(w,X+150,y-1,14,H.rgba(bot?H.mix(P.red,P.ink,0.20):H.mix(P.bone,P.ink,0.46),
@@ -486,7 +486,7 @@ function explainer(ctx,W2,Hh,t){
       const a=H.clamp(mp(VO[1].t[4],VO[1].z));
       const b=H.clamp(mp(VO[2].t[1],VO[2].z));
       payoff({k:a,show:b});
-      px('YOU',46,170,14,CYAN,null,'"Silkscreen"');
+      px('YOU',46,120,14,CYAN,null,'"Silkscreen"');
       px('THEM',236,96,14,RED,null,'"Silkscreen"');
       if(b>0.5){ CARD(56,340,276,74);
         px('BOTH COOPERATE: THREE EACH',66,346,14,MID,null,'"Silkscreen"');
@@ -523,7 +523,7 @@ function explainer(ctx,W2,Hh,t){
       const b=H.clamp(mp(VO[6].t[2],VO[6].z));
       if(b>0.02){
         const n=margins({k:1,y:510,rows:TFTROW,show:b});
-        px('ITS TEN PAIRINGS',58,468,14,FAINT,null,'"Silkscreen"');
+        px('ITS TEN PAIRINGS',58,448,14,FAINT,null,'"Silkscreen"');
       }
       const c=H.clamp(mp(VO[7].t[4],VO[7].z));
       if(c>0.3) px('NOT ONE WIN',58,578,14,GOLD,null,'"Silkscreen"');
@@ -539,7 +539,7 @@ function explainer(ctx,W2,Hh,t){
       if(b>0.15){
         const rows=RULES.filter((r,i)=>i!==JOS).map(r=>[r[0],5.0]);
         margins({k:1,y:510,rows:rows,show:b});
-        px('ITS TEN PAIRINGS',58,468,14,FAINT,null,'"Silkscreen"');
+        px('ITS TEN PAIRINGS',58,448,14,FAINT,null,'"Silkscreen"');
       }
       if(b>0.55){ px('AHEAD IN ALL TEN',58,578,14,GOLD,null,'"Silkscreen"');
                   px('AND LAST OF ELEVEN',228,578,14,RED,null,'"Silkscreen"'); }
@@ -587,10 +587,22 @@ function explainer(ctx,W2,Hh,t){
              H.rgba(out?H.mix(P.red,P.ink,0.20):H.mix(P.cyan,P.ink,0.26),kk));
         px(val.toFixed(1),TOTR,y,14,H.rgba(H.mix(P.bone,P.ink,0.40),kk),'right','"Silkscreen"');
       }
-      if(b>0.8){ CARD(56,400,276,74);
-        px('EVERY TOTAL IS '+LIFT_SCORE.toFixed(0),66,406,14,MID,null,'"Silkscreen"');
-        px('THERE IS NO ORDER AT ALL',66,428,14,CYAN,null,'"Silkscreen"');
-        px('THE ORDER WAS THE OTHER FOUR',66,450,14,CYAN,null,'"Silkscreen"'); }
+      if(a>0.4){
+        const tx=BARX+BARW, ka=H.clamp((a-0.4)/0.4);
+        linePix([[tx,110],[tx,262]],H.rgba(H.mix(P.gold,P.ink,0.16),0.5*ka),1);
+        px(LIFT_SCORE.toFixed(0),tx,98,14,
+           H.rgba(H.mix(P.gold,P.ink,0.16),0.85*ka),'right','"Silkscreen"');
+      }
+      if(a>0.6){
+        let sum=0;
+        for(let p=0;p<NR;p++){ const R=RULES[p];
+          if(LIFTED.indexOf(R[0])<0) sum+=R[1]+(LIFT_SCORE-R[1])*b; }
+        CARD(56,400,276,118);
+        px('MEAN OF THE SEVEN',66,406,14,MID,null,'"Silkscreen"');
+        px((sum/7).toFixed(1),66,428,32,GOLD,null,'"Silkscreen"');
+        if(b>0.85) px('THERE IS NO ORDER AT ALL',66,470,14,CYAN,null,'"Silkscreen"');
+        if(b>0.92) px('THE ORDER WAS THE OTHER FOUR',66,492,14,CYAN,null,'"Silkscreen"');
+      }
       NOTE('THE SEVEN THAT REMAIN, REPLAYED',582);
     }
 
@@ -626,7 +638,7 @@ function explainer(ctx,W2,Hh,t){
         px(nm.slice(0,2),STX+i*STP+STW/2,STB+8,14,FAINT,'center','"Silkscreen"');
         px(String(Math.round(FINAL[nm]*100)),STX+i*STP+STW/2,STB+28,14,GOLD,'center','"Silkscreen"');
       }
-      px('PER CENT OF THE POPULATION',STX,STB+54,14,FAINT,null,'"Silkscreen"');
+      px('PER CENT OF THE POPULATION, ROUNDED',STX,STB+54,14,FAINT,null,'"Silkscreen"');
       CARD(56,500,276,52);
       px('NONE CAN GROW',66,506,14,MID,null,'"Silkscreen"');
       px('AGAINST ANOTHER',66,528,14,CYAN,null,'"Silkscreen"');
