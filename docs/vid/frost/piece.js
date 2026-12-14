@@ -332,18 +332,22 @@ function band(o){
 }
 
 /* ===== THE SKY, and the two streams ================================= */
-const SKYY=104, SKYH=84;
+/* the sky is the whole space above the row, not a strip with a hole
+   under it: at 84px tall it left 150px of nothing between the stars
+   and the panels, and the scene stopped reading as "under one sky". */
+const SKYY=104, SKYH=224;
 function skyband(o){
   const k=H.clamp(o.k), cl=H.clamp(o.cloud||0);
   rect(CX0,SKYY,6*PITCH-10,SKYH,H.rgba(H.mix(P.ink,P.bone,0.04),k));
-  for(let i=0;i<40;i++){
-    const x=CX0+((i*61)%(6*PITCH-14)), y=SKYY+4+((i*29)%(SKYH-8));
+  for(let i=0;i<90;i++){
+    const x=CX0+((i*61)%(6*PITCH-14)), y=SKYY+4+((i*79)%(SKYH-8));
     rect(x,y,1,1,H.rgba(H.mix(P.bone,P.ink,0.40),k*0.7*(1-cl)));
   }
   if(cl>0.02){
-    for(let i=0;i<22;i++){
-      const x=CX0+((i*47)%(6*PITCH-30)), y=SKYY+10+((i*37)%(SKYH-28));
-      rect(x,y,22+((i*5)%14),10,H.rgba(H.mix(P.bone,P.ink,0.46),k*cl*0.8));
+    for(let i=0;i<54;i++){
+      const x=CX0+((i*47+((i*i)%37))%(6*PITCH-30));
+      const y=SKYY+10+((i*67+((i*i*3)%53))%(SKYH-28));
+      rect(x,y,22+((i*5)%16),9+((i*3)%5),H.rgba(H.mix(P.bone,P.ink,0.46),k*cl*0.8));
     }
   }
   linePix([[CX0,SKYY+SKYH],[CX0+6*PITCH-10,SKYY+SKYH]],
@@ -352,7 +356,7 @@ function skyband(o){
 /* up from the surfaces, down from the sky; lengths are the two fluxes */
 function streams(o){
   const k=H.clamp(o.k), ph=o.ph||0;
-  const y0=SKYY+SKYH+6, y1=LIDY-14;
+  const y0=SKYY+18, y1=LIDY-14;
   const up=H.clamp(o.up), dn=H.clamp(o.dn);
   for(let i=0;i<6;i++){
     const cx=pcx(i);
@@ -597,6 +601,11 @@ function explainer(ctx,W2,Hh,t){
     const CYAN=H.rgba(H.mix(P.cyan,P.ink,0.26));
     const ICE=H.rgba(H.mix(P.ice,P.ink,0.22));
     const RED=H.rgba(H.mix(P.red,P.ink,0.20));
+    /* a label over the sky has arrows passing through it, and nothing
+       may cross a label. Every reading that sits in the sky gets an
+       opaque card under it. */
+    const CARD=(x,y,w,h)=>{ rect(x,y,w,h,H.rgba(H.mix(P.ink,P.bone,0.04),0.97));
+      linePix([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],dim(0.66),1); };
     const NOTE=(s,y)=>px(s,376,y,14,H.rgba(H.mix(P.bone,P.ink,0.64)),'right','"Silkscreen"');
 
     /* ============ HOOK -- handled by COLDOPEN ======================== */
@@ -623,6 +632,7 @@ function explainer(ctx,W2,Hh,t){
                         dn:H.clamp(mp(VO[3].t[9],VO[3].t[13]))});
       const b=H.clamp(mp(VO[4].t[4],VO[4].t[10]));
       if(b>0.02){
+        CARD(62,200,302,120);
         fluxbars({k:b,y:230,up:UP_C,dn:DN_C});
         px('OUT   '+UP_C,FBX,276,14,RED,null,'"Silkscreen"');
         px('BACK  '+DN_C,FBX+150,276,14,ICE,null,'"Silkscreen"');
@@ -639,6 +649,7 @@ function explainer(ctx,W2,Hh,t){
       streams({k:0.6,ph:M,up:1,dn:1});
       const d=H.clamp(mp(VO[5].t[0],VO[5].t[6]));
       if(d>0.02){
+        CARD(62,196,302,88);
         rect(FBX,236,Math.round(Math.abs(NET_C)/FBMAX*FBW),16,
              H.rgba(H.mix(P.red,P.ink,0.26),d));
         px(Math.round(NET_C)+' W/M2',FBX,206,22,
@@ -653,7 +664,7 @@ function explainer(ctx,W2,Hh,t){
         px('MEASURED GAP '+(AIR_C-SURF_C).toFixed(1),CX0,510,14,
            H.rgba(H.mix(P.ice,P.ink,0.22),s),null,'"Silkscreen"');
         px('AIR '+f1(AIR_C)+'   SURFACE '+f1(SURF_C),CX0,534,14,
-           H.rgba(H.mix(P.bone,P.ink,0.52),s),null,'"Silkscreen"');
+           H.rgba(H.mix(P.bone,P.ink,0.44),s),null,'"Silkscreen"');
       }
       NOTE('AIR READ AT TEN METRES',582);
     }
@@ -672,10 +683,13 @@ function explainer(ctx,W2,Hh,t){
         linePix([[x-4,y+7],[x+1,y+14],[x+6,y+7]],
                 H.rgba(H.mix(P.bone,P.ink,0.56),a*0.6),2);
       }
+      CARD(88,174,136,22);
       px('SINKING AIR',96,180,14,H.rgba(H.mix(P.bone,P.ink,0.56),a),null,'"Silkscreen"');
+      /* the X goes over the ARROWS, not over the words: the claim is
+         being refused, and a refused claim still has to be readable. */
       if(a>0.4){
-        linePix([[88,176],[232,200]],H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(a*2-0.8)),3);
-        linePix([[88,200],[232,176]],H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(a*2-0.8)),3);
+        linePix([[88,204],[312,254]],H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(a*2-0.8)),3);
+        linePix([[88,254],[312,204]],H.rgba(H.mix(P.red,P.ink,0.20),H.clamp(a*2-0.8)),3);
       }
       /* what happened instead */
       const b=H.clamp(mp(VO[7].t[4],VO[7].t[12]));
@@ -686,6 +700,7 @@ function explainer(ctx,W2,Hh,t){
           linePix([[x+16,y+5],[x+21,y-1],[x+26,y+5]],
                   H.rgba(H.mix(P.red,P.ink,0.20),b),2);
         }
+        CARD(88,276,186,22);
         px('HEAT LEAVES UPWARD',96,282,14,
            H.rgba(H.mix(P.red,P.ink,0.20),b),null,'"Silkscreen"');
         px('AIR COOLED FROM BELOW',CX0,486,14,
@@ -701,12 +716,15 @@ function explainer(ctx,W2,Hh,t){
       band({k:0.40,g:1});
       streams({k:1,ph:M,up:0.4,dn:1});
       const a=H.clamp(mp(VO[8].t[0],VO[8].t[6]));
+      CARD(CX0+2,106,72,22);
       px('SKY',CX0+8,112,14,H.rgba(H.mix(P.bone,P.ink,0.40),a),null,'"Silkscreen"');
       const b=H.clamp(mp(VO[9].t[4],VO[9].t[10]));
+      if(b>0.02) CARD(262,104,114,30);
       if(b>0.02)
         px(f1(SKY_C)+' C',376,112,22,
            H.rgba(H.mix(P.ice,P.ink,0.22),b),'right','"Silkscreen"');
       if(b>0.3){
+        CARD(62,222,302,86);
         px('BACK FROM THE SKY   '+DN_C,FBX,232,14,ICE,null,'"Silkscreen"');
         px('FROM AIR ITSELF     '+L_AIR.toFixed(1),FBX,256,14,GOLD,null,'"Silkscreen"');
         rect(FBX,278,Math.round(DN_C/FBMAX*FBW),10,H.rgba(H.mix(P.ice,P.ink,0.26),b));
@@ -726,11 +744,14 @@ function explainer(ctx,W2,Hh,t){
       row({frost:0,lid:0});
       band({k:0.40,g:1});
       streams({k:1,ph:M,up:0.5,dn:1});
+      CARD(CX0+2,106,86,22);
       px('CLOUD',CX0+8,112,14,H.rgba(H.mix(P.bone,P.ink,0.34),c),null,'"Silkscreen"');
+      CARD(268,104,108,30);
       px(f1(SKY_H)+' C',376,112,22,
          H.rgba(H.mix(P.gold,P.ink,0.18),c),'right','"Silkscreen"');
       const d=H.clamp(mp(VO[10].t[8],VO[10].z));
       if(d>0.02){
+        CARD(62,222,302,96);
         px('BACK  '+DN_H,FBX,232,14,ICE,null,'"Silkscreen"');
         rect(FBX,254,Math.round(DN_H/FBMAX*FBW),12,H.rgba(H.mix(P.ice,P.ink,0.26),d));
       }
@@ -763,6 +784,7 @@ function explainer(ctx,W2,Hh,t){
           rect(cx-14,300-h,28,h,H.rgba(H.mix(P.red,P.ink,0.26),g));
         }
         rect(CX0,300,6*PITCH-10,2,H.rgba(H.mix(P.bone,P.ink,0.46),g));
+        CARD(CX0-2,180,330,22);
         px('LOSS',CX0,186,14,RED,null,'"Silkscreen"');
         px('SKY VIEW  100 %  TO  0 %',376,186,14,FAINT,'right','"Silkscreen"');
       }
@@ -777,6 +799,8 @@ function explainer(ctx,W2,Hh,t){
       HEAD('DOWN THE ROW, IN ORDER');
       skyband({k:0.8});
       const g=H.clamp(mp(VO[15].t[0],VO[15].t[7]));
+      /* the loss has not stopped just because the beat changed */
+      streams({k:0.45,ph:M,up:1,dn:0.6});
       row({frost:g,lid:1});
       band({k:0.5,g:1});
       for(let i=0;i<3;i++){
@@ -788,7 +812,7 @@ function explainer(ctx,W2,Hh,t){
                          H.rgba(H.mix(P.bone,P.ink,0.46)),'center','"Silkscreen"');
       if(after(16,3)){
         px('ROOF',pcx(0),510,14,GOLD,'center','"Silkscreen"');
-        px('SHELTERED LAWN',pcx(5),510,14,
+        px('SHELTER',pcx(5),510,14,
            H.rgba(H.mix(P.grass,P.ink,0.30)),'center','"Silkscreen"');
       }
       NOTE('CRYSTALS NOT TO SCALE',582);
@@ -798,6 +822,7 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.END.sc){
       HEAD('WHAT IT COULD SEE');
       skyband({k:0.7});
+      streams({k:0.45,ph:M,up:1,dn:0.6});
       row({frost:1,lid:1});
       band({k:0.6,g:1});
       px('WHAT EACH SURFACE COULD SEE',216,486,14,MID,'center','"Silkscreen"');
