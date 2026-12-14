@@ -255,13 +255,13 @@ function span(y,mins,scale,col,k,lab){
   return 56+w;
 }
 
-const Q={open:{cx:216,cy:300,ground:468}};
+const Q={open:{cx:216,cy:440,ground:500}};
 
 /* ===== the cold open: the pair, agreeing, then one half stops ======= */
 function COLDOPEN(UU,gag){
   const k=H.clamp(UU.mp(0.30,VO[0].z+0.10));
   const g=Math.max(H.clamp(gag),H.clamp(UU.mp(VO[0].z+0.12,BEAT.WATCH.sc-0.35)));
-  const LX=96, RX=272, Y=300, W=72;
+  const LX=96, RX=272, Y=440, W=72;
   for(let s=0;s<2;s++){
     const x=s?RX:LX;
     linePix([[x,Y-54],[x,Y],[x+W,Y],[x+W,Y-54]],H.rgba(H.mix(P.bone,P.ink,0.66),k),1);
@@ -551,7 +551,7 @@ function explainer(ctx,W2,Hh,t){
         px('ELSEWHERE',bx+60,by+8,14,H.rgba(H.mix(P.bone,P.ink,0.58),kk),'center','"Silkscreen"');
         if(kk>0.5) px(String(live),bx+60,by+28,14,H.rgba(H.mix(P.gold,P.ink,0.16),kk),'center','"Silkscreen"');
         for(let j=0;j<3;j++){ const u=((M*0.5)+j/3+i*0.2)%1;
-          rect(Math.round(GX+60+u*(bx+60-GX-60))-2,Math.round(GY+GH+20+u*(by-GY-GH-20))-2,
+          rect(Math.round(GX+160+u*(bx+60-GX-160))-2,Math.round(GY+GH+4+u*(by-GY-GH-4))-2,
                4,4,H.rgba(H.mix(P.cyan,P.ink,0.26),kk*0.9)); }
       }
       if(b>0.5) px('SAME GRID, CORRECT',66,466,14,CYAN,null,'"Silkscreen"');
@@ -586,11 +586,11 @@ function explainer(ctx,W2,Hh,t){
       slot({});
       px('LINES '+live,GX,GY+GH+8,14,FAINT,null,'"Silkscreen"');
       const a=H.clamp(mp(VO[11].t[1],VO[11].z));
-      const n=Math.floor(a*7);
+      const n=Math.floor(a*12);
+      if(n>0) px('CALLS',66,330,14,FAINT,null,'"Silkscreen"');
       for(let i=0;i<n;i++)
-        rect(CBX+8+(i%4)*26,CBY-24-Math.floor(i/4)*14,18,10,
+        rect(66+(i%6)*32,352+Math.floor(i/6)*18,22,12,
              H.rgba(H.mix(P.gold,P.ink,0.16),1));
-      if(n>0) px('CALLS',CBX+CBW/2,CBY-46,14,FAINT,'center','"Silkscreen"');
       const b=H.clamp(mp(VO[12].t[3],VO[12].z));
       if(b>0.02){
         span(430,BLIND_MIN*b,3.2,H.rgba(H.mix(P.bone,P.ink,0.40)),1,null);
