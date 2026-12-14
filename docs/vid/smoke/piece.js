@@ -296,12 +296,13 @@ function tracks(o){
 /* smoke drifting in through the vents */
 function smokein(o){
   const k=H.clamp(o.k), ph=o.ph||0;
-  for(let i=0;i<18;i++){
-    const span=PR-PL;
-    const x=PL+((ph*18+i*53)%span);
-    const y=PTOP+14+((i*47)%(PBOT-PTOP-28));
-    const r=2+((i*3)%3);
-    rect(x,y,r+2,r+1,H.rgba(H.mix(P.bone,P.ink,0.56),k*0.75));
+  for(let i=0;i<30;i++){
+    const span=PR-PL+40;
+    const x=PL-20+((ph*22+i*37)%span);
+    const y=PTOP+12+((i*53)%(PBOT-PTOP-26));
+    const r=3+((i*3)%4);
+    rect(x,y,r+3,r+2,H.rgba(H.mix(P.bone,P.ink,0.40),k*0.5));
+    rect(x+1,y+1,r+1,r,H.rgba(H.mix(P.bone,P.ink,0.26),k*0.42));
   }
 }
 
@@ -317,7 +318,7 @@ function panel(o){
   [0,55,110].forEach(v=>rect(mx_(v),MY+MH,2,6,dim(0.56)));
   if(o.marks) [PA_T2,PA_T1,PA_CLEAN].forEach(v=>
     rect(mx_(v),MY-8,2,MH+16,H.rgba(H.mix(P.gold,P.ink,0.16),k)));
-  if(GBOX)GBOX.push({x:MX,y:MY-8,w:MW,h:MH+22,k:'mtr'});
+  if(GBOX)GBOX.push({x:MX,y:MY,w:MW,h:MH,k:'mtr'});
 }
 
 /* ===== THE RATING PLATE, and the beam it has not got ================ */
@@ -326,7 +327,8 @@ function plateBack(o){
   rect(X,Y,W,Hh,H.rgba(H.mix(P.bone,P.ink,0.50),k));
   linePix([[X,Y],[X+W,Y],[X+W,Y+Hh],[X,Y+Hh],[X,Y]],dim(0.26),k);
   for(let i=0;i<5;i++) rect(X+12,Y+106+i*8,W-24,2,H.rgba(H.mix(P.ink,P.bone,0.12),k*0.6));
-  if(GBOX)GBOX.push({x:X,y:Y,w:W,h:Hh,k:'plate'});
+  /* no GBOX: the rating IS printed on this plate, so registering the
+     plate would make the instrument collide with its own label. */
 }
 function beamx(o){
   const k=H.clamp(o.k), X=226,Y=440,W=150,Hh=150;
@@ -348,21 +350,21 @@ function beamx(o){
 /* ===== THE SPLIT: two instruments, two fires, no ranking ============ */
 function splitbars(o){
   const k=H.clamp(o.k), g=H.clamp(o.g);
-  const X=76,Y=448,BW=54,GAPW=24;
+  const X=76,Y=(o.y===undefined)?448:o.y,BW=54,GAPW=24,BH=(o.h===undefined)?96:o.h;
   /* left pair: flaming. right pair: smouldering. The bars are SOONER,
      drawn as length, and carry no numbers: NIST gives none that would
      survive being put on one axis. */
   const sets=[[X,[0.86,0.52]],[X+BW*2+GAPW+40,[0.48,0.88]]];
   sets.forEach((S)=>{
     S[1].forEach((v,j)=>{
-      const h=Math.round(v*g*96);
-      rect(S[0]+j*(BW+10),Y+100-h,BW,h,
+      const h=Math.round(v*g*BH);
+      rect(S[0]+j*(BW+10),Y+BH+4-h,BW,h,
            H.rgba(H.mix(j===0?P.gold:P.cyan,P.ink,j===0?0.20:0.26),k));
     });
-    rect(S[0],Y+100,BW*2+10,2,dim(0.46));
+    rect(S[0],Y+BH+4,BW*2+10,2,dim(0.46));
   });
-  if(GBOX)GBOX.push({x:X,y:Y,w:BW*2+10,h:102,k:'sA'});
-  if(GBOX)GBOX.push({x:X+BW*2+GAPW+40,y:Y,w:BW*2+10,h:102,k:'sB'});
+  if(GBOX)GBOX.push({x:X,y:Y,w:BW*2+10,h:BH+6,k:'sA'});
+  if(GBOX)GBOX.push({x:X+BW*2+GAPW+40,y:Y,w:BW*2+10,h:BH+6,k:'sB'});
 }
 
 /* the cold open's own place, which the house template reads */
@@ -613,6 +615,9 @@ function explainer(ctx,W2,Hh,t){
            H.rgba(H.mix(P.bone,P.ink,0.52),c),null,'"Silkscreen"');
       }
       const n=H.clamp(mp(VO[5].t[1],VO[5].t[9]));
+      /* the count is a rate, so it is drawn as one: a thin trickle of
+         alphas starts under it rather than a still picture for 17s. */
+      if(n>0.02) tracks({k:n,ph:M,lost:0,n:2});
       if(n>0.02){
         px(grp(BQ*n),376,440,22,H.rgba(H.mix(P.gold,P.ink,0.16),n),'right','"Silkscreen"');
         px('A SECOND',376,476,14,H.rgba(H.mix(P.bone,P.ink,0.40),n),'right','"Silkscreen"');
@@ -621,8 +626,7 @@ function explainer(ctx,W2,Hh,t){
       if(hl>0.02){
         px(HALFLIFE+' YEARS',376,528,14,
            H.rgba(H.mix(P.cyan,P.ink,0.26),hl),'right','"Silkscreen"');
-        px('DOWN '+DECAY.toFixed(3).slice(2,3)+'.'+
-           Math.round(DECAY*1000%10)+' % IN '+SERVICE,376,552,14,
+        px('DOWN '+(DECAY*100).toFixed(1)+' % IN '+SERVICE,376,552,14,
            H.rgba(H.mix(P.bone,P.ink,0.52),hl),'right','"Silkscreen"');
       }
     }
@@ -638,14 +642,14 @@ function explainer(ctx,W2,Hh,t){
       }
       const m=H.clamp(mp(VO[8].t[0],VO[8].t[4]));
       if(m>0.02){
-        px('NIST REFERENCE CHAMBER',MX,440,14,
+        px('NIST REFERENCE CHAMBER',MX,436,14,
            H.rgba(H.mix(P.bone,P.ink,0.34),m),null,'"Silkscreen"');
         panel({k:m,pa:PA_CLEAN*H.clamp(mp(VO[8].t[1],VO[8].t[5]))});
-        px(PA_CLEAN+' PA',MX+MW,440,14,
+        px(PA_CLEAN+' PA',MX+MW,452,22,
            H.rgba(H.mix(P.cyan,P.ink,0.26),m),'right','"Silkscreen"');
-        px('0',MX-4,MY+MH+10,14,H.rgba(H.mix(P.bone,P.ink,0.52),m),null,'"Silkscreen"');
-        px('110',MX+MW-14,MY+MH+10,14,
-           H.rgba(H.mix(P.bone,P.ink,0.52),m),null,'"Silkscreen"');
+        px('0',MX-4,MY+MH+12,14,H.rgba(H.mix(P.bone,P.ink,0.52),m),null,'"Silkscreen"');
+        px('110',MX+MW,MY+MH+12,14,
+           H.rgba(H.mix(P.bone,P.ink,0.52),m),'right','"Silkscreen"');
       }
       const q=H.clamp(mp(VO[8].t[3],VO[8].z));
       if(q>0.02){
@@ -663,9 +667,9 @@ function explainer(ctx,W2,Hh,t){
       const s=H.clamp(mp(VO[9].t[2],VO[10].z));
       smokein({k:s,ph:M});
       tracks({k:1,ph:M,lost:s*0.75,n:6});
-      px('NIST REFERENCE CHAMBER',MX,440,14,MID,null,'"Silkscreen"');
+      px('NIST REFERENCE CHAMBER',MX,436,14,MID,null,'"Silkscreen"');
       panel({k:1,pa:H.lerp(PA_CLEAN,PA_T2,s)});
-      px(H.lerp(PA_CLEAN,PA_T2,s).toFixed(1)+' PA',MX+MW,440,14,
+      px(H.lerp(PA_CLEAN,PA_T2,s).toFixed(1)+' PA',MX+MW,452,22,
          H.rgba(H.mix(s>0.6?P.red:P.cyan,P.ink,0.26)),'right','"Silkscreen"');
       px('SOAKED UP, NOT STOPPED',216,544,14,
          H.rgba(H.mix(P.bone,P.ink,0.40),s),'center','"Silkscreen"');
@@ -677,7 +681,7 @@ function explainer(ctx,W2,Hh,t){
       can({k:0.55});
       tracks({k:0.55,ph:M,lost:0.75,n:6});
       smokein({k:0.55,ph:M});
-      px('NIST REFERENCE CHAMBER',MX,440,14,MID,null,'"Silkscreen"');
+      px('NIST REFERENCE CHAMBER',MX,436,14,MID,null,'"Silkscreen"');
       const g=H.clamp(mp(VO[11].t[0],VO[11].t[8]));
       panel({k:1,pa:H.lerp(PA_CLEAN,PA_T2,g),marks:true});
       px(PA_T1+' PA  -'+Math.round(D1)+' %',MX,522,14,
@@ -699,8 +703,8 @@ function explainer(ctx,W2,Hh,t){
       tracks({k:0.40,ph:M,lost:0.4,n:4});
       plateBack({k:H.clamp(mp(VO[12].t[0],VO[12].t[5]))});
       const p=H.clamp(mp(VO[12].t[4],VO[12].z));
-      px(OBS_MEAN+' %/M',68,456,22,H.rgba(H.mix(P.ink,P.bone,0.86),p),null,'"Silkscreen"');
-      px('OBSCURATION',68,494,14,H.rgba(H.mix(P.ink,P.bone,0.72),p),null,'"Silkscreen"');
+      px(OBS_MEAN+' %/M',68,456,22,H.rgba(H.mix(P.bone,P.ink,0.88),p),null,'"Silkscreen"');
+      px('OBSCURATION',68,494,14,H.rgba(H.mix(P.bone,P.ink,0.74),p),null,'"Silkscreen"');
       const b=H.clamp(mp(VO[13].t[0],VO[13].t[6]));
       if(b>0.02){
         beamx({k:b,cross:H.clamp(mp(VO[13].t[7],VO[13].t[12]))});
@@ -712,18 +716,21 @@ function explainer(ctx,W2,Hh,t){
     /* ============ SPLIT -- they trade places, and neither is ranked == */
     if(T>=BEAT.SPLIT.sc&&T<BEAT.END.sc){
       HEAD('TWO INSTRUMENTS, TWO ANSWERS');
-      can({k:0.26});
-      stackv({sep:0.0,k:0.26});
+      /* the bars get the stage: a dimmed can behind them read as a
+         second diagram nobody was being asked to look at. */
       const g=H.clamp(mp(VO[14].t[4],VO[15].t[6]));
-      splitbars({k:1,g:g});
-      px('FLAMING',130,434,14,MID,'center','"Silkscreen"');
-      px('SMOULDERING',305,434,14,MID,'center','"Silkscreen"');
-      px('ION',103,554,14,GOLD,'center','"Silkscreen"');
-      px('PHOTO',167,554,14,CYAN,'center','"Silkscreen"');
-      px('ION',278,554,14,GOLD,'center','"Silkscreen"');
-      px('PHOTO',342,554,14,CYAN,'center','"Silkscreen"');
-      if(g>0.6) px('BOTH GIVE TIME TO ESCAPE',216,584,14,
+      px('FLAMING',130,130,14,MID,'center','"Silkscreen"');
+      px('SMOULDERING',305,130,14,MID,'center','"Silkscreen"');
+      splitbars({k:1,g:g,y:170,h:220});
+      px('ION',103,404,14,GOLD,'center','"Silkscreen"');
+      px('PHOTO',167,404,14,CYAN,'center','"Silkscreen"');
+      px('ION',278,404,14,GOLD,'center','"Silkscreen"');
+      px('PHOTO',342,404,14,CYAN,'center','"Silkscreen"');
+      px('SOONER, UP THE PAGE',216,448,14,FAINT,'center','"Silkscreen"');
+      if(g>0.6) px('BOTH GIVE TIME TO ESCAPE',216,492,14,
                    H.rgba(H.mix(P.grass,P.ink,0.30)),'center','"Silkscreen"');
+      px('ONE TEST SERIES, BOTH TYPES',216,540,14,
+         H.rgba(H.mix(P.bone,P.ink,0.62)),'center','"Silkscreen"');
     }
 
     /* ============ END -- it closes, and the count runs on ============ */
@@ -734,9 +741,9 @@ function explainer(ctx,W2,Hh,t){
       const bl=(M*3)%1<0.4;
       rect(SX+SW/2-6,Math.round(H.lerp(SOPEN[0]+18,252,shut)),12,8,
            H.rgba(bl?H.mix(P.red,P.paper,0.10):H.mix(P.red,P.ink,0.62)));
-      px('STILL COUNTING',216,470,14,MID,'center','"Silkscreen"');
-      px(grp(Math.round(NPS/1e7)*1e7),216,500,22,GOLD,'center','"Silkscreen"');
-      px('A FALL IS THE ONLY SIGNAL',216,544,14,FAINT,'center','"Silkscreen"');
+      px('STILL COUNTING',216,444,14,MID,'center','"Silkscreen"');
+      px(grp(Math.round(NPS/1e7)*1e7),216,476,22,GOLD,'center','"Silkscreen"');
+      px('A FALL IS THE ONLY SIGNAL',216,524,14,FAINT,'center','"Silkscreen"');
     }
     capStack();
     B.restore();
