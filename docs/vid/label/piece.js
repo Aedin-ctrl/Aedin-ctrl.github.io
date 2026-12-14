@@ -148,9 +148,9 @@ const ROWS2016=[['BEVERAGES','240 ML','360 ML'],
                 ['SPRAY TYPES','0.25 G','0.25 G']];
 const SPRAYROW=2;
 /* the clause text, shortened only by ellipsis, never reworded */
-const CL_FAT='IF THE SERVING CONTAINS LESS THAN 0.5 GRAM,|THE CONTENT SHALL BE EXPRESSED AS ZERO.';
-const CL_CAL='EXCEPT THAT AMOUNTS LESS THAN 5 CALORIES|MAY BE EXPRESSED AS ZERO.';
-const CL_FRONT='"ZERO CALORIES" ... MAY BE USED PROVIDED|THE FOOD CONTAINS LESS THAN 5 CALORIES|PER REFERENCE AMOUNT AND PER SERVING.';
+const CL_FAT='IF THE SERVING CONTAINS LESS THAN|0.5 GRAM, THE CONTENT SHALL BE|EXPRESSED AS ZERO.';
+const CL_CAL='EXCEPT THAT AMOUNTS LESS THAN|5 CALORIES MAY BE EXPRESSED|AS ZERO.';
+const CL_FRONT='"ZERO CALORIES" MAY BE USED|PROVIDED THE FOOD CONTAINS|LESS THAN 5 CALORIES PER|REFERENCE AMOUNT AND PER SERVING.';
 
 const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
 
@@ -212,16 +212,16 @@ function column(o){
   }
   /* the calorie factor, once it has arrived out of the regulation */
   if(o.scale>0.02){
-    px('x '+CAL_PER_G,COX+COW+10,T+6,20,
+    px('x '+CAL_PER_G,COX+COW+10,T+26,20,
        H.rgba(H.mix(P.gold,P.ink,0.16),k*o.scale),null,'"Silkscreen"');
-    px('CALORIES A GRAM',COX+COW+10,T+30,14,
+    px('CALORIES A GRAM',COX+COW+10,T+50,14,
        H.rgba(H.mix(P.gold,P.ink,0.16),k*o.scale),null,'"Silkscreen"');
   }
   return Math.round(CAN_G*f);
 }
 
 /* ===== the panel: four lines, every one of them a zero ============ */
-const PNX=250, PNY=340, PNW=132, PNH=118;
+const PNX=246, PNY=340, PNW=146, PNH=118;
 const PNROWS=[['CALORIES','0'],['TOTAL FAT','0 G'],['SAT. FAT','0 G'],['TRANS FAT','0 G']];
 function panel(o){
   const k=o.k===undefined?1:o.k, n=Math.round(H.clamp(o.n)*PNROWS.length);
@@ -272,7 +272,7 @@ function regwin(o){
 /* ===== the second window: the reference-amount table ============== */
 const TBX=46, TBY=300, TBW=340, TBH=136;
 function table2(o){
-  const k=o.k===undefined?1:o.k;
+  const k=o.k===undefined?1:o.k, TBY=300+(o.dy||0);
   rect(TBX,TBY,TBW,TBH,H.rgba(H.mix(P.ink,P.bone,0.05),k*0.97));
   linePix([[TBX,TBY],[TBX+TBW,TBY],[TBX+TBW,TBY+TBH],[TBX,TBY+TBH],[TBX,TBY]],
           dim(0.56),1);
@@ -287,9 +287,9 @@ function table2(o){
     /* the amount: old sliding out, new sliding in */
     const sw=H.clamp(o.swap===undefined?0:(o.swap*3-i));
     if(i<2&&sw>0.02){
-      px(ROWS2016[i][1],TBX+TBW-14,y-Math.round(sw*22),14,
+      px(ROWS2016[i][1],TBX+TBW-14,y-Math.round(sw*14),14,
          H.rgba(H.mix(P.bone,P.ink,0.62),k*(1-sw)),'right','"Silkscreen"');
-      px(ROWS2016[i][2],TBX+TBW-14,y+Math.round((1-sw)*22),14,
+      px(ROWS2016[i][2],TBX+TBW-14,y+Math.round((1-sw)*14),14,
          H.rgba(H.mix(P.gold,P.ink,0.16),k*sw),'right','"Silkscreen"');
     } else {
       px(ROWS2016[i][1],TBX+TBW-14,y,14,
@@ -308,8 +308,12 @@ function zeros(o){
   const rows=Math.ceil(n/ZCOL);
   for(let r=0;r<rows;r++){
     const c=Math.min(ZCOL,n-r*ZCOL);
-    for(let i=0;i<c;i++)
-      rect(ZX+i*ZPX,ZB-r*ZPY,7,6,H.rgba(H.mix(P.bone,P.ink,0.40),k));
+    for(let i=0;i<c;i++){
+      const x=ZX+i*ZPX, y=ZB-r*ZPY;
+      /* a printed zero, not a blob: a ring with the ground punched out */
+      rect(x,y,7,6,H.rgba(H.mix(P.bone,P.ink,0.40),k));
+      rect(x+2,y+2,3,2,H.rgba(P.ink,k*0.92));
+    }
   }
   return n;
 }
@@ -544,9 +548,9 @@ function explainer(ctx,W2,Hh,t){
               title:EDITION+'   '+C_FAT});
       if(b>0.3){
         column({k:1,f:1,dy:190,cut:H.clamp(b*2-0.6)});
-        if(b>0.75) px('EVERYTHING BELOW IT',COX+COW+10,RGY+RGH+160,14,RED,null,'"Silkscreen"');
-        if(b>0.85) px('IS PRINTED AS',COX+COW+10,RGY+RGH+182,14,RED,null,'"Silkscreen"');
-        if(b>0.92) px('0',COX+COW+10,RGY+RGH+204,32,GOLD,null,'"Silkscreen"');
+        if(b>0.75) px('BELOW THIS LINE',46,400,14,RED,null,'"Silkscreen"');
+        if(b>0.85) px('IT READS',46,422,14,RED,null,'"Silkscreen"');
+        if(b>0.92) px('0',46,444,32,GOLD,null,'"Silkscreen"');
       }
       if(c>0.1){ CARD(46,500,340,56);
         px('SHALL. THE TRUE FIGURE IS THE ONE',56,506,14,MID,null,'"Silkscreen"');
@@ -559,10 +563,9 @@ function explainer(ctx,W2,Hh,t){
       HEAD('ABOUT A SERVING');
       const a=H.clamp(mp(VO[6].t[3],VO[6].z));
       can({k:1,fill:0,mark:H.clamp(a*2-0.9)});
-      panel({k:1,n:1,dx:Math.round(-a*4),dy:Math.round(a*140)});
-      if(a>0.5) px('NOT ABOUT THE CAN',CNX,CNY+CNH+30,14,RED,null,'"Silkscreen"');
-      if(a>0.7){ CARD(46,520,340,34);
-        px('THE PANEL NEVER LEFT THE SERVING',56,526,14,MID,null,'"Silkscreen"'); }
+      panel({k:1,n:1,dy:Math.round(a*120)});
+      if(a>0.5) px('NOT ABOUT THE CAN',CNX,CNY+CNH+10,14,RED,null,'"Silkscreen"');
+      if(a>0.7) px('THE PANEL NEVER LEFT THE SERVING',46,332,14,MID,null,'"Silkscreen"');
       NOTE('ONE TRUE SENTENCE, ABOUT ONE SERVING',584);
     }
 
@@ -608,10 +611,10 @@ function explainer(ctx,W2,Hh,t){
       const a=H.clamp(mp(VO[11].t[2],VO[11].z));
       const b=H.clamp(mp(VO[12].t[2],VO[12].z));
       const f=Math.max(a,b);
-      can({k:1,fill:1-f,dy:-40});
+      can({k:1,fill:1-f,dx:230,dy:-20});
       const n=zeros({k:1,f:f});
       px('PRINTED ZEROES',ZX,ZB+22,14,FAINT,null,'"Silkscreen"');
-      px(String(n),ZX+200,ZB+18,32,GOLD,'right','"Silkscreen"');
+      px(String(n),ZX,ZB+44,32,GOLD,null,'"Silkscreen"');
       if(b>0.05){
         px('CALORIES',ZX+216,ZB-22,14,RED,null,'"Silkscreen"');
         px(Math.round(CAN_CAL*b).toLocaleString('en-US'),
@@ -638,34 +641,39 @@ function explainer(ctx,W2,Hh,t){
       HEAD('THE TABLE GETS REWRITTEN');
       const a=H.clamp(mp(VO[14].t[4],VO[14].z));
       const b=H.clamp(mp(VO[15].t[3],VO[15].z));
-      table2({k:1,rows:3,lit:-1,swap:Math.max(a*0.34,b*0.7)});
-      px('2015',TBX+TBW-120,TBY-20,14,FAINT,null,'"Silkscreen"');
-      px('2024',TBX+TBW-14,TBY-20,14,GOLD,'right','"Silkscreen"');
+      const DY=-160;
+      table2({k:1,rows:3,lit:-1,dy:DY,swap:Math.max(a*0.34,b*0.7)});
+      px('2015',TBX+TBW-120,TBY+DY-20,14,FAINT,null,'"Silkscreen"');
+      px('2024',TBX+TBW-14,TBY+DY-20,14,GOLD,'right','"Silkscreen"');
+      if(a>0.5) px(FR_CITE+', 27 MAY 2016',TBX,TBY+DY+TBH+10,14,FAINT,null,'"Silkscreen"');
       /* a tub held against a fixed rule, which does not move */
       if(b>0.1){
-        const tx=70, ty=470, tw=84, th=66;
+        const tx=70, ty=346, tw=84, th=66;
         linePix([[tx,ty],[tx+tw,ty],[tx+tw-8,ty+th],[tx+8,ty+th],[tx,ty]],dim(0.50),1);
         linePix([[tx-14,ty],[tx-14,ty+th]],RED,1);
-        px('UNCHANGED',tx-18,ty+th/2-7,14,RED,'right','"Silkscreen"');
-        px('CALORIES ON THE PANEL',tx+tw+16,ty+6,14,MID,null,'"Silkscreen"');
-        px('WENT UP',tx+tw+16,ty+28,20,GOLD,null,'"Silkscreen"');
+        px('UNCHANGED',tx-14,ty+th+8,14,RED,null,'"Silkscreen"');
+        px('CALORIES ON THE PANEL',tx+tw+22,ty+6,14,MID,null,'"Silkscreen"');
+        px('WENT UP',tx+tw+22,ty+28,20,GOLD,null,'"Silkscreen"');
       }
-      if(a>0.5) px(FR_CITE+', 27 MAY 2016',TBX,TBY+TBH+10,14,FAINT,null,'"Silkscreen"');
-      NOTE('SPRAY TYPES DID NOT CHANGE',584);
+      if(b>0.55){ CARD(46,452,340,56);
+        px('THE SERVING WAS RAISED TOWARD',56,458,14,MID,null,'"Silkscreen"');
+        px('WHAT SURVEYS SAID PEOPLE EAT',56,480,14,CYAN,null,'"Silkscreen"'); }
+      NOTE('SPRAY TYPES DID NOT CHANGE',560);
     }
 
     /* ============ END ============================================== */
     if(T>=BEAT.END.sc){
       zeros({k:1,f:1});
-      px('PRINTED ZEROES   '+SERVINGS,ZX,ZB+22,14,FAINT,null,'"Silkscreen"');
-      panel({k:1,n:1,dx:-120,dy:-250,servlit:1});
-      regwin({k:0.85,scroll:0,lit:1,clause:CL_FAT,title:EDITION+'   '+C_FAT});
+      px('PRINTED ZEROES   '+SERVINGS,ZX,ZB+12,14,FAINT,null,'"Silkscreen"');
+      panel({k:1,n:1,dx:24,dy:-40,servlit:1});
+      px('READ THIS FIRST',416,282,14,GOLD,'right','"Silkscreen"');
       CARD(46,500,340,80);
       const BL=['THE ZERO IS ABOUT A SERVING',
                 'THE SERVING IS A FEDERAL TABLE',
-                'READ THE SERVING LINE FIRST'];
+                'THE TRUE FIGURE IS NOT ALLOWED'];
       BL.forEach((s,i)=>{ const kk=H.clamp(mp(BEAT.END.sc+0.5+i*0.9,BEAT.END.sc+1.1+i*0.9));
         if(kk>0.02) px('· '+s,56,508+i*24,14,H.rgba(H.mix(P.bone,P.ink,0.36),kk),null,'"Silkscreen"'); });
+      NOTE(C_FAT+'   SHALL, NOT MAY',584);
     }
     capStack();
     B.restore();
