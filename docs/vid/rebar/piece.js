@@ -1,0 +1,811 @@
+/* =====================================================================
+   #091  rebar  --  "does the crack let the rust in?"
+   MECHANISM.  Myth: the rust came first.
+
+   THE SOURCES, read 2026-12-14
+   -----------------------------------------------------------------
+   THE ALKALINITY.  Traynor, Uvegi, Olivetti, Lothenbach & Myers,
+   "Methodology for pH measurement in high alkali cementitious
+   systems", accepted author manuscript, NSF Public Access
+   Repository (the journal version was NOT opened).  Verbatim:
+     "Fresh Portland cement concrete typically has a pH > 13 ...
+      Maintaining such a high pH is essential to ensure passivation
+      of steel in reinforced concrete."
+   The paper's own subject is that meter calibration UNDER-states
+   high pH by up to 0.3 log units, so >13 is a floor measured
+   correctly, not an optimistic number.  The script says "above
+   thirteen" and speaks no upper bound.
+
+   THE AIR, AND THE FRONT.  Czarnecki & Woyciechowski, "Modelling of
+   concrete carbonation", Bull. Pol. Acad. Sci. Tech. 63(1) 2015,
+   43-54, open access.  Verbatim:
+     "In the atmosphere concentration of CO2 by volume is about
+      0.04% ... but in industrial areas or along the roads may be
+      0.3% and locally even more"
+     "the alkalinity of concrete is reduced to pH below 10.
+      Consequently, concrete protection of the reinforcing steel is
+      lost."
+   Their Eq. 6:  x = sqrt(2 D phi/a) * sqrt(t).  So x -> 2x needs
+   t -> 4t, which is the only arithmetic the piece speaks.  Their
+   own conclusion is that the square-root model OVER-predicts at
+   long times; the piece speaks the law and not a prediction.
+
+   THE SWELLING -- COMPUTED HERE, NOT QUOTED.  Unit cells from the
+   Handbook of Mineralogy (Mineralogical Society of America).
+   Volume per iron atom = cell volume / (Z x Fe per formula unit):
+     iron a=2.8664 Z=2        23.55 A^3 / 2  = 11.776   1.00
+     wustite  FeO  a=4.296    79.29 / 4      = 19.821   1.68
+     magnetite Fe3O4 a=8.3970 592.07 / 24    = 24.670   2.10
+     hematite Fe2O3 a=5.038 c=13.772  302.72 / 12 = 25.227  2.14
+     goethite  a-FeOOH 4.608x9.956x3.0215 /4 = 34.655   2.94
+     lepidocrocite g-FeOOH 3.08x12.50x3.87/4 = 37.249   3.16
+   The computed 2.10 and 2.14 match the published Pilling-Bedworth
+   values for the two anhydrous oxides exactly.  The script speaks a
+   BAND -- "about twice, nearer three times with water" -- and never
+   a point value.
+
+   THE CHLORIDE SCATTER.  Angst, Boschmann, Wagner & Elsener, J. Vis.
+   Exp. (126) e56229, 2017.  Verbatim: standards "stipulate values
+   for Ccrit ... typically around 0.4% chloride by weight of cement,
+   based on long-term experience or early studies", against "the
+   huge scatter of Ccrit in the literature".  Eleven cores from one
+   Swiss road tunnel over forty years old, from a single patch of
+   one to two square metres.
+
+   CUT -- slate figures that did not survive
+   -----------------------------------------------------------------
+     * "2x to 6x, Liu & Weyers 1998" -- paywalled, not opened, and
+       in any case that paper is a time-to-cracking MODEL, in which
+       an expansion ratio is an input.  Not spoken, not captioned.
+     * The thermal-expansion leg (steel ~12e-6/K vs concrete) --
+       every source paywalled or unreachable.  CUT ENTIRELY: no
+       number, no claim, no beat.
+     * Minimum cover in millimetres (Eurocode 2 Table 4.4N) --
+       paywalled.  NO COVER FIGURE IS SPOKEN OR DRAWN AS A NUMBER;
+       cover is only ever a distance on the beam.
+     * "pore solution 12.5-13.5, RILEM TC 56" -- not obtained.
+
+   WHAT THIS PIECE IS NOT
+   -----------------------------------------------------------------
+     1. NOT that the crack comes first.  That is the folk answer and
+        the question the cold open asks.  The crack is DRAWN opening
+        from the bar outward.
+     2. NOT a number for the eleven cores' spread.  Those values
+        live in a plotted figure this package did not read off.
+     3. NOT a cover depth in millimetres, and not a design rule.
+     4. NOT a claim that 0.4% is wrong -- it is a tabulated
+        engineering value, used because nothing better exists.
+     5. NOT a claim about real rust's composition: a real crack
+        holds a wet, often poorly crystalline mixture, and the
+        amorphous hydroxides have no unit cell and therefore no
+        crystallographic ratio at all.  That is why the band stops
+        at about three.
+   ===================================================================== */
+const PIECE={ no:91, slug:'rebar', tags:['TECH','CHEMISTRY'],
+  strand:'MECHANISM',
+  verbatim:[0],
+  myth:"the rust came first",
+  title:"does the crack let the rust in",
+  blurb:"The bar is protected by nothing but alkaline water and a depth of cover. When that is spent the iron does not wash away: it changes mineral, needs twice the room, and splits the concrete from the inside." };
+/* ===== TIMELINE =====
+   Generated by v2/layout.py from the rendered audio. Do not hand-edit.
+   Every number is a measurement: sentence starts come from a uniform grid
+   (0.45s between sentences, 1.20s between beats) laid over durations taken
+   off the wav files, and word onsets come from transcribing the rendered
+   audio back with whisper.cpp. 90% of words matched a transcribed token
+   directly; the rest are interpolated between matched anchors. */
+const DUR=95.0, VOHASH="0df16db84278";
+// one entry per spoken sentence: start, end, words, absolute word onsets
+const VO=[
+  {b:'HOOK',a:0.8,z:2.085,w:["Does", "the", "crack", "let", "the", "rust", "in?"],t:[0.81, 1.02, 1.17, 1.42, 1.59, 1.75, 1.96]},
+  {b:'PULL',a:3.935,z:7.188,w:["Press", "concrete", "and", "it", "holds.", "Pull", "it", "and", "it", "opens."],t:[3.985, 4.365, 5.055, 5.315, 5.485, 6.015, 6.315, 6.445, 6.665, 6.805]},
+  {b:'PULL',a:7.938,z:10.809,w:["So", "the", "steel", "goes", "wherever", "the", "beam", "is", "being", "pulled."],t:[7.998, 8.058, 8.278, 8.548, 8.838, 9.328, 9.468, 9.718, 9.968, 10.158]},
+  {b:'BARE',a:12.659,z:16.653,w:["But", "steel", "left", "outdoors", "rusts", "in", "a", "season.", "This", "bar", "does", "not."],t:[12.659, 12.919, 13.349, 13.699, 14.389, 14.819, 14.989, 15.069, 15.899, 16.106, 16.312, 16.519]},
+  {b:'FILM',a:18.503,z:22.446,w:["The", "water", "inside", "set", "cement", "sits", "above", "thirteen", "on", "the", "scale."],t:[18.503, 18.723, 19.083, 19.883, 19.913, 20.663, 20.773, 21.213, 21.653, 21.733, 21.953]},
+  {b:'FILM',a:23.196,z:27.492,w:["At", "that", "alkalinity,", "iron", "grows", "a", "film", "a", "few", "atoms", "thick", "and", "stops."],t:[23.196, 23.336, 23.646, 24.486, 24.776, 25.226, 25.266, 25.491, 25.716, 25.876, 26.376, 26.736, 27.026]},
+  {b:'AIR',a:29.342,z:33.631,w:["Ordinary", "air", "is", "four", "hundredths", "of", "one", "per", "cent", "carbon", "dioxide."],t:[29.342, 29.992, 30.392, 30.402, 30.752, 31.582, 31.802, 32.109, 32.415, 32.722, 33.032]},
+  {b:'AIR',a:34.381,z:38.242,w:["It", "turns", "the", "lime", "to", "chalk,", "and", "the", "alkalinity", "goes", "with", "it."],t:[34.381, 34.561, 35.021, 35.301, 35.671, 35.861, 36.471, 36.671, 36.871, 37.551, 37.731, 37.911]},
+  {b:'AIR',a:38.992,z:42.637,w:["Behind", "that", "front", "the", "water", "falls", "below", "ten,", "and", "the", "film", "lets", "go."],t:[39.002, 39.542, 39.652, 39.982, 40.182, 40.512, 40.842, 41.237, 41.632, 41.812, 41.982, 42.232, 42.532]},
+  {b:'CLOCK',a:44.487,z:49.521,w:["The", "front", "creeps", "as", "the", "square", "root", "of", "time.", "Twice", "as", "deep", "costs", "four", "times", "as", "long."],t:[44.487, 44.727, 45.117, 45.607, 45.767, 46.007, 46.477, 46.807, 47.347, 47.447, 47.697, 47.807, 48.017, 48.357, 48.637, 48.987, 49.117]},
+  {b:'CLOCK',a:50.271,z:53.855,w:["So", "the", "only", "thing", "protecting", "the", "bar", "is", "how", "far", "in", "it", "was", "buried."],t:[50.331, 50.391, 50.571, 50.811, 51.191, 51.721, 51.901, 52.111, 52.271, 52.568, 52.864, 53.161, 53.271, 53.451]},
+  {b:'SALT',a:55.705,z:60.53,w:["Salt", "does", "not", "wait", "for", "that", "front.", "It", "arrives", "dissolved", "and", "breaks", "the", "film", "directly."],t:[55.785, 55.995, 56.225, 56.415, 56.745, 56.885, 57.145, 57.705, 57.845, 58.325, 59.015, 59.175, 59.695, 59.755, 60.015]},
+  {b:'SALT',a:61.28,z:67.931,w:["The", "standards", "print", "one", "threshold.", "Eleven", "cores", "from", "a", "few", "square", "metres", "of", "one", "tunnel", "disagree."],t:[61.28, 61.58, 62.48, 63.11, 63.28, 63.96, 64.64, 64.92, 65.0, 65.2, 65.36, 65.905, 66.45, 66.61, 66.87, 67.4]},
+  {b:'SWELL',a:69.781,z:74.279,w:["When", "the", "film", "goes,", "the", "iron", "does", "not", "wash", "away.", "It", "changes", "mineral."],t:[69.781, 70.081, 70.301, 70.601, 71.081, 71.341, 71.681, 72.021, 72.281, 72.621, 73.261, 73.361, 73.721]},
+  {b:'SWELL',a:75.029,z:79.59,w:["The", "same", "iron", "needs", "about", "twice", "the", "room.", "Nearer", "three", "times", "if", "it", "takes", "on", "water."],t:[75.029, 75.239, 75.519, 75.799, 76.149, 76.499, 76.839, 77.059, 77.564, 78.069, 78.329, 78.659, 78.849, 78.899, 79.079, 79.169]},
+  {b:'JACK',a:81.44,z:85.338,w:["So", "the", "bar", "becomes", "a", "jack,", "and", "the", "concrete", "is", "what", "it", "pushes", "against."],t:[81.51, 81.61, 81.86, 82.1, 82.7, 83.16, 83.2, 83.4, 83.6, 84.16, 84.3, 84.54, 84.56, 84.84]},
+  {b:'END',a:87.188,z:90.423,w:["The", "crack", "opens", "from", "the", "bar", "outward.", "The", "rust", "was", "there", "first."],t:[87.188, 87.368, 87.678, 87.988, 88.238, 88.418, 88.588, 89.268, 89.418, 89.678, 89.868, 90.058]},
+];
+// beat boundaries and the frame each scene changes on
+const BEAT={
+  HOOK:{sc:0.0,a:0.8,z:2.085},
+  PULL:{sc:3.54,a:3.935,z:10.809},
+  BARE:{sc:12.26,a:12.659,z:16.653},
+  FILM:{sc:18.1,a:18.503,z:27.492},
+  AIR:{sc:28.94,a:29.342,z:42.637},
+  CLOCK:{sc:44.09,a:44.487,z:53.855},
+  SALT:{sc:55.3,a:55.705,z:67.931},
+  SWELL:{sc:69.38,a:69.781,z:79.59},
+  JACK:{sc:81.04,a:81.44,z:85.338},
+  END:{sc:86.79,a:87.188,z:90.423},
+};
+const SENT={
+  HOOK:[0],
+  PULL:[1,2],
+  BARE:[3],
+  FILM:[4,5],
+  AIR:[6,7,8],
+  CLOCK:[9,10],
+  SALT:[11,12],
+  SWELL:[13,14],
+  JACK:[15],
+  END:[16],
+};
+/* ===== every number, with where it came from ======================== */
+const PH_HIGH=13;            /* Traynor et al.: fresh OPC pH > 13      */
+const PH_LOW=10;             /* Czarnecki & Woyciechowski: below 10    */
+const CO2_PCT=0.04;          /* per cent by volume, ordinary air       */
+const CO2_ROAD=0.3;          /* along roads, same paper                */
+const DEPTH_X=2, TIME_X=4;   /* x = k sqrt(t), so 2x costs 4t          */
+const CCRIT=0.4;             /* per cent by weight of cement, tabulated*/
+const NCORE=11;              /* cores from one 1-2 sq m patch          */
+/* unit cells, Handbook of Mineralogy; volume per IRON ATOM            */
+const CELLS=[['IRON',    23.55,  2],
+             ['WUSTITE', 79.29,  4],
+             ['MAGNETITE',592.07,24],
+             ['HEMATITE',302.72,12],
+             ['GOETHITE',138.62, 4],
+             ['LEPIDOCROCITE',149.00,4]];
+const VFE=CELLS.map(c=>[c[0],c[1]/c[2]]);
+const PBR=VFE.map(v=>[v[0],v[1]/VFE[0][1]]);
+const PBR_DRY=PBR[2][1], PBR_WET=PBR[5][1];   /* 2.10 ... 3.16        */
+const COVERS=[14,40,76];     /* three drawn depths; NO millimetres     */
+
+const dim=(k)=>H.rgba(H.mix(P.bone,P.ink,k));
+
+/* --- self-check -------------------------------------------------- */
+(()=>{ const bad=[];
+  if(Math.abs(PBR[0][1]-1)>1e-9)      bad.push('iron is not its own baseline');
+  if(Math.abs(PBR[2][1]-2.10)>0.01)   bad.push('magnetite does not come out at the published 2.10');
+  if(Math.abs(PBR[3][1]-2.14)>0.01)   bad.push('hematite does not come out at the published 2.14');
+  if(!(PBR_DRY>2&&PBR_DRY<2.2))       bad.push('the dry end of the band moved');
+  if(!(PBR_WET>2.9&&PBR_WET<3.3))     bad.push('the wet end of the band moved');
+  for(let i=1;i<PBR.length;i++) if(PBR[i][1]<=1) bad.push(PBR[i][0]+' does not take more room than iron');
+  if(TIME_X!==DEPTH_X*DEPTH_X)        bad.push('the square-root clock is not squared');
+  if(!(PH_LOW<PH_HIGH))               bad.push('the alkalinity does not fall');
+  if(!(CO2_PCT<1))                    bad.push('the carbon dioxide fraction is not small');
+  if(NCORE!==11)                      bad.push('the cores are not eleven');
+  if(COVERS.length!==3||COVERS.some((c,i)=>i&&c<=COVERS[i-1]))
+                                      bad.push('the three covers are not three increasing depths');
+  if(bad.length) console.error('#091 self-check: '+bad.join(' | '));
+})();
+
+/* ===== the instrument: one beam in section ========================
+   drawn once and never replaced.  Everything after is this beam in a
+   different condition, or a copy of it at another depth.           */
+const RBX=70, RBY=146, RBW=292, RBH=210;
+const BARR=11;                       /* the bar's drawn half-width   */
+
+function beam(o){
+  const k=o.k===undefined?1:o.k;
+  const x=RBX+(o.dx||0), y=RBY+(o.dy||0);
+  const w=o.w||RBW, h=o.h||RBH;
+  const cov=o.cover===undefined?COVERS[1]:o.cover;
+  /* the carbonation front, eaten in from every face it can reach */
+  /* the concrete itself: a body with grains in it, not an empty box */
+  rect(x,y,w,h,H.rgba(H.mix(P.ink,P.bone,0.13),k*0.95));
+  let gs=7;
+  for(let i=0;i<120;i++){
+    gs=(gs*16807)%2147483647;  const u=gs/2147483647;
+    gs=(gs*16807)%2147483647;  const v=gs/2147483647;
+    const gw=4+Math.floor(u*5), gh=3+Math.floor(v*3);
+    const gx=x+4+Math.floor(u*(w-10-gw)), gy=y+4+Math.floor(v*(h-9-gh));
+    rect(gx,gy,gw,gh,dim(i%3?0.66:0.56));
+  }
+  const fd=Math.round((o.front||0)*(h/2));
+  if(fd>0){
+    const fc=H.rgba(H.mix(P.ink,P.bone,0.30),k);
+    rect(x,y,w,fd,fc); rect(x,y+h-fd,w,fd,fc);
+    rect(x,y,fd,h,fc); rect(x+w-fd,y,fd,h,fc);
+  }
+  linePix([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],dim(0.50),1);
+  /* the bar, at its cover depth above the pulled face */
+  const bx=x+w/2, by=y+h-cov;
+  const r=BARR+Math.round((o.swell||0)*BARR);
+  if(o.bar!==false){
+    rect(bx-r,by-r,r*2,r*2,
+         H.rgba(o.rust>0.02?H.mix(P.red,P.ink,0.20):H.mix(P.cyan,P.ink,0.26),
+                k*(o.barK===undefined?1:o.barK)));
+  }
+  /* the cover drawn as a distance, never as a number */
+  if(o.showcov>0.02){
+    const cc=H.rgba(H.mix(P.gold,P.ink,0.16),k*o.showcov);
+    linePix([[x+w-18,by],[x+w-18,y+h]],cc,2);
+    linePix([[x+w-26,by],[x+w-10,by]],cc,2);
+    linePix([[x+w-26,y+h],[x+w-10,y+h]],cc,2);
+  }
+  /* a crack: up from the pulled face, or out from the bar */
+  const c=H.clamp(o.crack||0);
+  if(c>0.02){
+    if(o.fromBar){
+      const tip=y+h-Math.max(0,cov-Math.round(cov*c));
+      const mid=Math.min(tip-1,by+r+Math.round((tip-by-r)*0.55));
+      linePix([[bx,by+r],[bx-3,mid],[bx+2,tip]],
+              H.rgba(H.mix(P.red,P.ink,0.06),k),2);
+    } else {
+      const len=Math.round(h*0.55*c);
+      linePix([[bx+40,y+h],[bx+36,y+h-len*0.6],[bx+42,y+h-len]],
+              H.rgba(H.mix(P.red,P.ink,0.06),k),2);
+    }
+  }
+  return {bx:bx,by:by,r:r,x:x,y:y,w:w,h:h};
+}
+
+/* load arrows: squeezed from the ends, or bent from above */
+function load(o){
+  const k=o.k===undefined?1:o.k, t=H.clamp(o.t||0);
+  const y=RBY+RBH/2, p=Math.round(t*10);
+  if(o.mode==='press'){
+    linePix([[RBX-30+p,y],[RBX-6,y]],H.rgba(H.mix(P.cyan,P.ink,0.26),k),1);
+    linePix([[RBX+RBW+6,y],[RBX+RBW+30-p,y]],H.rgba(H.mix(P.cyan,P.ink,0.26),k),1);
+    px('PRESSED',RBX,RBY-30,14,H.rgba(H.mix(P.cyan,P.ink,0.26),k),null,'"Silkscreen"');
+  } else {
+    linePix([[RBX+RBW/2,RBY-34+p],[RBX+RBW/2,RBY-6]],H.rgba(H.mix(P.red,P.ink,0.20),k),1);
+    linePix([[RBX+RBW/2-6,RBY-14],[RBX+RBW/2,RBY-6],[RBX+RBW/2+6,RBY-14]],
+            H.rgba(H.mix(P.red,P.ink,0.20),k),1);
+    px('BENT',RBX+RBW/2+14,RBY-30,14,H.rgba(H.mix(P.red,P.ink,0.20),k),null,'"Silkscreen"');
+  }
+}
+
+/* ===== the pH scale: fills from below, then drains ================ */
+const SCX=316, SCB=470, SCW=38, SCH=200;
+function scale(o){
+  const k=o.k===undefined?1:o.k, v=o.v;        /* 0..14               */
+  const h=Math.round(SCH*H.clamp(v/14));
+  linePix([[SCX,SCB-SCH],[SCX,SCB],[SCX+SCW,SCB]],dim(0.50),1);
+  if(h>0) rect(SCX+1,SCB-h,SCW-2,h,
+     H.rgba(v>=PH_HIGH?H.mix(P.cyan,P.ink,0.26):H.mix(P.red,P.ink,0.20),k));
+  for(let i=0;i<=14;i+=7)
+    linePix([[SCX-6,SCB-Math.round(SCH*i/14)],[SCX,SCB-Math.round(SCH*i/14)]],dim(0.62),1);
+  px(v.toFixed(0),SCX+SCW+8,SCB-h-8,20,
+     H.rgba(v>=PH_HIGH?H.mix(P.cyan,P.ink,0.26):H.mix(P.red,P.ink,0.20),k),
+     null,'"Silkscreen"');
+  px('PH OF THE',SCX+SCW,SCB-SCH-40,14,dim(0.58),'right','"Silkscreen"');
+  px('PORE WATER',SCX+SCW,SCB-SCH-22,14,dim(0.58),'right','"Silkscreen"');
+  return v;
+}
+
+/* ===== the air, counted out as parts ============================== */
+const AIX=56, AIY=150, AICOL=40, AIROW=25, AIP=8;
+function air(o){
+  const k=o.k===undefined?1:o.k, sep=H.clamp(o.sep||0);
+  const N=AICOL*AIROW;                     /* 1000 parts             */
+  const nco2=Math.max(1,Math.round(N*CO2_PCT/100));   /* 0.4 -> 1    */
+  for(let i=0;i<N;i++){
+    const isco2=(i<nco2);
+    const cx=AIX+(i%AICOL)*AIP, cy=AIY+Math.floor(i/AICOL)*AIP;
+    if(isco2){
+      rect(cx-2,cy-2,8,8,H.rgba(H.mix(P.gold,P.ink,0.16),k));
+      linePix([[cx-7,cy-7],[cx+11,cy-7],[cx+11,cy+11],[cx-7,cy+11],[cx-7,cy-7]],
+              H.rgba(H.mix(P.gold,P.ink,0.16),k*0.55),1);
+    } else rect(cx,cy,4,4,H.rgba(H.mix(P.bone,P.ink,0.80),k*(1-sep*0.55)));
+  }
+  return nco2;
+}
+
+/* ===== eleven cores, each with its own threshold mark ============= */
+const CRX=52, CRW=20, CRP=30, CRY=180, CRH=170;
+const CRMARK=(()=>{ let s=19, a=[];
+  for(let i=0;i<NCORE;i++){ s=(s*16807)%2147483647; a.push(0.18+(s%1000)/1000*0.64); }
+  return a; })();
+function cores(o){
+  const k=o.k===undefined?1:o.k, n=Math.round(H.clamp(o.n)*NCORE);
+  for(let i=0;i<n;i++){
+    const x=CRX+i*CRP;
+    rect(x,CRY,CRW,CRH,H.rgba(H.mix(P.ink,P.bone,0.13),k*0.95));
+    let cs=11+i*97;
+    for(let j=0;j<16;j++){
+      cs=(cs*16807)%2147483647; const u=cs/2147483647;
+      cs=(cs*16807)%2147483647; const v=cs/2147483647;
+      rect(x+2+Math.floor(u*(CRW-8)),CRY+3+Math.floor(v*(CRH-8)),5,4,dim(j%3?0.66:0.56));
+    }
+    linePix([[x,CRY],[x,CRY+CRH],[x+CRW,CRY+CRH],[x+CRW,CRY]],dim(0.56),1);
+    if(o.marks>0.02){
+      const y=CRY+Math.round(CRH*CRMARK[i]);
+      rect(x,y,CRW,4,H.rgba(H.mix(P.red,P.ink,0.20),k*o.marks));
+    }
+  }
+  if(o.std>0.02){
+    const y=CRY+Math.round(CRH*0.5);
+    linePix([[CRX-8,y],[CRX+NCORE*CRP,y]],H.rgba(H.mix(P.gold,P.ink,0.16),k*o.std),1);
+  }
+  return n;
+}
+
+/* ===== the swelling block, against its own original outline ======= */
+const SWX=80, SWB=460, SWU=24;
+function swell(o){
+  const k=o.k===undefined?1:o.k, f=H.clamp(o.f||0);
+  const base=4;                               /* 4x4 units of iron   */
+  const ratio=1+(o.target-1)*f;
+  const side=Math.round(base*SWU*Math.sqrt(ratio));
+  rect(SWX,SWB-side,side,side,H.rgba(H.mix(P.red,P.ink,0.20),k*0.85));
+  linePix([[SWX,SWB-base*SWU],[SWX+base*SWU,SWB-base*SWU],
+           [SWX+base*SWU,SWB],[SWX,SWB],[SWX,SWB-base*SWU]],
+          H.rgba(H.mix(P.cyan,P.ink,0.26),k),1);
+  return ratio;
+}
+
+const Q={open:{cx:216,cy:430,ground:500}};
+
+/* ===== the cold open: one beam, whole, nothing labelled =========== */
+function COLDOPEN(UU,gag){
+  const k=H.clamp(UU.mp(0.30,VO[0].z+0.10));
+  const g=Math.max(H.clamp(gag),H.clamp(UU.mp(VO[0].z+0.12,BEAT.PULL.sc-0.35)));
+  beam({k:k,dx:96-RBX,dy:392-RBY,w:240,h:116,cover:40,
+        bar:g>0.15,barK:g,crack:g});
+}
+
+/* ===== the piece's declarations ==================================== */
+const PARK=[376,598];
+const SPOTS=(()=>{ const S=[{n:0, x:DLG[0]+54, y:DLG[1]+18, s:16, r:[216,560]}];
+  for(let i=1;i<VO.length;i++) S.push({n:i, x:PX+26, y:CAPY, s:CAPSZ, r:PARK});
+  return S; })();
+const ACTS=(()=>{ const A=[];
+  A.push({t0:+(VO[2].t[2]-0.25).toFixed(3), t1:+(VO[2].t[2]+1.30).toFixed(3),
+          a:[320,470], b:[RBX+RBW/2,RBY+RBH-COVERS[1]], r:PARK});
+  A.push({t0:+(VO[16].t[1]-0.25).toFixed(3), t1:+(VO[16].t[1]+1.30).toFixed(3),
+          a:[320,470], b:[RBX+RBW/2,RBY+RBH-10], r:PARK});
+  return A; })();
+
+const CAPS=[['PULL IT AND IT OPENS.',1,6],
+            ['SO THE STEEL GOES THERE.',2,6],
+            ['BARE STEEL RUSTS IN A SEASON.',3,7],
+            ['THE WATER IS ALKALINE.',4,6],
+            ['A FILM A FEW ATOMS THICK.',5,6],
+            ['AIR IS 0.04% CARBON DIOXIDE.',6,7],
+            ['LIME BECOMES CHALK.',7,5],
+            ['BEHIND THE FRONT, BELOW TEN.',8,7],
+            ['TWICE AS DEEP, FOUR TIMES AS LONG.',9,8],
+            ['COVER IS THE ONLY THING.',10,6],
+            ['SALT DOES NOT WAIT.',11,5],
+            ['ELEVEN CORES DISAGREE.',12,6],
+            ['THE IRON CHANGES MINERAL.',13,6],
+            ['TWICE THE ROOM. NEARER THREE.',14,7],
+            ['THE BAR IS A JACK.',15,5],
+            ['THE RUST WAS THERE FIRST.',16,6]];
+const BOOSTS=[[1,6,1.56,0.42],[2,6,1.52,0.38],[3,7,1.58,0.44],
+              [4,6,1.60,0.46],[5,6,1.54,0.40],[6,7,1.56,0.42],
+              [7,5,1.52,0.38],[8,7,1.60,0.46],[9,8,1.58,0.44],
+              [10,6,1.54,0.40],[11,5,1.56,0.42],[12,6,1.52,0.38],
+              [13,6,1.60,0.46],[14,7,1.58,0.44],[15,5,1.54,0.40],
+              [16,6,1.56,0.42]];
+const BEATLABEL=(T)=>
+    T<BEAT.PULL.sc  ? 'ONE BEAM, IN SECTION'
+  : T<BEAT.BARE.sc  ? 'PRESSED, THEN BENT'
+  : T<BEAT.FILM.sc  ? 'THIS BAR DOES NOT RUST'
+  : T<BEAT.AIR.sc   ? 'A FILM OF A FEW ATOMS'
+  : T<BEAT.CLOCK.sc ? '0.04% OF THE AIR'
+  : T<BEAT.SALT.sc  ? 'TWICE AS DEEP, 4x TIME'
+  : T<BEAT.SWELL.sc ? 'SALT DOES NOT WAIT'
+  : T<BEAT.JACK.sc  ? 'IT CHANGES MINERAL'
+  : T<BEAT.END.sc   ? 'THE BAR IS A JACK'
+  :                   'THE RUST WAS THERE FIRST';
+const WINNAME='rebar';
+const MUSIC=[88,[87.31,110.00,130.81,164.81,130.81,116.54,110.00,87.31]];
+function SCORE_EVENTS(add,w){
+  add(w(1,3),'knock');
+  add(w(1,8),'crack');
+  for(let i=0;i<5;i++) add(VO[2].t[2]+i*0.34,'click');
+  for(let i=0;i<8;i++) add(VO[3].t[3]+i*0.28,'crumble');
+  add(w(4,5),'blip',0);
+  for(let i=0;i<6;i++) add(VO[5].t[2]+i*0.28,'tag',i%4);
+  for(let i=0;i<10;i++) add(VO[6].t[2]+i*0.20,'sub',i%3);
+  for(let i=0;i<8;i++) add(VO[7].t[2]+i*0.26,'crumble');
+  add(w(9,4),'mos');
+  for(let i=0;i<6;i++) add(VO[11].t[2]+i*0.26,'splash');
+  for(let i=0;i<NCORE;i++) add(VO[12].t[2]+i*0.18,'click');
+  for(let i=0;i<7;i++) add(VO[14].t[2]+i*0.26,'note',i%3);
+  add(w(15,4),'zap',0);
+  add(BEAT.END.sc+0.3,'crack');
+}
+/* ===== THE SHARED EXPLAINER SHELL, part 1 of 2 =====
+   Every piece in this library opened with the same ~150 lines: the typing
+   helpers, the caption stack, the boost table, the cold-open frame, the
+   program window and the clip. Thirty-one copies of it drifted exactly the
+   way honey and halloumi drifted before cathode-lib existed, which is the
+   argument this file is the answer to.
+
+   The piece supplies, from _body.js:
+     COLDOPEN(U,gag)   draw the desktop object and its gag. The card, the
+                       press and the myth stamp are HERE, not there.
+     CAPS              [[text, sentence, word], ...] -- abridged clauses
+     BOOSTS            [[sentence, word, amount, seconds], ...]
+     BEATLABEL(T)      the status bar's middle segment
+     WINNAME           the program window's title, through winTitle()
+   ...and the beat bodies, in _beats.js, which is spliced in between this
+   file and _xtail.js so it shares this function's scope.                 */
+function explainer(ctx,W2,Hh,t){
+  const T=Math.floor(t*12)/12, M=t;
+  const mp=(a,b)=>H.clamp((M-a)/(b-a));
+  const wordAt=(n,i)=>VO[n].t[i];
+  const after=(n,i)=>t>=VO[n].t[i];
+  const said=(n,a,b)=>{const v=VO[n];const lo=a||0,hi=(b===undefined?v.w.length:b);
+    let o=[];for(let i=lo;i<hi;i++) if(t>=v.t[i]) o.push(v.w[i]);return o.join(' ');};
+  let CARET=null;
+  const typeLine=(n,x,y,size,col,shadow,font,a,b)=>{
+    const str=said(n,a,b); const v=VO[n];
+    const lo=a||0, hi=(b===undefined?v.w.length:b);
+    const live=t>=v.t[lo]&&t<=v.z+0.25;
+    const w=str?(shadow?pxShadow(str,x,y,size,col,shadow,null,font):px(str,x,y,size,col,null,font)):0;
+    if(live) CARET={x:x+w+Math.round(size*0.35),y:y,h:size,col:col};
+    return w;};
+  const typeWrap=(n,x,y,size,col,shadow,font,perLine)=>{
+    const ws=VO[n].w, lim=perLine||CAPCH;
+    const rows=[]; let cur=[], len=0;
+    ws.forEach((wd,i)=>{ if(len+wd.length+1>lim&&cur.length){rows.push(cur);cur=[];len=0;}
+                         cur.push(i); len+=wd.length+1; });
+    if(cur.length)rows.push(cur);
+    rows.forEach((rw,k)=>
+      typeLine(n,x,y+k*Math.round(size*1.5),size,col,shadow,font,rw[0],rw[rw.length-1]+1));
+  };
+  const capLine=(str,n,i,x,y,size,col,shadow,font,span)=>{
+    if(!after(n,i)) return 0;
+    const t0=VO[n].t[i], t1=t0+(span||Math.max(0.45,str.length*0.042));
+    const cut=str.slice(0,Math.max(1,Math.round(H.clamp((t-t0)/(t1-t0))*str.length)));
+    const w=shadow?pxShadow(cut,x,y,size,col,shadow,null,font):px(cut,x,y,size,col,null,font);
+    if(t<t1+0.30) CARET={x:x+w+Math.round(size*0.35),y:y,h:size,col:col};
+    return w;};
+  /* The one line that centres a measured string. px(...,'center') centres the
+     ADVANCE width, which is what you want; this exists so a caller that needs
+     the x can have it without measuring twice. */
+  const mid=(str,size,font)=>Math.round(LW/2-glyph(str,size,font||'"Silkscreen"').w/2);
+  const CLICK=VO[VO.length-1].z+0.52, SHUT=CLICK+0.15;
+  const LASTV=VO.length-1;
+
+  /* ===== THE TAKEAWAY STACK -- abridged clauses, never the sentence.
+     Three at a time, each typing in under the one before it and staying, the
+     oldest dimming off the top, so a viewer who looks up mid-piece can see
+     what has been established and a muted viewer has a running summary. ==== */
+  const capStack=()=>{
+    if(after(LASTV,0)) return;
+    const fired=CAPS.filter(c=>after(c[1],c[2]));
+    if(!fired.length) return;
+    const show=fired.slice(-3);
+    show.forEach((c,k)=>{
+      const newest=(k===show.length-1), age=show.length-1-k;
+      const y=CAPY+k*26;
+      const col=newest?P.gold:H.mix(P.gold,P.ink,0.34+age*0.16);
+      if(newest) capLine('· '+c[0],c[1],c[2],PX+26,y,CAPSZ,H.rgba(col),null,
+                         '"VT323"',Math.max(0.5,c[0].length*0.040));
+      else       px('· '+c[0],PX+26,y,CAPSZ,H.rgba(col),null,'"VT323"');
+    });
+  };
+
+  let boost=1;
+  for(const b of BOOSTS){ const t0=wordAt(b[0],b[1]);
+    if(t>t0&&t<t0+(b[3]||0.32)) boost=b[2]; }
+
+  const U={T:T,M:M,t:t,mp:mp,wordAt:wordAt,after:after,said:said,
+           typeLine:typeLine,typeWrap:typeWrap,capLine:capLine,mid:mid,
+           caret:(c)=>{CARET=c;}};
+  const O=Q.open;
+  const okT=VO[0].z+0.52;
+  const FIRST=Object.keys(BEAT)[PIECE.part?2:1];
+  const dlgOut=BEAT[FIRST].sc-0.30;
+  const gag=H.clamp((M-(okT+0.72))/Math.max(0.001,(dlgOut-0.14)-(okT+0.72)));
+  deskSky(T,O.ground);
+
+  /* --- THE COLD OPEN. The object is already there, on the ground line, with
+     the card above it; OK is pressed and the card closes on the press; half a
+     second of nothing; then the object does its one trick. A SERIES PART has
+     no card of its own -- its card asks the series question, and partCard()
+     draws it LAST of the cold open, because a Win95 window is in front of the
+     desktop, always. --- */
+  if(T<dlgOut){
+    if(!PIECE.part) mythStamp(t);
+    COLDOPEN(U,gag);
+    if(PIECE.part) partCard(T,M,t);
+    else if(T<dlgOut-0.02&&M<okT+0.30){
+      const rr=winFrame(DLG[0],DLG[1],DLG[2],DLG[3],'Good To Know Tho',true);
+      winIcon(rr.x+10,rr.y+11,'?');
+      INCHROME=true;
+      typeWrap(0,rr.x+52,rr.y+14,16,'#000',null,'"Silkscreen"',24);
+      button(rr.x+rr.w/2-32,rr.y+rr.h-28,64,20,'OK',M>=okT);
+      INCHROME=false;
+    }
+  }
+
+  if(T>=dlgOut&&T<SHUT){
+    const done=T>=BEAT.END.sc;
+    /* The program window's title bar is the STRAND badge (v4.21) -- the same
+       slot a series part puts its series question in. */
+    const r=winFrame(8,8,PW+8,PH+34,
+                     PIECE.part?PIECE.part.series:winTitle(WINNAME),!done);
+    const CX=r.x,CY=r.y,CWd=r.w,CHd=r.h-18;
+    rect(CX,CY,CWd,CHd,P.ink);bevel(CX,CY,CWd,CHd,'field');
+    statusBar(r,T,BEATLABEL(T));
+    B.save();B.beginPath();B.rect(CX+2,CY+2,CWd-4,CHd-4);B.clip();
+    const HEAD=(s)=>px(s,216,IT+4,16,dim(0.16),'center','"Silkscreen"');
+    const MID=H.rgba(H.mix(P.bone,P.ink,0.40));
+    const FAINT=H.rgba(H.mix(P.bone,P.ink,0.58));
+    const GOLD=H.rgba(H.mix(P.gold,P.ink,0.16));
+    const CYAN=H.rgba(H.mix(P.cyan,P.ink,0.26));
+    const RED=H.rgba(H.mix(P.red,P.ink,0.20));
+    const NOTE=(s,y)=>px(s,376,y,14,H.rgba(H.mix(P.bone,P.ink,0.64)),'right','"Silkscreen"');
+    const CARD=(x,y,w,h)=>{ rect(x,y,w,h,H.rgba(H.mix(P.ink,P.bone,0.04),0.97));
+      linePix([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],dim(0.66),1); };
+
+    /* ============ PULL -- pressed, then bent, then the bar goes in == */
+    if(T>=BEAT.PULL.sc&&T<BEAT.BARE.sc){
+      HEAD('PRESSED, THEN BENT');
+      const a=H.clamp(mp(VO[1].t[1],VO[1].t[4]));       /* squeezed     */
+      const b=H.clamp(mp(VO[1].t[4],VO[1].z));          /* bent, opens  */
+      const c=H.clamp(mp(VO[2].t[3],VO[2].z));          /* the bar goes */
+      beam({k:1,bar:c>0.05,barK:c,crack:b*(1-c*0.9)});
+      load({k:a>0.05&&b<0.05?1:0.38,t:a,mode:'press'});
+      if(b>0.05) load({k:1,t:b,mode:'bend'});
+      if(a>0.5&&b<0.05) px('NOTHING HAPPENS',RBX,RBY+RBH+16,14,CYAN,null,'"Silkscreen"');
+      if(b>0.5&&c<0.1) px('IT OPENS ON THE PULLED FACE',RBX,RBY+RBH+16,14,RED,null,'"Silkscreen"');
+      if(c>0.4) px('THE STEEL GOES WHERE IT IS PULLED',RBX,RBY+RBH+16,14,CYAN,null,'"Silkscreen"');
+      if(c>0.8){ CARD(56,410,330,34);
+        px('PRESSED IT HOLDS. PULLED IT OPENS.',66,416,14,MID,null,'"Silkscreen"'); }
+      NOTE('ONE BEAM, IN SECTION',560);
+    }
+
+    /* ============ BARE -- a copy of the same bar, outdoors ========== */
+    if(T>=BEAT.BARE.sc&&T<BEAT.FILM.sc){
+      HEAD('THIS BAR DOES NOT RUST');
+      const a=H.clamp(mp(VO[3].t[3],VO[3].z));
+      beam({k:1});
+      /* the same bar, bare, standing beside the beam and browning */
+      const by=RBY+RBH+40;
+      rect(RBX+40,by,200,22,H.rgba(H.mix(P.cyan,P.ink,0.26),1));
+      rect(RBX+40,by,Math.round(200*a),22,H.rgba(H.mix(P.red,P.ink,0.20),1));
+      px('THE SAME BAR, BARE',RBX+40,by+30,14,RED,null,'"Silkscreen"');
+      if(a>0.6) px('ONE SEASON',RBX+40,by+52,20,RED,null,'"Silkscreen"');
+      if(a>0.8) px('THE ONE INSIDE HAS NOT CHANGED',RBX,RBY+RBH+10,14,CYAN,null,'"Silkscreen"');
+      NOTE('SO SOMETHING IN THERE IS HOLDING IT',560);
+    }
+
+    /* ============ FILM -- the pore water, and a film a few atoms ==== */
+    if(T>=BEAT.FILM.sc&&T<BEAT.AIR.sc){
+      HEAD('THE WATER IS ALKALINE');
+      const a=H.clamp(mp(VO[4].t[3],VO[4].z));
+      const b=H.clamp(mp(VO[5].t[2],VO[5].z));
+      scale({k:1,v:PH_HIGH*a+0.4*a});
+      /* the bar's own surface, blown up, with the exaggeration printed */
+      const sx=56, sy=206, sw=164, sh=96;
+      rect(sx,sy,sw,sh,H.rgba(H.mix(P.cyan,P.ink,0.26),0.62));
+      if(b>0.02) rect(sx,sy-Math.round(10*b),sw,Math.round(10*b),GOLD);
+      linePix([[sx,sy+sh],[sx,sy],[sx+sw,sy],[sx+sw,sy+sh]],dim(0.50),1);
+      px('IRON',sx+6,sy+sh-22,14,H.rgba(P.ink),null,'"Silkscreen"');
+      if(b>0.4){
+        px('A FILM, A FEW ATOMS THICK',sx,sy-34,14,GOLD,null,'"Silkscreen"');
+        px('AT TRUE SCALE IT IS INVISIBLE',sx,sy+sh+14,14,FAINT,null,'"Silkscreen"');
+      }
+      if(a>0.97) px('ALKALINE, ABOVE '+PH_HIGH,376,SCB+10,20,CYAN,'right','"Silkscreen"');
+      NOTE('IT IS NOT THE CONCRETE. IT IS THE WATER.',560);
+    }
+
+    /* ============ AIR -- 0.04%, lime to chalk, a front inward ======= */
+    if(T>=BEAT.AIR.sc&&T<BEAT.CLOCK.sc){
+      const a=H.clamp(mp(VO[6].t[2],VO[6].z));
+      const b=H.clamp(mp(VO[7].t[2],VO[7].z));
+      const c=H.clamp(mp(VO[8].t[2],VO[8].z));
+      if(b<0.05){
+        HEAD(CO2_PCT+'% OF THE AIR');
+        const n=air({k:1,sep:a});
+        px('A THOUSAND PARTS OF ORDINARY AIR',AIX,AIY+AIROW*AIP+16,14,FAINT,null,'"Silkscreen"');
+        if(a>0.5){
+          px('CARBON DIOXIDE',AIX,AIY+AIROW*AIP+40,14,GOLD,null,'"Silkscreen"');
+          px(CO2_PCT+'%',AIX,AIY+AIROW*AIP+62,32,GOLD,null,'"Silkscreen"');
+        }
+        NOTE('ALONG ROADS IT CAN REACH '+CO2_ROAD+'%',560);
+      } else {
+        HEAD('LIME BECOMES CHALK');
+        beam({k:1,front:b*0.34,w:226});
+        px('THE FRONT BUILDS INWARD',RBX,RBY+RBH+16,14,GOLD,null,'"Silkscreen"');
+        if(c>0.05){
+          scale({k:1,v:PH_HIGH+0.4-(PH_HIGH+0.4-(PH_LOW-1.2))*c});
+          px('BEHIND IT, BELOW '+PH_LOW,56,SCB-60,14,RED,null,'"Silkscreen"');
+          px('THE FILM LETS GO',56,SCB-38,20,RED,null,'"Silkscreen"');
+          if(c>0.8) px('BUT THE FRONT HAS NOT REACHED THE BAR',56,SCB+20,14,FAINT,null,'"Silkscreen"');
+        }
+        NOTE('THE PROTECTION IS A DEPTH',560);
+      }
+    }
+
+    /* ============ CLOCK -- sqrt(t), and three cover depths ========= */
+    if(T>=BEAT.CLOCK.sc&&T<BEAT.SALT.sc){
+      const a=H.clamp(mp(VO[9].t[2],VO[9].z));
+      const b=H.clamp(mp(VO[10].t[2],VO[10].z));
+      if(b<0.05){
+        HEAD('TWICE AS DEEP, FOUR TIMES AS LONG');
+        beam({k:1,front:0.34*Math.sqrt(H.clamp(a*2))});
+        /* the clock beside it */
+        const cy=420, cw=300;
+        linePix([[56,cy],[56+cw,cy]],dim(0.56),1);
+        rect(56,cy-8,Math.round(cw*H.clamp(a*2)/2),6,GOLD);
+        px('TIME',56,cy+8,14,FAINT,null,'"Silkscreen"');
+        if(a>0.3){
+          linePix([[56+cw/4,cy-20],[56+cw/4,cy+4]],CYAN,1);
+          px('DEPTH',56+cw/4+6,cy-36,14,CYAN,null,'"Silkscreen"');
+        }
+        if(a>0.55){
+          linePix([[56+cw,cy-20],[56+cw,cy+4]],RED,1);
+          px(DEPTH_X+'x DEPTH',56+cw,cy-36,14,RED,'right','"Silkscreen"');
+          px(TIME_X+'x THE TIME',56+cw,cy+26,20,RED,'right','"Silkscreen"');
+        }
+        NOTE('TWICE THE DEPTH, FOUR TIMES THE TIME',560);
+      } else {
+        HEAD('COVER IS THE ONLY THING');
+        for(let i=0;i<3;i++){
+          beam({k:1,dx:-14+i*0,dy:-40+i*150,w:300,h:124,cover:COVERS[i],
+                front:0.30*b,showcov:b});
+          if(b>0.6&&i===0) px('FIRST',362,RBY+22,14,RED,null,'"Silkscreen"');
+        }
+        NOTE('NO DEPTH IS NAMED: IT IS A DISTANCE',584);
+      }
+    }
+
+    /* ============ SALT -- it does not wait, and nothing agrees ====== */
+    if(T>=BEAT.SALT.sc&&T<BEAT.SWELL.sc){
+      const a=H.clamp(mp(VO[11].t[2],VO[11].z));
+      const b=H.clamp(mp(VO[12].t[2],VO[12].z));
+      if(b<0.05){
+        HEAD('SALT DOES NOT WAIT');
+        const g=beam({k:1,front:0.22});
+        /* salt water soaking straight through to the bar */
+        for(let i=0;i<7;i++){
+          const u=H.clamp(a*1.6-i*0.07);
+          if(u<0.02) continue;
+          const x=RBX+60+i*28;
+          const sy=RBY+Math.round((g.by-RBY)*u);
+          linePix([[x+2,RBY],[x+2,sy]],H.rgba(H.mix(P.gold,P.ink,0.16),0.34),1);
+          rect(x,sy,5,10,H.rgba(H.mix(P.gold,P.ink,0.16),0.95));
+        }
+        if(a>0.75) px('IT REACHES THE BAR AHEAD OF THE FRONT',RBX,RBY+RBH+16,14,RED,null,'"Silkscreen"');
+        px('DISSOLVED, AND STRAIGHT THROUGH',RBX,RBY-24,14,CYAN,null,'"Silkscreen"');
+        NOTE('IT BREAKS THE FILM DIRECTLY',560);
+      } else {
+        HEAD('ELEVEN CORES, ONE PATCH');
+        cores({k:1,n:b,marks:H.clamp(b*2-0.9),std:H.clamp(b*2-1.3)});
+        if(b>0.5) px('ONE TUNNEL, ONE TO TWO SQUARE METRES',CRX,CRY+CRH+16,14,FAINT,null,'"Silkscreen"');
+        if(b>0.7){
+          px('THE STANDARDS PRINT ONE',CRX,CRY+CRH+44,14,GOLD,null,'"Silkscreen"');
+          px(CCRIT+'% BY WEIGHT OF CEMENT',CRX,CRY+CRH+66,20,GOLD,null,'"Silkscreen"');
+        }
+        if(b>0.9) px('NO TWO OF THESE AGREE',CRX,CRY-26,14,RED,null,'"Silkscreen"');
+        NOTE('A TABULATED VALUE, NOT A MEASUREMENT',584);
+      }
+    }
+
+    /* ============ SWELL -- it changes mineral, and needs the room === */
+    if(T>=BEAT.SWELL.sc&&T<BEAT.JACK.sc){
+      HEAD('IT CHANGES MINERAL');
+      const a=H.clamp(mp(VO[13].t[2],VO[13].z));
+      const b=H.clamp(mp(VO[14].t[2],VO[14].z));
+      const tgt=b>0.55?PBR_WET:PBR_DRY;
+      beam({k:0.5,dy:-46,h:140,front:0.3,rust:1});
+      const r=swell({k:1,f:Math.max(a*0.4,b),target:tgt});
+      px('THE SAME IRON',266,296,14,FAINT,null,'"Silkscreen"');
+      px(r.toFixed(2)+'x',266,316,32,RED,null,'"Silkscreen"');
+      px('THE ROOM',266,356,14,RED,null,'"Silkscreen"');
+      px('ORIGINAL SIZE',266,392,14,CYAN,null,'"Silkscreen"');
+      if(b>0.2) px(b>0.55?'WITH WATER':'ANHYDROUS',266,414,14,RED,null,'"Silkscreen"');
+      if(b>0.75){ CARD(56,480,316,56);
+        px('COMPUTED FROM UNIT CELLS,',66,486,14,MID,null,'"Silkscreen"');
+        px('NOT TAKEN FROM A TABLE',66,508,14,CYAN,null,'"Silkscreen"'); }
+      NOTE('ANHYDROUS OXIDE TO OXYHYDROXIDE',560);
+    }
+
+    /* ============ JACK -- the bar pushes, the concrete gives ======== */
+    if(T>=BEAT.JACK.sc&&T<BEAT.END.sc){
+      HEAD('THE BAR IS A JACK');
+      const a=H.clamp(mp(VO[15].t[2],VO[15].z));
+      const g=beam({k:1,front:0.3,rust:1,swell:a*1.1,
+                    crack:H.clamp(a*1.6-0.5),fromBar:true});
+      /* grains driven apart along the shortest path to the surface */
+      for(let i=0;i<12;i++){
+        const sd=i<6?-1:1, j=i%6;
+        const bx=g.bx+sd*(g.r+8+j*12), by2=g.by-16+(j%3)*14;
+        rect(bx+Math.round(sd*a*11),by2,6,5,dim(0.64));
+      }
+      /* where the crack lands, the face chips */
+      if(a>0.6){
+        const sp=H.clamp((a-0.6)/0.4);
+        rect(g.bx+34,g.y+g.h-Math.round(5*sp),14,Math.round(5*sp),
+             H.rgba(H.mix(P.red,P.ink,0.06),0.8));
+      }
+      if(a>0.5) px('OUTWARD, ALONG THE SHORTEST PATH',RBX,RBY+RBH+16,14,RED,null,'"Silkscreen"');
+      if(a>0.75){ CARD(56,420,316,56);
+        px('A CHEMICAL PROCESS BECOMES',66,426,14,MID,null,'"Silkscreen"');
+        px('A MECHANICAL ONE',66,448,14,CYAN,null,'"Silkscreen"'); }
+      NOTE('THE CONCRETE IS WHAT IT PUSHES AGAINST',560);
+    }
+
+    /* ============ END ============================================== */
+    if(T>=BEAT.END.sc){
+      beam({k:1,front:0.3,rust:1,swell:1.1,crack:1,fromBar:true});
+      px('THE SPLIT RUNS BAR TO SURFACE',RBX,RBY+RBH+16,14,RED,null,'"Silkscreen"');
+      CARD(56,400,316,104);
+      const BL=['ALKALINE WATER HELD THE FILM',
+                'THE FRONT SPENT THE COVER',
+                'THE IRON NEEDED MORE ROOM',
+                'THE CRACK CAME LAST'];
+      BL.forEach((s,i)=>{ const kk=H.clamp(mp(BEAT.END.sc+0.5+i*0.8,BEAT.END.sc+1.1+i*0.8));
+        if(kk>0.02) px('· '+s,66,408+i*24,14,H.rgba(H.mix(P.bone,P.ink,0.36),kk),null,'"Silkscreen"'); });
+      NOTE('THE RUST WAS THERE FIRST',560);
+    }
+    capStack();
+    B.restore();
+  }
+  endCard(T,M,SHUT,'it is now safe to','close this window.');
+
+  /* --- the pointer. Hold, then move: sit still and make one decisive move in
+     the last 0.55s before it is needed, rather than drifting across the middle
+     of the diagram for the whole gap. A resting hand drifts +/-1px on two slow
+     out-of-phase sines, because a frozen bitmap is not a hand. --- */
+  const K2=PTRACK, APPROACH=0.70;
+  let cx=K2[0].x, cy=K2[0].y, still=true;
+  for(let i=0;i<K2.length;i++){
+    if(M<K2[i].t){ cx=K2[Math.max(0,i-1)].x; cy=K2[Math.max(0,i-1)].y; break; }
+    if(i===K2.length-1){ cx=K2[i].x; cy=K2[i].y; break; }
+    if(M>=K2[i+1].t) continue;
+    const seg=K2[i+1].t-K2[i].t;
+    if(K2[i+1].d){ still=false;
+      const e=H.ease.inOut(H.clamp((M-K2[i].t)/Math.max(0.001,seg)));
+      cx=Math.round(H.lerp(K2[i].x,K2[i+1].x,e)); cy=Math.round(H.lerp(K2[i].y,K2[i+1].y,e));
+    } else {
+      const go=K2[i+1].t-Math.min(APPROACH,seg);
+      if(M<=go){ cx=K2[i].x; cy=K2[i].y; }
+      else { still=false;
+        const e=H.ease.inOut(H.clamp((M-go)/Math.max(0.001,K2[i+1].t-go)));
+        cx=Math.round(H.lerp(K2[i].x,K2[i+1].x,e)); cy=Math.round(H.lerp(K2[i].y,K2[i+1].y,e)); }
+    }
+    break;
+  }
+  if(still){ cx+=Math.round(Math.sin(M*1.07)); cy+=Math.round(Math.sin(M*0.73+1.3)); }
+  window.pointerPos=()=>({x:cx,y:cy,caret:!!CARET});
+  if(!CARET){ const S=SESSION_SPANS.find(q=>M>=q.a&&M<=q.z);
+    if(S) CARET={x:S.x,y:S.y,h:S.s,col:'#ffffff'}; }
+  if(CARET){ const d=M-Math.floor(M);
+    if(d<0.55){ B.fillStyle=CARET.col; B.fillRect(CARET.x,CARET.y,2,CARET.h); } }
+
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,W2,Hh);
+  ctx.drawImage(BUF,0,0,LW,LH,0,0,W2,Hh);
+  glass(ctx,W2,Hh,t,boost);
+}
+
+/* ===== THE SCORE_EVENTS =====
+   Every key is from the closed bank -- click snap open blip knock tag draw zap
+   mos crack crumble splash sub buzz moo note bass. An invented name is simply
+   a beat with no sound on it: both players wrap each event in try/catch, so
+   the ONLY signal is the render printing "(1 failed)", and a render that
+   prints anything but "(0 failed)" does not ship (v4.20).
+
+   The piece supplies SCORE_EVENTS(add,w) for its own events, and MUSIC = [bpm, [the
+   figure, in Hz]]. */
+function buildScore(){
+  const E=[],add=(t,k,n)=>E.push({t:+t.toFixed(3),k,n});
+  const w=(n,i)=>VO[n].t[i];
+  const LAST=VO.length-1;
+  const FIRST=Object.keys(BEAT)[PIECE.part?2:1];
+  add(0.05,'open');
+  PTRACK.forEach(q=>{ if(q.c) add(q.t,'click'); });
+  RINGS.forEach(q=>add(q.t,'click'));
+  add(BEAT[FIRST].sc-0.35,'open'); add(BEAT.END.sc-0.30,'open');
+  add(VO[LAST].z+0.30,'snap'); add(VO[LAST].z+0.52,'click'); add(VO[LAST].z+0.67,'open');
+  // a print blip on every word of every sentence that carries a caption
+  [...new Set(CAPS.map(c=>c[1]))].forEach(n=>VO[n].t.forEach((tt,i)=>add(tt,'blip',i)));
+  add(VO[0].z+0.52,'snap');
+  SCORE_EVENTS(add,w);
+  for(const k in BEAT) if(BEAT[k].sc>0) add(BEAT[k].sc,'mos');
+  const E8=30/MUSIC[0], FIG=MUSIC[1];
+  for(let i=0,tt=BEAT[FIRST].sc;tt<VO[VO.length-2].t[0];i++,tt+=E8){
+    add(tt,'note',FIG[i%FIG.length]*((i%16)<8?1:1.5));
+    if(i%8===0) add(tt,'bass',FIG[0]/2);
+  }
+  E.sort((a,b)=>a.t-b.t); return E;
+}
