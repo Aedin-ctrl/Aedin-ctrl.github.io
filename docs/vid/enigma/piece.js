@@ -308,10 +308,13 @@ function strips(o){
     rect(SX-6,KY-6,Math.round(L*SADV)+12,26,H.rgba(H.mix(P.ink,P.bone,0.05),k));
     px(CRIB,SX,KY,14,H.rgba(H.mix(P.gold,P.ink,0.18),k*o.crib),null,'"Silkscreen"');
     /* every column where the guess lands on its own self */
+    /* the mark goes in the GAP between the strips and in short ticks
+       above and below: nothing may cross either row of letters. */
     if(o.marks) for(let i=0;i<L;i++) if(CIPH[off+i]===CRIB[i]){
-      rect(scx(i)-5,CY-8,10,KY-CY+22,H.rgba(H.mix(P.red,P.ink,0.22),k*0.34));
-      linePix([[scx(i)-5,CY-6],[scx(i)+5,KY+18]],H.rgba(H.mix(P.red,P.ink,0.18),k),2);
-      linePix([[scx(i)+5,CY-6],[scx(i)-5,KY+18]],H.rgba(H.mix(P.red,P.ink,0.18),k),2);
+      rect(scx(i)-5,CY-12,10,4,H.rgba(H.mix(P.red,P.ink,0.18),k));
+      rect(scx(i)-5,KY+14,10,4,H.rgba(H.mix(P.red,P.ink,0.18),k));
+      linePix([[scx(i)-6,210],[scx(i)+6,226]],H.rgba(H.mix(P.red,P.ink,0.18),k),2);
+      linePix([[scx(i)+6,210],[scx(i)-6,226]],H.rgba(H.mix(P.red,P.ink,0.18),k),2);
     }
   }
 }
@@ -335,7 +338,7 @@ const KB=[['ROTOR ORDERS',ORDERS,1],['START POSITIONS',POSNS,3],
 function stack(o){
   const k=H.clamp(o.k), eat=H.clamp(o.eat||0);
   KB.forEach((b,i)=>{
-    const h=18+b[2]*5, y=140+i*62;
+    const h=18+b[2]*5, y=140+i*72;
     const w=Math.round(KBW*(1-eat*(i===2?0.86:0.5)));
     rect(KBX,y,w,h,H.rgba(H.mix(P.bone,P.ink,0.54),k));
     linePix([[KBX,y],[KBX+w,y],[KBX+w,y+h],[KBX,y+h],[KBX,y]],dim(0.30),k);
@@ -347,22 +350,23 @@ function stack(o){
 const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const PAIRS=[['A','R'],['B','D'],['C','O'],['E','J'],['F','N'],['G','T'],
              ['H','K'],['I','V'],['L','M'],['P','W'],['Q','Z'],['S','U'],['X','Y']];
-const ALX=72, ALY=180, ALDX=20, ALDY=84;
+/* thirteen tiles, not a tangle: two rows of thirteen letters with the
+   pairs drawn between them put 26 lines inside 120 pixels and read as
+   a hatched box. One tile a couple reads as a couple. */
+const TLX=56, TLY=170, TLW=76, TLH=38, TLCX=84, TLCY=48;
 function couples(o){
   const k=H.clamp(o.k), n=Math.round(H.clamp(o.g)*13);
-  for(let r=0;r<2;r++){
-    const s=AL.slice(r*13,r*13+13);
-    px(s,ALX,r===0?ALY:ALY+ALDY,14,H.rgba(H.mix(P.bone,P.ink,0.34),k),null,'"Silkscreen"');
+  for(let i=0;i<13;i++){
+    const c=i%4, r=(i/4)|0;
+    const x=TLX+c*TLCX, y=TLY+r*TLCY;
+    const on=i<n;
+    rect(x,y,TLW,TLH,H.rgba(H.mix(P.ink,P.bone,on?0.10:0.03),k));
+    linePix([[x,y],[x+TLW,y],[x+TLW,y+TLH],[x,y+TLH],[x,y]],
+            H.rgba(H.mix(P.bone,P.ink,on?0.34:0.70),k),1);
+    /* no GBOX: the tile is this label's own box */
+    if(on) px(PAIRS[i][0]+'-'+PAIRS[i][1],x+TLW/2,y+10,22,
+              H.rgba(H.mix(P.cyan,P.ink,0.28),k),'center','"Silkscreen"');
   }
-  const xof=(c)=>{ const i=AL.indexOf(c);
-    return Math.round(ALX+(i%13)*SADV+SADV/2); };
-  const yof=(c)=>(AL.indexOf(c)<13)?ALY+16:ALY+ALDY-4;
-  PAIRS.slice(0,n).forEach((p,i)=>{
-    const x1=xof(p[0]), y1=yof(p[0]), x2=xof(p[1]), y2=yof(p[1]);
-    const my=ALY+30+((i*4)%26);
-    linePix([[x1,y1],[x1,my],[x2,my],[x2,y2]],
-            H.rgba(H.mix(P.cyan,P.ink,0.30),k*0.85),1);
-  });
 }
 
 /* ===== THE MENU: a closed loop of letters =========================== */
@@ -375,8 +379,9 @@ function menu(o){
     const x=Math.round(cx+Math.cos(a)*r), y=Math.round(cy+Math.sin(a)*r);
     rect(x-11,y-10,22,20,H.rgba(H.mix(P.ink,P.bone,0.10),k));
     linePix([[x-11,y-10],[x+11,y-10],[x+11,y+10],[x-11,y+10],[x-11,y-10]],dim(0.46),k);
+    /* no GBOX: the box IS the letter's label, and an instrument
+       must not collide with its own label. */
     px(m[0],x,y-5,14,H.rgba(H.mix(P.bone,P.ink,0.26),k),'center','"Silkscreen"');
-    if(GBOX)GBOX.push({x:x-11,y:y-10,w:22,h:20,k:'m'+i});
   });
   for(let i=0;i<n;i++){
     const a0=-Math.PI/2+i*(Math.PI*2/5), a1=-Math.PI/2+(i+1)*(Math.PI*2/5);
@@ -621,22 +626,24 @@ function explainer(ctx,W2,Hh,t){
       const a=H.clamp(mp(VO[1].t[2],VO[1].t[7]));
       px('ROTOR ORDERS',96,167,14,MID,null,'"Silkscreen"');
       px(String(ORDERS),376,167,14,GOLD,'right','"Silkscreen"');
-      if(a>0.3){ px('START POSITIONS',96,239,14,MID,null,'"Silkscreen"');
-                 px(grp(POSNS),376,239,14,GOLD,'right','"Silkscreen"'); }
-      if(a>0.6){ px('PLUGBOARD',96,331,14,MID,null,'"Silkscreen"');
-                 px(grp(PLUGS),376,331,14,GOLD,'right','"Silkscreen"'); }
+      if(a>0.3){ px('START POSITIONS',96,249,14,MID,null,'"Silkscreen"');
+                 px(grp(POSNS),376,249,14,GOLD,'right','"Silkscreen"'); }
+      /* the plugboard figure is 19 characters, so it gets its own row
+         rather than sitting 3px inside its own label. */
+      if(a>0.6){ px('PLUGBOARD',96,355,14,MID,null,'"Silkscreen"');
+                 px(grp(PLUGS),376,377,14,GOLD,'right','"Silkscreen"'); }
       const b=H.clamp(mp(VO[1].t[6],VO[1].z));
       if(b>0.02){
-        rect(96,356,240,2,H.rgba(H.mix(P.bone,P.ink,0.46),b));
-        px(TOTAL_S,216,372,14,H.rgba(H.mix(P.bone,P.ink,0.22),b),'center','"Silkscreen"');
-        px('CONFIGURATIONS',216,396,14,H.rgba(H.mix(P.bone,P.ink,0.56),b),
+        rect(96,400,240,2,H.rgba(H.mix(P.bone,P.ink,0.46),b));
+        px(TOTAL_S,216,414,14,H.rgba(H.mix(P.bone,P.ink,0.22),b),'center','"Silkscreen"');
+        px('CONFIGURATIONS',216,438,14,H.rgba(H.mix(P.bone,P.ink,0.56),b),
            'center','"Silkscreen"');
       }
       const c=H.clamp(mp(VO[2].t[0],VO[2].t[10]));
       if(c>0.02){
-        px('ONE EVERY SECOND',216,452,14,
+        px('ONE EVERY SECOND',216,484,14,
            H.rgba(H.mix(P.bone,P.ink,0.40),c),'center','"Silkscreen"');
-        px('OVER '+grp(Math.round(YEARS/1e9)*1e9)+' YEARS',216,484,14,
+        px('OVER '+grp(Math.round(YEARS/1e9)*1e9)+' YEARS',216,516,14,
            H.rgba(H.mix(P.red,P.ink,0.20),c),'center','"Silkscreen"');
       }
       NOTE('1938 ONWARD, TEN LEADS',582);
@@ -667,6 +674,8 @@ function explainer(ctx,W2,Hh,t){
         linePix([[99,220],[99,392]],H.rgba(H.mix(P.gold,P.ink,0.18),c),1);
         px('IT SENDS EVERY PATH BACK',96,434,14,
            H.rgba(H.mix(P.bone,P.ink,0.40),c),null,'"Silkscreen"');
+        px('LETTERS FOR SHOW, NOT A CAPTURE',96,470,14,
+           H.rgba(H.mix(P.bone,P.ink,0.64),c),null,'"Silkscreen"');
       }
       NOTE('REJEWSKI 1980',582);
     }
@@ -677,7 +686,7 @@ function explainer(ctx,W2,Hh,t){
       couples({k:1,g:H.clamp(mp(VO[5].t[0],VO[5].t[6]))});
       const a=H.clamp(mp(VO[5].t[7],VO[5].z));
       if(a>0.02)
-        px('NO LETTER IS ITS OWN PARTNER',216,320,14,
+        px('NO LETTER IS ITS OWN PARTNER',216,374,14,
            H.rgba(H.mix(P.cyan,P.ink,0.28),a),'center','"Silkscreen"');
       const b=H.clamp(mp(VO[6].t[4],VO[6].t[10]));
       if(b>0.02){
@@ -690,9 +699,9 @@ function explainer(ctx,W2,Hh,t){
       }
       const c=H.clamp(mp(VO[6].t[11],VO[6].z));
       if(c>0.02){
-        px(String(FIXED),376,400,22,
+        px(String(FIXED),376,470,22,
            H.rgba(H.mix(P.red,P.ink,0.20),c),'right','"Silkscreen"');
-        px('STAYED PUT',376,438,14,
+        px('STAYED PUT',376,508,14,
            H.rgba(H.mix(P.red,P.ink,0.20),c),'right','"Silkscreen"');
       }
       NOTE('EVERY ORDER, EVERY POSITION',582);
@@ -706,6 +715,7 @@ function explainer(ctx,W2,Hh,t){
       strips({off:Math.floor(sl*14),crib:c,marks:sl>0.08});
       px('INTERCEPT',SX-6,168,14,MID,null,'"Silkscreen"');
       if(c>0.3) px('GUESS',SX-6,254,14,GOLD,null,'"Silkscreen"');
+      ledger({k:0.55,g:0});
       if(sl>0.2){
         px('A HIT MEANS THIS SPOT IS DEAD',216,340,14,RED,'center','"Silkscreen"');
         px('NO ROTOR HAS MOVED',216,372,14,FAINT,'center','"Silkscreen"');
@@ -726,14 +736,17 @@ function explainer(ctx,W2,Hh,t){
       px('STRUCK OUT',LGX+60,358,14,RED,null,'"Silkscreen"');
       px(String(n-d),LGX,392,22,CYAN,null,'"Silkscreen"');
       px('STILL STANDING',LGX+60,398,14,CYAN,null,'"Silkscreen"');
+      /* the percentage shown is the one the marks on screen add up to,
+         not the analytic figure -- two different numbers side by side
+         would have been one of them quietly standing in for the other. */
       const b=H.clamp(mp(VO[9].t[6],VO[9].z));
-      if(b>0.02) px(STRUCK.toFixed(1)+' %',376,352,22,
+      if(b>0.02&&n>0) px((d/n*100).toFixed(1)+' %',376,352,22,
                     H.rgba(H.mix(P.red,P.ink,0.20),b),'right','"Silkscreen"');
       const c=H.clamp(mp(VO[10].t[0],VO[10].z));
       if(c>0.02)
         px('NOT ANSWERS, ONLY WHERE TO LOOK',216,452,14,
            H.rgba(H.mix(P.bone,P.ink,0.40),c),'center','"Silkscreen"');
-      NOTE('UNIFORM LETTERS ASSUMED',582);
+      NOTE('EXPECTED '+STRUCK.toFixed(1)+' %, UNIFORM LETTERS',582);
     }
 
     /* ============ BOMBE -- a loop, not a list ======================== */
@@ -769,24 +782,27 @@ function explainer(ctx,W2,Hh,t){
         px('P TO K',96,178,14,GOLD,null,'"Silkscreen"');
         if(a>0.5){
           const bl=(M*5)%1<0.5;
-          px('BOTH AT ONCE',216,150,14,
-             H.rgba(H.mix(P.red,P.ink,bl?0.08:0.30)),'center','"Silkscreen"');
+          px('BOTH AT ONCE',376,150,14,
+             H.rgba(H.mix(P.red,P.ink,bl?0.08:0.30)),'right','"Silkscreen"');
           linePix([[92,172],[196,172]],RED,2);
         }
       }
       const b=H.clamp(mp(VO[13].t[11],VO[13].z));
-      stack({k:b*0.5,eat:0});
       if(b>0.02){
-        px('A WHOLE FAMILY GOES',216,364,14,
+        /* the family, going out together rather than one at a time */
+        for(let i=0;i<40;i++)
+          rect(60+i*8,374,6,16,H.rgba(i<Math.round(b*40)
+            ?H.mix(P.bone,P.ink,0.86):H.mix(P.gold,P.ink,0.26)));
+        px('A WHOLE FAMILY GOES',216,400,14,
            H.rgba(H.mix(P.red,P.ink,0.20),b),'center','"Silkscreen"');
       }
       const c=H.clamp(mp(VO[14].t[0],VO[14].z));
       if(c>0.02){
-        px('WRONG ONES ARE REJECTED',96,430,14,
+        px('WRONG ONES ARE REJECTED',96,440,14,
            H.rgba(H.mix(P.bone,P.ink,0.40),c),null,'"Silkscreen"');
-        px('RIGHT ONES ONLY FAIL TO DIE',96,462,14,
+        px('RIGHT ONES ONLY FAIL TO DIE',96,472,14,
            H.rgba(H.mix(P.cyan,P.ink,0.28),c),null,'"Silkscreen"');
-        px('EVERY STOP STILL TESTED BY HAND',96,500,14,
+        px('EVERY STOP STILL TESTED BY HAND',96,510,14,
            H.rgba(H.mix(P.bone,P.ink,0.58),c),null,'"Silkscreen"');
       }
     }
@@ -795,10 +811,10 @@ function explainer(ctx,W2,Hh,t){
     if(T>=BEAT.TURN.sc&&T<BEAT.END.sc){
       HEAD('NOBODY COUNTED THROUGH IT');
       stack({k:1,eat:0});
-      px(TOTAL_S,216,372,14,H.rgba(H.mix(P.bone,P.ink,0.40)),'center','"Silkscreen"');
+      px(TOTAL_S,216,400,14,H.rgba(H.mix(P.bone,P.ink,0.40)),'center','"Silkscreen"');
       const a=H.clamp(mp(VO[15].t[0],VO[15].z));
       if(a>0.02)
-        px('NONE OF IT WAS TRIED',216,400,14,
+        px('NONE OF IT WAS TRIED',216,428,14,
            H.rgba(H.mix(P.red,P.ink,0.20),a),'center','"Silkscreen"');
       const b=H.clamp(mp(VO[16].t[0],VO[16].z));
       if(b>0.02){
