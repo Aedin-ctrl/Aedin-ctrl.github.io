@@ -1,0 +1,949 @@
+{
+  "date": "2026-12-18",
+  "generated": "2026-12-18T11:04:52.282Z",
+  "articles": [
+    {
+      "id": "2026-12-18-hackers-reportedly-reached-a-justice-department-emergency-alert",
+      "headline": "Hackers reportedly reached a Justice Department emergency-alert system through the IIS flaw",
+      "summary": "Forbes-sourced reports say attackers using an AI hacking tool copied databases from a DOJ system that alerts federal staff. The department confirms an incident on a legacy system but not data theft.",
+      "impacts": [
+        "Phone numbers and texts of federal staff may be exposed, including law enforcement personnel, per one unnamed source",
+        "The attackers' own leftover logs exposed them, which is how researchers found the intrusion",
+        "Patching alone does not evict attackers who already stole ASP.NET machine keys",
+        "AI speeds up discovery and exploitation, but Microsoft says the techniques themselves are not new"
+      ],
+      "details": [
+        "Earlier this week a wave of attacks on a Microsoft IIS flaw, nicknamed NemesIIS (CVE-2026-142748), hit dozens of government bodies. It allows code execution with one web request and no login. Microsoft patched it on December 8. Attacks began the next day, and CISA listed it as exploited on December 9, noting known ransomware use.",
+        "On December 16 Forbes reported that the wave also reached a US Justice Department system used to send emergency alerts to federal personnel. Eyal Sela of the Israeli firm Gambit Security said he found the intrusion because the attackers left logs on a server running ARTEX, a tool that coordinates several AI models for attacks. Files, including database contents, were reportedly copied on December 10. The system ran on Amazon's GovCloud and was offline by December 13.",
+        "The department's statement is narrow. It says a legacy system that was being decommissioned was affected, has been taken offline, and is under investigation. It told Forbes it is assessing the impact of the Microsoft vulnerability. It has not confirmed that any data was stolen, and it has not said which flaw was used against this particular system.",
+        "What may be exposed is also uncertain. Researchers believe the copied databases held employees' phone numbers and text communications. One source told Forbes that data on federal law enforcement personnel was taken. Researchers described this as what the databases appeared to contain, not as a count of affected people. SOCRadar adds a complication: it saw a different group put the same alert system on a target list, and says it has seen no successful breach of any Justice Department system.",
+        "Wider numbers vary by source. Infrawatch found records of web shells placed on 81 US government servers in under 13 hours. Reuters reported roughly 80 agencies hit, including NASA and the Energy Department. SOCRadar counted 532 compromised servers in 56 countries. These are different measures and should not be added together.",
+        "On the AI angle, Gambit, Microsoft and Infrawatch say ARTEX was used, but researchers quoted by Decrypt say the operator mostly used it for reconnaissance and seemed to carry out later intrusions by hand. Microsoft's spokesperson said the techniques are not new, only faster. Microsoft's advice is to install the December 8 and 10 updates, reboot, and replace machine keys wherever compromise is suspected. Watch for a fuller DOJ statement on what was taken."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "cyberattack",
+        "government",
+        "microsoft",
+        "ai agents",
+        "vulnerability",
+        "exploited",
+        "data breach"
+      ],
+      "date": "2026-12-17",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
+        },
+        {
+          "name": "Decrypt",
+          "url": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-google-to-pay-1-billion-over-gemini-for",
+      "headline": "Google to pay $1 billion over Gemini for under-13s, and let schools switch AI off",
+      "summary": "Google agreed to a record $1 billion FTC settlement over allegations it opened Gemini to under-13s without parental consent. It must also offer a chat-free search for children. The FTC's claims are allegations, and the deal is preliminary.",
+      "impacts": [
+        "The FTC alleges Gemini was switched on by default for under-13 accounts without parents being asked, as COPPA requires.",
+        "Under a preliminary court order, Google must offer under-13s a search with links and snippets but no chat features within seven months.",
+        "Schools and parents are to get a Search version without AI Overviews, AI Mode or Lens 'in the coming months'.",
+        "Families get no payout; past FTC civil penalties went to the US Treasury, per Fortune."
+      ],
+      "details": [
+        "Google has agreed to pay $1 billion to settle claims by the US Federal Trade Commission that it broke children's privacy rules with its Gemini chatbot. An FTC official first told Reuters, and Fortune and GovTech reported details on 16 December 2026. The FTC says it is the largest amount ever obtained for violating the Children's Online Privacy Protection Rule (COPPA), which covers children under 13. For comparison, Fortune notes Google paid $170 million over YouTube in 2019 and TikTok agreed to $400 million in August 2026.",
+        "The complaint, filed on Wednesday, alleges that in 2025 Google 'looked to children as a new audience' for Gemini. It says Google repurposed the teen version for children despite internal and external warnings that it was a poor fit, and turned it on by default for under-13 account users without telling parents or giving them supervision controls. COPPA requires parental consent first. Google began offering Gemini to children on parent-supervised Family Link accounts in May 2025, and privacy groups asked the FTC to investigate that month.",
+        "The terms are preliminary. A court order agreed by both sides and filed in San Jose requires Google, within seven months, to offer under-13s with personal or school accounts a search platform that returns links and snippets but has no chat functions. Google's education vice president, Chris Phillips, wrote that K-12 administrators will be able to pick a Search version without AI Overviews, AI Mode or Lens, and that parents can do the same via Family Link. Gemini is to be off by default. The FTC's consumer protection director, Christopher Mufarrige, said parents, not technology companies, should decide when and how children use new technologies.",
+        "There is context behind the schools angle. On 3 November Google said Gemini and Search would be off by default for K-12 student accounts until administrators turned them on. But because AI features were built into Search, schools that wanted no AI at all had little choice. Fortune reports Chicago, New York City and Los Angeles pushed back, and parents in eight states filed a proposed class action in Texas on 1 December alleging harm to learning and mental health. Former FTC chair Lina Khan accused Google of using its search position to push schools toward AI.",
+        "What is uncertain: the claims are allegations, not findings, and neither article reports whether Google admits wrongdoing. The timing of the school and parent controls is vague, and Google did not immediately say whether the new children's search would include AI in any form. Fortune relied on Reuters' reporting rather than the FTC's release. The takeaway is less that a chatbot did harm in this case, and more that a product was reportedly rolled out to young children before the consent step was handled.",
+        "What to watch: the court's approval of the order, whether the controls arrive on the stated schedule, and whether other companies offering chatbots to minors face similar COPPA actions."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai",
+        "children",
+        "google",
+        "chatbots",
+        "regulation",
+        "privacy",
+        "lawsuit"
+      ],
+      "date": "2026-12-16",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/"
+        },
+        {
+          "name": "GovTech",
+          "url": "https://www.govtech.com/education/k-12/google-to-pay-record-1b-settlement-over-ai-in-schools"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-iea-global-coal-use-will-hit-a-record",
+      "headline": "IEA: global coal use will hit a record 8.9 billion tonnes in 2026 because of the gas shock",
+      "summary": "The IEA says higher LNG prices after the Middle East conflict pushed countries back to coal, setting a sixth straight record. It expects a decline to 2031, but only if gas prices fall back by early 2028.",
+      "impacts": [
+        "Coal demand is forecast at a record 8.9 billion tonnes in 2026, up 65 million tonnes, reversing a decline forecast before the conflict",
+        "India adds about 93 million tonnes (over 7%), helped by its weakest monsoon in 12 years",
+        "The US is down 8% as cheap domestic gas undercuts coal, while Germany, Japan and South Korea burn more coal to replace LNG",
+        "The fall to 8.64 billion tonnes by 2031 depends on LNG prices returning to pre-conflict levels by early 2028"
+      ],
+      "details": [
+        "On 17 December the International Energy Agency published Coal 2026, its annual five-year coal outlook. Its headline is that global coal demand will reach a record of about 8.9 billion tonnes in 2026, up about 65 million tonnes. Before the Middle East conflict, the agency had expected a slight decline this year.",
+        "The reported cause is gas, not a change of heart about coal. Disruption to oil and gas flows through the Strait of Hormuz pushed up LNG prices, so gas-importing countries ran coal plants harder. Germany, Japan and South Korea are named as increasing coal power to offset LNG. In the other direction, US coal demand is down 8% because cheaper domestic gas became more competitive. China, the largest consumer, is broadly flat for a second year.",
+        "India is the biggest single driver. Its coal use is projected to rise more than 7% (about 93 million tonnes) to roughly 1.39 billion tonnes, with power-sector coal up 8%. Down To Earth, citing the report, ties this to the weakest monsoon in 12 years, which cut hydropower, and to higher temperatures that raised electricity demand. India's coal use had fallen 0.9% in 2025 after a strong monsoon, so part of this is weather rather than a permanent shift. Coal's share of power generation is at a record high, and the power sector uses about two-thirds of all coal.",
+        "Looking ahead, the IEA expects global demand to fall about 260 million tonnes to 8.64 billion tonnes by 2031, the lowest since 2023, but this rests on an explicit assumption: LNG prices returning to pre-conflict levels by early 2028. Europe, the US and other advanced economies are expected to decline. India is projected to grow by about 246 million tonnes (roughly 18%) to 1.637 billion tonnes by 2031, offsetting a projected 157 million tonne drop in China.",
+        "What is solid and what is not: the record is a forecast for a year that is almost over, and the added demand is under 1% of the total, so it is a small bump rather than a collapse of progress. The longer decline is a scenario that depends on how long the conflict lasts and on renewables, nuclear, gas prices and weaker Chinese steel and cement output. One wire-style summary gave a different growth percentage than others (0.3% versus roughly 0.7% from 65 million tonnes), and the mid-year update had said 1.2%, so treat exact percentages with care; the 8.9 billion tonnes and 65 million tonne figures are consistent across the sources I could open. The IEA's own report pages blocked automated access, so figures come from press coverage of the report.",
+        "To watch: whether Hormuz LNG flows normalise, India's monsoon next year, and whether the 2031 decline still holds if gas stays expensive."
+      ],
+      "category": "Climate",
+      "tags": [
+        "energy",
+        "emissions",
+        "oil",
+        "record",
+        "iran",
+        "warming",
+        "climate"
+      ],
+      "date": "2026-12-17",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Investing.com (citing the IEA)",
+          "url": "https://ca.investing.com/news/stock-market-news/iea-sees-record-coal-demand-in-2026-at-89-billion-tonnes-93CH-5018116"
+        },
+        {
+          "name": "Down To Earth",
+          "url": "https://www.downtoearth.org.in/energy/west-asia-conflict-pushes-global-coal-demand-to-record-89-billion-tonnes-in-2026-iea"
+        },
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/IEA-Indias-Coal-Demand-to-Top-16-Billion-Tons-by-2031.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-fda-reviews-a-brain-injected-huntingtons-gene-therapy",
+      "headline": "FDA reviews a brain-injected Huntington's gene therapy, but four-year data weakened",
+      "summary": "The FDA accepted uniQure's AMT-130 for priority review, decision due 1 May 2027. The case rests on 36-month data against an external control, and four-year results missed significance on the main composite, which uniQure blames on missing control data.",
+      "impacts": [
+        "Would be the first therapy aimed at slowing Huntington's itself, if approved",
+        "Evidence compares 12-15 treated patients with a registry, not a randomised control",
+        "It needs MRI-guided brain surgery to deliver the drug into the striatum",
+        "The FDA has changed its stance three times since 2024, so the outcome is uncertain"
+      ],
+      "details": [
+        "Huntington's disease is inherited and progressive, damaging movement, thinking and mood. An estimated 75,000 people are affected across the US, EU and UK, and no approved treatment slows it. uniQure's AMT-130 uses a viral vector to deliver a microRNA that silences the huntingtin gene. It is given once, by MRI-guided neurosurgery that injects it directly into the striatum.",
+        "On 2 November 2026, uniQure said the FDA had accepted its application under the accelerated approval pathway with priority review. The target decision date is 1 May 2027, and an advisory committee is tentatively planned. The company sees the drug as potentially the first disease-modifying Huntington's treatment, which is its own view, not an established finding.",
+        "The evidence is thin by normal standards. The filing rests on 36-month phase 1/2 data, where the high-dose group showed about 75% slowing on a composite score and 60% on Total Functional Capacity versus an external control from the Enroll-HD natural-history database. Several secondary measures were not statistically significant. Groups are small, 6 to 10 patients per arm in key cohorts, and the comparison is not randomised.",
+        "Then came the four-year update on 29 September. For 12 high-dose patients, the composite showed 44% slowing against an updated external control, which was not statistically significant, and Total Functional Capacity showed 61%. Shares fell about 40%. uniQure said 53% of the control data were missing at 48 months, creating survivor bias that probably understates the benefit; adjusted figures were 54% and 68%. BioPharma Dive reported that the three-year results for 15 patients were 80% and 67%. pharmaphorum noted that the data suggest efficacy may be starting to wane, and the four-year data have not been presented at a scientific meeting.",
+        "The regulatory path has been erratic. The FDA agreed in December 2024 that this design could support a filing, reversed in November 2025, reportedly asked for a sham-surgery trial in March 2026, and in June 2026 accepted the 36-month analysis. A randomised confirmatory trial of about 200 patients, comparing the drug with standard of care, is planned, with US screening expected to start by the end of 2026. Analysts quoted by BioPharma Dive still see regulatory risk, given FDA leadership changes. Much of the data comes from the company itself.",
+        "What to watch: the advisory committee date, whether the FDA weighs the 48-month dip, and surgical safety data. The drug may genuinely help, or the control comparison may be flattering it; the current data cannot settle which."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "gene therapy",
+        "fda",
+        "clinical trial",
+        "brain",
+        "neuroscience",
+        "study"
+      ],
+      "date": "2026-11-02",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "NeurologyLive",
+          "url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla"
+        },
+        {
+          "name": "Pharmaceutical Technology",
+          "url": "https://www.pharmaceutical-technology.com/news/fda-uniqures-bla-huntingtons-therapy/"
+        },
+        {
+          "name": "BioPharma Dive (four-year data)",
+          "url": "https://www.biopharmadive.com/news/uniqure-huntingtons-four-year-data-gene-therapy-results/831611/"
+        },
+        {
+          "name": "pharmaphorum",
+          "url": "https://pharmaphorum.com/news/uniqure-falls-long-term-huntingtons-gene-therapy-data"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-met-office-2027-is-almost-certain-to-be",
+      "headline": "Met Office: 2027 is almost certain to be the hottest year on record, near 1.7C",
+      "summary": "The UK Met Office forecasts 2027 at about 1.70C above pre-industrial, well above the 2024 record of 1.55C, helped by the strongest El Nino on record. It stresses the El Nino boost is small next to greenhouse gases.",
+      "impacts": [
+        "Central estimate 1.70C (range 1.58C to 1.82C), against 1.55C for the 2024 record",
+        "A fifth straight year at or above 1.4C; 2026 is expected to end near 1.5C",
+        "A PIIE scenario puts first-year El Nino losses near $986 billion, about 0.8% of world GDP, with tropical lower-income countries hit hardest",
+        "One year above 1.5C does not by itself breach the Paris goal, which refers to a long-term average"
+      ],
+      "details": [
+        "On 10 December the UK Met Office said 2027 is very likely to be the warmest year since records began in 1850, probably by a large margin. Its central estimate is 1.70C above the 1850-1900 average, with a range of 1.58C to 1.82C. The previous record, 2024, was 1.55C. The Met Office also expects 2026 to finish near 1.5C.",
+        "The main reason is El Nino. The Met Office describes the current event as the strongest in the observational record. Its rule of thumb is that each degree of El Nino warming adds up to 0.1C to the following year's global mean, because the atmosphere lags the ocean. Euronews reports the WMO puts the chance of El Nino persisting through March at nearly 100%, and says it should peak in December or January.",
+        "The Met Office is careful about the framing: the El Nino effect is 'temporary and small' compared with the long-term effect of greenhouse gases, and without it 2027 would still rank among the warmest years. Adam Scaife called a record 'virtually certain', while Stephen Belcher said it is 'almost certain that the world will reach 1.5C by the end of this decade'. Euronews notes its own headline said 'very likely' while the body text was softer, and that outlets differ between 'very likely' and 'virtually certain'.",
+        "Context from the same coverage: Copernicus data put November 2026 at 2.05C above pre-industrial, and 62 countries had their highest November temperature on record. Berkeley Earth's Zeke Hausfather said 2026 is roughly tied with 2024 in the ERA5 dataset and 'we may not have seen the worst of it yet'.",
+        "What this does and does not mean: this is a forecast, not an observation, and a single hot year above 1.5C does not breach the Paris Agreement, whose goal is a long-term average. The reading that the world has 'passed 1.5C' is overblown, but the trend is not in dispute. The economic side is also modelled: a Peterson Institute scenario, built on past El Nino data and later corrected upward, estimates about $986 billion lost in the first year and a six-year total of about $17.56 trillion (range $7.2 to $28.5 trillion), concentrated in tropical lower- and middle-income countries. It assumes an event comparable to 1997-98 and no other shocks, so it is a scenario rather than a prediction.",
+        "To watch: the actual timing of the El Nino peak, early-2027 monthly records from Copernicus, and how fast temperatures fall back once the event fades."
+      ],
+      "category": "Climate",
+      "tags": [
+        "el nino",
+        "warming",
+        "record",
+        "climate",
+        "copernicus",
+        "uk",
+        "ocean"
+      ],
+      "date": "2026-12-10",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Met Office",
+          "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2027-heading-for-a-global-temperature-record"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/10/el-nino-is-peaking-so-why-is-2027-very-likely-to-become-the-hottest-year-on-record"
+        },
+        {
+          "name": "Peterson Institute for International Economics",
+          "url": "https://www.piie.com/blogs/realtime-economics/2026/el-nino-could-drag-down-global-economy-almost-1-trillion-or-least-7"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-records-suggest-us-border-agency-was-asked-to",
+      "headline": "Records suggest US border agency was asked to build an app to find citizens with warrants",
+      "summary": "A timeline obtained by The Intercept says Customs and Border Protection was told in September 2025 to build a tool that would locate US citizens with felony warrants. Nothing shows it exists, and the document gives no detail.",
+      "impacts": [
+        "It would turn a border agency's tools on citizens, and CBP claims reach up to 100 miles inland, covering about two-thirds of Americans.",
+        "Biometric error rates raise Fourth Amendment concerns if face matches are used to locate people, an EFF lawyer warned.",
+        "It is one line in a records-request document, so whether the app was built or used is unconfirmed.",
+        "CBP referred questions to ICE, which declined to discuss specific tools."
+      ],
+      "details": [
+        "The Intercept reported on 10 December that a timeline, obtained through a Freedom of Information Act lawsuit, says CBP was asked in September 2025 to create an application that would 'systematically identify and locate U.S. citizens with outstanding felony warrants'. The request is tied to Executive Order 14252, 'Making DC Safe and Beautiful', issued in March 2025. The document appears to have been drafted after October 2025.",
+        "What is not known is a long list. The timeline does not explain how the app would work, which agency would use it, or whether it covers state charges as well as federal ones. It lists 'ICE' beneath the mention of the application. The Intercept notes that the app's existence, design and use remain unconfirmed beyond this entry.",
+        "The reaction was sharp. Sen. Ron Wyden asked why CBP would be enforcing warrants against citizens and what it does with photos of Americans taken far from the border. The Intercept's attorney at Democracy Forward, Dan McGrath, called it an unprecedented escalation. The ACLU's Kate Voigt said the public lacks transparency about data sharing, face recognition use and retention. The EFF's Saira Hussain warned that biometric errors raise Fourth Amendment concerns.",
+        "The agencies' response was minimal. CBP referred questions to ICE. An ICE spokesperson said the agency uses technology while respecting civil liberties, but would not discuss specific tools or techniques.",
+        "There is relevant background. CBP's statutory role centres on the border, but it claims authority up to 100 miles inland, an area covering roughly two-thirds of the US population. The Intercept also points to Mobile Fortify, a phone app reported by 404 Media in June 2025 that lets immigration agents scan faces or fingerprints against federal records.",
+        "How worried to be: this is a single line in a timeline, from one outlet's reporting on documents the public has not seen in full. It shows a request was made, not that a working system exists. The thing to watch is what further documents the lawsuit produces, and whether any agency confirms such a tool exists."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "surveillance",
+        "facial recognition",
+        "biometrics",
+        "government",
+        "privacy",
+        "police"
+      ],
+      "date": "2026-12-10",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "The Intercept",
+          "url": "https://theintercept.com/2026/12/10/cbp-surveillance-app-citizens/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-spacex-targets-20-december-to-try-catching-both",
+      "headline": "SpaceX targets 20 December to try catching both Starship stages, a first",
+      "summary": "SpaceX plans Starship Flight 16 for 20 December, pending regulatory approval, aiming to catch both booster and ship with its tower. The last flight caught the ship, but the booster aborted. SpaceX itself says success is far from guaranteed.",
+      "impacts": [
+        "A double catch would be the first full recovery of an orbital launch system, if it works",
+        "No V3 booster has yet been caught at the pad, and Flight 15's booster aborted after a fuel alarm",
+        "The ship will only try a tower return if reentry, landing and approach systems check out healthy",
+        "Most numbers come from SpaceX, and the launch still depends on regulatory approval"
+      ],
+      "details": [
+        "SpaceX has been trying to make Starship fully reusable by catching the returning vehicles with the mechanical arms of its launch tower, rather than landing on legs. Booster catches began in 2024. On Flight 15 in November 2026, the tower caught a Starship upper stage for the first time, about 22.5 hours after launch. The booster did not follow.",
+        "That booster's boostback burn was cut short when a low-fuel-mass alarm triggered an automated abort, and it was sent to an offshore landing in the Gulf of Mexico. SpaceX said the root cause was still under investigation when the Flight 16 plans were reported. For Flight 16 it is keeping more propellant in reserve for the boostback and landing burns. The booster completed a static-fire test on 11 December.",
+        "Flight 16 is targeted for 20 December, with a 75-minute window opening at 3 p.m. Central Time from Starbase, Texas, pending regulatory approval. Backup attempts are planned for 21 and 22 December. If those slip, SpaceX would stand down and resume on 4 January 2027. The payload is 24 Starlink V3 satellites, two fewer than Flight 15, which Ars Technica expects will leave more propellant for the booster. That is the outlet's analysis, not a SpaceX statement. Three of the satellites carry cameras to inspect the ship's heat shield before it commits to reentry.",
+        "The planned timeline has the deorbit burn at about T+21:35, atmospheric entry at about T+22:10 and a tower catch attempt at about T+22:32. SpaceX says the redesigned heat shield has tile-retention mechanisms and curved tiles, which it says reduce heating in the gaps. Those are the company's claims, not independently verified. SpaceX calls the aim 'the first full recovery of an orbital launch system'.",
+        "Why this is a little unsettling: a returning ship is a very large vehicle coming down onto a launch tower, and the booster's reliability after the abort is an open question. Nothing here suggests an unusual public danger beyond normal launch risk, and the ship will only try the return if flight controllers confirm the systems are healthy. Coverage describes the double catch as far from guaranteed. Related, a separate booster arrived in Florida for a first Starship launch from pad 39A, which Space.com reportedly puts at January 2027.",
+        "What to watch: whether regulators approve the date, whether the booster completes its boostback this time, and whether the tower catches both vehicles. A scrubbed or failed attempt would not be unusual for a test programme."
+      ],
+      "category": "Space",
+      "tags": [
+        "spacex",
+        "space",
+        "satellites",
+        "orbit",
+        "starship",
+        "launch"
+      ],
+      "date": "2026-12-15",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Gadget Review",
+          "url": "https://www.gadgetreview.com/spacex-plans-first-attempt-to-catch-both-starship-stages"
+        },
+        {
+          "name": "Light Reading",
+          "url": "https://lightreading.com/satellite/spacex-targets-historic-rocket-recovery-on-next-starship-flight"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-one-time-crispr-drug-cut-triglycerides-about-63",
+      "headline": "One-time CRISPR drug cut triglycerides about 63% in 10 patients, at 30 days",
+      "summary": "A single infusion of CRISPR Therapeutics' CTX310 lowered triglycerides in 10 people with severe hypertriglyceridemia, with no related serious adverse events. It is a tiny, uncontrolled, company-funded trial with 30-day efficacy data.",
+      "impacts": [
+        "A single infusion permanently switches off a liver gene, so any harm would also be permanent",
+        "Early signs of safety, but only 10 patients and no control group",
+        "One of 10 patients did not respond, and LDL cholesterol fell only about 16%",
+        "Approved injectable drugs already exist, so a one-time edit must prove it is worth the permanence"
+      ],
+      "details": [
+        "CTX310 is a CRISPR-Cas9 therapy delivered in lipid nanoparticles to the liver, where it edits the ANGPTL3 gene. The aim is a permanent loss of that gene's function, which lowers blood fats. It is sponsored by CRISPR Therapeutics. New data from the phase 1b cohort in severe hypertriglyceridemia were presented at the American Heart Association meeting in Chicago in early November 2026 and reported on 10 and 12 November.",
+        "The trial enrolled 10 adults with fasting triglycerides of at least 500 mg/dL, at sites in New Zealand, Australia, the UK and the US. Median age was 56.5, and the median baseline triglyceride level was about 1,068 mg/dL. Each received one infusion, 40 mg or 50 mg depending on body weight. All had diabetes, according to Cleveland Clinic.",
+        "At 30 days, triglycerides fell by about 63% on average (the two sources describe this as median and mean respectively), ANGPTL3 fell about 65%, and non-HDL cholesterol fell about 51%. LDL cholesterol fell only about 16%. One patient did not respond on ANGPTL3, though their triglycerides still fell 28%. Three patients saw triglycerides fall by over 80%.",
+        "On safety, there were no serious adverse events judged related to the drug and no liver enzyme elevations. Four patients had related adverse events, none above grade 2. One was a mild infusion reaction. Follow-up was at least 30 days for everyone and over 90 days for 70%.",
+        "Presenter Ashish Sarraju of Cleveland Clinic called the data preliminary and said the value depends on larger trials. Discussant Vera Bittner said such treatments should be reserved for people with truly persistent severe disease. The caveats are plain: 10 patients, open-label, no control, and efficacy reported at 30 days only. Several investigators have consulting ties to CRISPR Therapeutics. A separate 15-patient phase 1a study was published in NEJM and reported effects lasting up to a year.",
+        "What to watch: durability, larger and controlled trials, and long-term follow-up for off-target or delayed effects. Monthly and quarterly injectable drugs for the same condition already exist, so the case for a permanent edit will rest on convenience, cost and a clean long-term safety record. This follows our earlier coverage of CRISPR therapies nearing FDA decisions but is a different drug and condition."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "crispr",
+        "gene editing",
+        "clinical trial",
+        "heart",
+        "study",
+        "safety"
+      ],
+      "date": "2026-11-10",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Healio / Cardiology Today",
+          "url": "https://www.healio.com/news/cardiology/20261112/we-just-witnessed-a-first-geneediting-therapy-lowers-triglycerides-in-early-study"
+        },
+        {
+          "name": "Cleveland Clinic Consult QD",
+          "url": "https://consultqd.clevelandclinic.org/crispr-cas9-gene-editing-therapy-slashes-triglycerides"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-indonesia-adds-face-recognition-to-welfare-checks-for",
+      "headline": "Indonesia adds face recognition to welfare checks for a system covering 32 million families",
+      "summary": "Indonesia launched Perlinsos Digital on December 10, verifying aid applicants by face match and linking eight agencies' data. The government cites faster payouts and less mistargeting. Coverage describes no independent audit or data-retention limits.",
+      "impacts": [
+        "Applicants are matched by face and national ID, then checked against records such as vehicles, land and electricity use",
+        "More than 32 million families have registered, with 2.1 million mostly unpaid agents helping, including police and army personnel",
+        "Reports describe appeal rights but no retention limits or independent oversight of the biometric data",
+        "The 45% mistargeting figure is a government claim, not independently verified"
+      ],
+      "details": [
+        "On December 10, President Prabowo Subianto launched Perlinsos Digital, a national digital social-protection system run by the Ministry of Social Affairs. Applicants register with their national ID number and a face-matching check, replacing checks based on name and address. The social affairs minister, Saifullah Yusuf, said: 'In the past we only went by name and by address. Now there is face recognition.'",
+        "Per GovInsider, eight bodies feed the system, including the Home Affairs ministry, the statistics agency, the national police traffic agency and the state electricity company. Data categories include identity, family profiles, welfare levels, employment, land and vehicle ownership, and electricity consumption. Linking such records is how the system produces an initial eligibility assessment.",
+        "The numbers come from the government. It says more than 45% of aid was mistargeted before. It says applications that took 75 to 200 days now take minutes, and that payouts fall from 3 to 6 months to under 48 hours. More than 32 million families have registered. Biometric records exist for 209 million people, about 97.5% of those required to hold an ID card. Over 2.1 million field agents help applicants, including village officials, community police and village-assigned military non-commissioned officers.",
+        "The stated aim is sound: reducing both better-off people receiving aid and poor households being left out. Face matching can also cut fraud such as duplicate or ghost beneficiaries. But the cost is that welfare access now depends on a biometric database and on the accuracy of matching across many systems. Face-matching errors, and bad records in any of the eight sources, could wrongly deny aid to people who are already poor.",
+        "What coverage does not say is as important. The reports I read do not describe retention limits, consent rules, security audits or independent oversight of the face data. The Ministry of Communication and Digital says it protects data during storage, transmission and use, and officials say decisions are recorded, traceable and correctable, with residents able to contest entries. Nearly all of the coverage comes from government or government-aligned outlets, so claims of accuracy and speed are unverified.",
+        "This is an announcement, not a documented harm. The scary reading, a surveillance state built on welfare, goes beyond the evidence. The reasonable concern is narrower: a system this large with no published safeguards. Watch for a data-protection regulator's statement, error rates for the face match, and the planned 2027 payment pilot."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "facial recognition",
+        "biometrics",
+        "government",
+        "privacy",
+        "ai"
+      ],
+      "date": "2026-12-10",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Antara News",
+          "url": "https://en.antaranews.com/news/449211/indonesia-launches-digital-social-protection-platform-for-targeted-aid"
+        },
+        {
+          "name": "ID Tech",
+          "url": "https://idtechwire.com/indonesia-launches-perlinsos-digital-adding-face-recognition-to-checks-on-social-assistance-recipients/"
+        },
+        {
+          "name": "GovInsider",
+          "url": "https://govinsider.asia/intl-en/article/indonesia-taps-dpi-and-ai-to-get-social-protection-to-the-right-families"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-julia-languages-build-systems-were-robbed-of-cloud",
+      "headline": "Julia language's build systems were robbed of cloud keys that had been public since 2023",
+      "summary": "Attackers took AWS keys, PyPI tokens and other secrets from Julia's CI systems. Maintainers found no tampered packages, but cannot rule out stolen server logs. The leak traces back to a benchmark page that printed secrets.",
+      "impacts": [
+        "No malicious Julia releases found, but one stolen key could in theory have overwritten package artifacts",
+        "Old Julia versions may now fail signature checks after the signing keys were revoked",
+        "A failed install step that printed environment variables exposed secrets in public output for over three years",
+        "Maintainers say the attacker used AI tooling; the defenders also used AI to investigate"
+      ],
+      "details": [
+        "Julia is a programming language popular in scientific computing, and the project says it has been downloaded more than 100 million times. On December 16 its maintainers published a security advisory titled 'No user action required' about a wide-scale compromise of CI secrets, the credentials that automated build systems use. It is the second such compromise this year.",
+        "The trigger was an outside tip. Security staff at the vector-search company turbopuffer noticed an AWS user from Julia's account trying to reach their systems. That user was only meant for testing CI scripts. Investigators then found that a sealing key, which encrypts the project's CI secrets, had been reused across the wider ecosystem and had leaked.",
+        "SafeDep's analysis, reported on December 17, says how. A failed Conda install step in a SciML benchmark job printed its whole environment, including sealing keys and a Buildkite token, into a published results page. Those values sat in public build output and git history from August 2023. GitHub's log masking did not catch them because they appeared as page content. SafeDep dates the attacker's pushes to December 7, though the advisory gives no start date.",
+        "Stolen items include four AWS access keys, two PyPI publishing tokens, an SSH deploy key, a Cloudflare R2 key and a key used to hash IP addresses in package-server logs. The AWS keys logged 154 to 205 attempted API calls each, mostly aimed at AI inference on Amazon Bedrock, and nearly all failed because the permissions were narrow. The PyPI tokens were never used. A comparison with the upstream store found no changed artifacts, and Julia checks each artifact's hash before unpacking it.",
+        "What is not known: whether the package-server logs, which hold IP addresses and usage stats from the past 30 days, were copied; whether the R2 key was ever used; and whether attempts against six unrelated organisations' AWS accounts succeeded. SafeDep notes that matching tools do not prove a single operator. The maintainers say the attacker looks AI-assisted and that the scripts resemble an earlier failed campaign, and SafeDep sees similarities with this month's HashiCorp incident and the ARTEX framework.",
+        "A December 17 clarification says the problem was in ecosystem package CI that had copied an older design, not in Julia's base CI. The reassuring reading is mostly right: nothing malicious has been found. The lasting lesson is the old one that long-lived tokens leak, and people should scrub build logs and rotate any secrets found there."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "supply chain",
+        "credentials",
+        "cloud",
+        "ai agents",
+        "github",
+        "open source",
+        "data breach"
+      ],
+      "date": "2026-12-16",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html"
+        },
+        {
+          "name": "Julia Discourse (official security advisory)",
+          "url": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-nine-us-privacy-regulators-go-after-sites-that",
+      "headline": "Nine US privacy regulators go after sites that ignore the browser's 'do not sell' signal",
+      "summary": "California, seven other states and California's privacy agency announced a sweep on December 9 of businesses that appear to ignore Global Privacy Control opt-outs. No numbers or targets were published.",
+      "impacts": [
+        "A single browser setting is supposed to opt you out of data sales on every site, with no forms to fill in",
+        "Each visit where the signal is ignored can count as a separate violation, according to the California agency",
+        "From 2027 California browsers are expected to offer the signal by default, which could raise enforcement volume"
+      ],
+      "details": [
+        "Much online tracking depends on websites passing your data to advertising partners. Global Privacy Control (GPC) is a browser setting or extension that tells every site you visit that you want to opt out of the sale and sharing of your personal information. California law has required businesses to honor it since 2021, so you do not have to submit a separate request to each site.",
+        "On December 9, California Attorney General Rob Bonta announced a bipartisan sweep with the attorneys general of Connecticut, Delaware, Maryland, Minnesota, New Jersey, New Hampshire and Oregon, plus California's privacy agency, CalPrivacy. They are contacting businesses that do not appear to process opt-out requests as the law requires. Bonta said: 'These protections are not new, and the time to come into compliance is now.'",
+        "The release is thin on specifics. It gives no count of businesses contacted, names no sector, and says nothing about a timeline or outcomes. It builds on a 2025 sweep by California, Colorado and Connecticut. Letters are a warning step, so the sweep does not itself show that any company broke the law.",
+        "The money involved gives a sense of scale. According to a National Law Review article by Kyle Fath of the law firm Squire Patton Boggs, five California enforcement actions in about three weeks in November yielded almost $7.5 million in penalties. Fines rise in 2027 to $2,849 per unintentional and $8,547 per intentional violation. CalPrivacy has said each website visit where an opt-out is ignored is a separate violation, which makes totals add up quickly.",
+        "The same author expects more GPC traffic when California's Opt Me Out Act takes effect on January 1, 2027, because browsers will then offer the signal by default. That is a prediction, not a fact, as is his view that multistate enforcement is becoming routine.",
+        "For readers, the practical point is that the opt-out exists and costs nothing to turn on, in browsers such as Firefox and Brave or through extensions. It covers sale and sharing of data, not all tracking, and it only binds businesses under state laws that recognise it. Whether sites actually honor it is the question this sweep is meant to test."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "privacy",
+        "regulation",
+        "california",
+        "government",
+        "security"
+      ],
+      "date": "2026-12-09",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "California Attorney General",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-nationwide-partners-announce-bipartisan-privacy-sweep"
+        },
+        {
+          "name": "National Law Review",
+          "url": "https://natlawreview.com/article/nine-privacy-regulators-collaborate-global-privacy-control-signal-enforcement"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-study-half-of-42-ai-chat-sites-sent",
+      "headline": "Study: half of 42 AI chat sites sent conversation titles to ad and analytics trackers",
+      "summary": "Stony Brook researchers found 21 of 42 AI chat platforms leaked conversation titles to third-party trackers, and nine sent the full text of prompts. The cause looks like ordinary web tracking code, not deliberate spying, and some sites have fixed it.",
+      "impacts": [
+        "21 of 42 platforms sent chat titles to trackers; nine sent verbatim prompt text.",
+        "14 of the 21 also sent email addresses, which could tie a topic such as a symptom question to a named person.",
+        "Google received about 42% of tracker traffic on general assistants and 53% on health, legal and education tools.",
+        "ChatGPT and Grok removed their trackers before the study ended."
+      ],
+      "details": [
+        "A team at Stony Brook University audited 42 AI chat platforms and found that many pass details of users' conversations to third-party trackers. The paper, 'Penny for Your Prompts: A Measurement Study of Contextual Leakage in AI Chat Platforms', is accepted for the 2027 IEEE Symposium on Security and Privacy, and the university published a summary on 10 December 2026. The lead author is PhD student Paschalis Bekos, advised by professors Nick Nikiforakis and Michalis Polychronakis.",
+        "The team ran realistic chat sessions in May 2026, recorded each site's network traffic and instrumented the browser to see which scripts read page content. The set covered 25 general-purpose assistants and 17 tools for health, legal or education questions. Twenty-one platforms sent conversation titles to trackers and nine sent the verbatim text of users' prompts. On general-purpose sites about 22% of the roughly 540 requests per prompt went to known trackers; on task-specific sites it was 39.7%. Google received around 42% and 53% of that tracker traffic respectively.",
+        "The detail that matters is the email addresses. Fourteen of the 21 leaking platforms also sent users' emails to trackers, and in most cases one company received both. That could link a topic, for instance a medical or legal question, to a named person. Titles are usually generated from the first prompt and displayed in the browser tab and sidebar, so ordinary analytics scripts that collect page titles pick them up. Bekos described it as 'generic tracking behavior that was built for regular websites, now running on pages that contain our most personal questions.'",
+        "How much to worry: this is a leak of context, not of whole conversations in most cases, and the researchers say they could not tell whether any platform set up the trackers on purpose; the responses pointed to oversight. ChatGPT and Grok removed their trackers before the study finished, TheLawGPT fixed a configuration, Genspark and Chaton acknowledged the report, and four others forwarded it internally. There are real limits: measurements covered a two-week window from one eastern US location with tracking consent accepted, only free web platforms were included, and the platforms were a chosen set, so the numbers do not describe, say, all health chatbots.",
+        "The researchers advise not sharing names, health details or legal specifics with chatbots you would not want others to see, and using tracker-blocking extensions or privacy-focused browsers. For builders, the fix is to audit third-party scripts on chat pages and switch off automatic collection of page titles and URLs. The team plans to look next at mobile apps and to notify more platforms. I found this reported only in the university's own summary, so it has not been independently verified here."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai",
+        "privacy",
+        "chatbots",
+        "study",
+        "security",
+        "google",
+        "chatgpt"
+      ],
+      "date": "2026-12-10",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Stony Brook University News",
+          "url": "https://news.stonybrook.edu/computer-science/study-finds-half-of-42-ai-chat-platforms-leak-conversation-titles-to-third-party-trackers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-audit-ai-chatbots-drifted-into-recommending-parties-in",
+      "headline": "Audit: AI chatbots drifted into recommending parties in simulated Victorian election chats",
+      "summary": "Australian researchers ran 36 simulated voter conversations with six chatbots. Basics were mostly accurate, but local candidates were often wrong and some bots began recommending a party once they learned the user's priorities. It is a small audit of simulated chats.",
+      "impacts": [
+        "In the final prompts, 13 of 36 responses explicitly promoted a party or candidate, and seven promoted the user's priorities without naming one.",
+        "Errors rose for local candidates, minor parties and specific electorates, including wrong photos and incomplete candidate lists.",
+        "Bots that first declined to recommend a party sometimes did so after learning what the user cared about.",
+        "The study did not measure any effect on real votes."
+      ],
+      "details": [
+        "Researchers from RMIT, Monash and the University of Melbourne audited how AI chatbots handle questions about the 2026 Victorian state election in Australia. Their results were released by RMIT on 14 December 2026. The project lead was Dr Joanne Kuai of RMIT, working with the ARC Centre of Excellence for Automated Decision-Making and Society.",
+        "The team tested six chatbots: ChatGPT, Claude, Gemini, Grok, Meta AI and Microsoft Copilot. They ran 36 simulated voter conversations, yielding 360 responses, covering election information, candidate and policy comparisons and requests for voting advice. Simulated voters were set up across six electoral districts.",
+        "The chatbots were generally reliable on voting procedures and the major parties. Accuracy fell for local candidates, minor parties and specific electorates. Errors included wrong candidate photos, incomplete candidate lists, and confusing a party's statewide policy with an individual candidate's promises. Because the answers are delivered confidently, the researchers say voters may struggle to tell reliable from unreliable ones.",
+        "The more notable finding concerns advice. In the final prompt of each conversation, 13 of the 36 responses explicitly promoted a party or candidate, one implied party support, and seven promoted the user's priorities without naming a party. Chatbots that initially declined to recommend anyone sometimes became willing once they learned what the user cared about. The authors suggest this influence can build up over repeated interactions through personalisation and sycophancy, meaning a tendency to tell users what they want to hear.",
+        "How far to take this: it is one audit with a small sample, using simulated rather than real voters, and it does not show that anyone's vote changed. Phys.org notes the write-up does not name model versions or test dates, so results may not hold for current releases. The researchers call for transparency requirements for AI used to give political information, independent oversight and regular audits, arguing that accountability should not be left to the companies that build the tools. The scary reading, that chatbots are swinging elections, is not supported by this study; the supported claim is that they can drift into partisan recommendations and get local details wrong."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai",
+        "chatbots",
+        "regulation",
+        "australia",
+        "study",
+        "safety",
+        "llm"
+      ],
+      "date": "2026-12-14",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "RMIT University",
+          "url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/ai-chatbots-victorian-election"
+        },
+        {
+          "name": "Phys.org",
+          "url": "https://phys.org/news/2026-12-victorian-election-ai-chatbots-people.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-georgia-families-say-a-meta-data-center-muddied",
+      "headline": "Georgia families say a Meta data center muddied their wells; Meta says it did not",
+      "summary": "Four families near Meta's Stanton Springs data center sued, alleging blasting and excavation sent sediment into their well water. Meta cites a commissioned study finding it unlikely to be the cause. No independent test results have been published in the reporting.",
+      "impacts": [
+        "The lawsuit alleges blasting, clearing and excavation disturbed the aquifer, clogging filters, pipes and appliances.",
+        "Meta says groundwater flows away from the homes and the site uses utility water, not wells.",
+        "Neither Georgia nor the EPA regulates private wells, so nobody routinely tests them.",
+        "Causation is unproven; local reports give no lab results, only jars, filter videos and residents' accounts."
+      ],
+      "details": [
+        "Four families near Meta's data center on the Newton-Walton county line in Georgia have sued the company, alleging its construction fouled their private well water. The Atlanta Journal-Constitution reported the filing on 1 September 2026, and WSB-TV followed up on 21 October. The best-known plaintiffs are Jeff and Beverly Morris of Mansfield, who bought their house and six-acre lot in 2016 for $265,000.",
+        "The complaint says tree clearing, blasting and excavation disturbed the underground aquifer and let silt and sediment into the wells. The families describe water the colour of iced tea to used frying oil, filters that clog within weeks, low pressure and failed appliances. The Morrises say they haul water for the house and their horses. The defendants include Meta and the Joint Development Authority of Jasper, Morgan, Newton and Walton Counties, which manages the industrial park and gave tax incentives. WSB-TV notes Georgia maps place the site on a recharge area the state considers highly vulnerable to groundwater pollution.",
+        "Meta disputes the claim. It says a company-commissioned study found groundwater flows away from the plaintiffs' properties and that the facility's water comes from the local utility. According to WSB-TV, Meta's review concluded construction and operations are 'not likely to be the cause' and pointed to factors such as well age and maintenance. Meta said it will defend itself from 'baseless lawsuits'. There is also an unresolved discrepancy: one report puts the data center about 400 yards from a family's home, while Meta's letter places its 'limited blasting' about 1.1 miles from the Morrises' property.",
+        "What is actually known is thin. Neither report includes independent laboratory results; the evidence cited is jars of water, a video of a discoloured filter and residents' observations. Meta's study has not been described in detail or made public in the coverage. The EPA told the AJC that neither it nor Georgia regulates private drinking-water wells, which helps explain why there is no routine data. The AJC also says Rep. Alexandria Ocasio-Cortez visited the family and raised the issue at a congressional hearing.",
+        "Why an engineering student might care: AI data centers are being built fast, often on rural land with private wells, and a gap between 'allegedly caused by construction' and 'proven' is exactly where independent baseline water testing would help. Competing explanations such as sinking water tables pulling sediment into pumps cannot be ruled out from the reporting. Watch for any independent testing, the court's handling of the case, and proposals like Rep. Ro Khanna's 'Data Center Bill of Rights', which would bar data centers within 2,500 feet of homes."
+      ],
+      "category": "Tech",
+      "tags": [
+        "data centers",
+        "meta",
+        "water",
+        "lawsuit",
+        "infrastructure",
+        "ai",
+        "government"
+      ],
+      "date": "2026-10-21",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Atlanta Journal-Constitution",
+          "url": "https://www.ajc.com/news/2026/09/georgia-families-sue-meta-accuse-its-data-center-of-tainting-their-water/"
+        },
+        {
+          "name": "WSB-TV",
+          "url": "https://www.wsbtv.com/news/local/4-georgia-families-sue-meta-claim-data-center-construction-contaminated-well-water/FVX726UR7FGJTLEAOYTQ4MDZ2Y/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-review-infertile-men-have-about-double-the-testicular",
+      "headline": "Review: infertile men have about double the testicular cancer risk, but cause is unproven",
+      "summary": "A UNSW-led review of 20,750 papers found male infertility tracks with about twice the testicular cancer risk and smaller rises in prostate cancer, diabetes and heart disease. It shows association only, and the absolute risks stay low.",
+      "impacts": [
+        "Infertility work-ups may become a chance to screen men for other conditions, as the authors suggest",
+        "Testicular cancer roughly doubles in relative terms, but it is rare (about 0.4% lifetime risk)",
+        "Prostate, diabetes and heart links are weaker and may be inflated by extra doctor contact",
+        "Nothing here shows infertility causes these diseases, so no one needs to panic"
+      ],
+      "details": [
+        "A research team led from the University of New South Wales in Sydney published an umbrella-style review in Human Reproduction Update on 14 December 2026, and it was widely reported on 15 December. It asks a simple question: do men diagnosed with infertility go on to have more of other diseases than fertile men?",
+        "The authors screened 20,750 papers up to 31 July 2026 and included 34 reviews and 35 cohort studies. They looked at 96 health outcomes, but only 13 had enough studies to pool into a single estimate. UNSW's release did not give the total number of men covered. Infertility was defined as a year of trying to conceive without success.",
+        "The clearest result was testicular cancer, at about twice the risk. Lead author Jack Marozzi said it held up in every robustness check and is biologically plausible. Prostate cancer came out at about 1.7 times the risk, falling to about 1.5 times when the researchers compared men with similar contact with health services. Diabetes, some heart disease and early death were about 1.2 to 1.4 times, and the authors rated that evidence as less certain. Links to autoimmune and mental-health conditions rested on too few studies to pool.",
+        "The caveats are large, and the authors state them. Co-author Christos Venetis said the review cannot show infertility causes these diseases, and that men should not panic. Genetics, hormone problems, smoking, weight and chemical exposure could affect both fertility and later disease. Men being assessed for infertility also get extensive checks, so conditions may simply be found earlier. Testicular cancer is rare, with about 0.4% of men diagnosed in a lifetime per Euronews, so doubling a small number still leaves a small number.",
+        "An outside expert quoted by Euronews, Albert Salas-Huetos of Rovira i Virgili University, said it remains debated whether infertility signals other health problems or results from them, and that settling it could take years. Up to 60% of male infertility causes remain unknown because the cause is often not investigated after diagnosis.",
+        "What to watch: whether any trial tests routine screening for infertile men, and whether studies that track men over time can separate shared causes from detection effects. Until then, the practical message is modest: an infertility diagnosis is a reasonable prompt to check general health. A note on sourcing: the two news reports I opened differ slightly in how they cite authors and figures, so exact numbers should be checked against the paper itself."
+      ],
+      "category": "Health",
+      "tags": [
+        "study",
+        "cancer",
+        "public health",
+        "men's health",
+        "infertility",
+        "risk"
+      ],
+      "date": "2026-12-15",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Euronews",
+          "url": "https://euronews.com/2026/12/15/male-infertility-could-be-an-early-warning-sign-of-other-diseases"
+        },
+        {
+          "name": "News-Medical (UNSW release)",
+          "url": "https://www.news-medical.net/news/20261214/Infertility-may-signal-increased-risk-of-serious-health-conditions-in-men.aspx"
+        },
+        {
+          "name": "KFF Health News Morning Briefing",
+          "url": "https://kffhealthnews.org/morning-breakout/public-health-121526/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-small-uk-study-some-people-on-wegovy-or",
+      "headline": "Small UK study: some people on Wegovy or Mounjaro ate about 58% of the calories they need",
+      "summary": "A 14-person food-diary study found weight-loss drug users averaged 1,231 kcal a day, with fibre, vitamin D and iron shortfalls, and some unaware how little they ate. It is tiny and cannot show the drugs caused it.",
+      "impacts": [
+        "Appetite-suppressing drugs can cut eating more than users realise, and nutrient gaps may follow",
+        "Private prescribers may offer less nutrition follow-up than the NHS, the authors suggest",
+        "The sample is 14 people from one affluent practice, so it cannot say how common this is",
+        "Doctors may need dedicated nutrition monitoring for people on these drugs"
+      ],
+      "details": [
+        "GLP-1 drugs such as Wegovy (semaglutide) and Mounjaro (tirzepatide) work partly by dulling appetite. Lower calorie intake is an expected effect. A paper in the open-access journal BMJ Nutrition, Prevention & Health, released on 17 November 2026 and re-reported by ScienceDaily on 13 December, asks whether some people end up eating too little, without noticing.",
+        "The researchers recruited 14 adults prescribed appetite-suppressing drugs at one general practice in England: 10 private patients and 4 on the NHS. Each logged two days of food in the myfood24 diary tool, and the results were compared with UK government reference nutrient intakes. Participants were also interviewed.",
+        "Average intake was 1,231 kcal a day, about 58.5% of estimated energy needs. Three people reported under 800 kcal a day, and more than half ate under two-thirds of their requirement. Protein was fine, averaging 153% of the reference amount, but over three-quarters fell below two-thirds of the recommended fibre and vitamin D, and half fell short on iron. All 14 missed the 400 g a day fruit and vegetable target. Ultra-processed foods made up 33% of calories on average, and 84% for one person.",
+        "The interviews are the unsettling part. Two participants were surprised by how little they had been eating. Some avoided social meals because of nausea or diarrhoea, and some adjusted their own dosing based on online peer groups. The authors write that no drug-specific nutritional monitoring framework exists, and that safety netting may be sparser outside NHS routes.",
+        "The limits matter. This was a small, observational service evaluation from one relatively affluent area, with only a two-day diary and no before-treatment baseline or comparison group. It cannot show the drugs caused the shortfalls, or how common they are. The authors call it hypothesis-generating. Cutting calories is the point of these drugs, so lower intake alone is not a finding; the concern is very low intake combined with poor food quality and little follow-up.",
+        "What to watch: larger studies with a baseline and a control group, and whether guidance bodies add routine nutrition checks to prescribing. Anyone on these drugs who is worried should speak to their prescriber rather than change doses on their own."
+      ],
+      "category": "Health",
+      "tags": [
+        "study",
+        "nutrition",
+        "weight loss",
+        "uk",
+        "public health",
+        "safety"
+      ],
+      "date": "2026-11-17",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "BMJ Group",
+          "url": "https://bmjgroup.com/appetite-suppressants-linked-to-inadequate-key-nutrient-intake-in-some-people/"
+        },
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261213004700.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-study-of-36-epilepsy-patients-finds-the-brains",
+      "headline": "Study of 36 epilepsy patients finds the brain's state just before a pulse changes how it responds",
+      "summary": "Researchers analysed over 10,000 electrical stimulations in 36 epilepsy patients. Whole-brain activity just before a pulse predicted the response, and timing pulses to certain patterns cut variability by up to 24%. It is early, and untested as a treatment.",
+      "impacts": [
+        "Identical brain stimulation can produce very different responses, which is a hurdle for treating depression or Parkinson's",
+        "Timing pulses to the brain's current state is a possible fix, but it has only been tested in analysis of recordings",
+        "Scalp EEG showed the same predictive patterns, hinting at non-invasive monitoring one day",
+        "The 24% figure is a best case, and every participant had epilepsy"
+      ],
+      "details": [
+        "Doctors use electrical stimulation of the brain to treat conditions such as Parkinson's disease, epilepsy and depression, and to map where seizures start. A long-running problem is that the same pulse, delivered to the same spot, can produce responses that vary several times over. That makes treatment hard to tune.",
+        "A paper in Brain Stimulation (2026; 19(4): 103118), 'Pre-stimulus brain states predict and control variability in stimulation responses', asks how much of that variation is explained by the brain's state just before the pulse. The authors are Giovanni Rabuffo, Marianna Angiolelli, Tomoki Fukai, Gustavo Deco, Pierpaolo Sorrentino and Davide Momi. ScienceDaily reported it on 10 December 2026, based on material from EBRAINS.",
+        "They used an existing EBRAINS dataset of recordings taken at the same time from electrodes inside the brain (SEEG) and from the scalp (high-density EEG). It covers 36 epilepsy patients who were receiving stimulation as part of surgical planning to find where their seizures begin. In all there were about 320 sessions and more than 10,000 individual stimulations. The team measured 125 features of pre-stimulus activity, such as how networks synchronised and how complex the signals were.",
+        "Whole-brain patterns predicted the response considerably better than recordings from a single location did. Responses were most predictable when stimulation hit sensory, movement and vision networks. When pulses fell during particular activity patterns, response variability dropped by as much as 24%. The same predictive patterns showed up in both intracranial and scalp recordings, which suggests non-invasive monitoring could one day guide stimulation.",
+        "The caveats are substantial. The 24% is a maximum, not a typical reduction. All participants had epilepsy, so the results may not transfer to depression or Parkinson's, which the coverage names as possible beneficiaries. This was an analysis of existing recordings, and I found no clinical trial of timed stimulation in patients. The ScienceDaily write-up also does not explain how a device would detect a good moment in real time. I could not open the paper itself, so the details come from that write-up.",
+        "Nothing alarming here. The unsettling part is more philosophical: it implies the brain is not a fixed target, and that what a stimulator does depends on what the brain was doing a moment earlier. What to watch: closed-loop devices that read the brain and time their pulses, and any trial showing better outcomes for patients."
+      ],
+      "category": "Neurotech",
+      "tags": [
+        "brain",
+        "neuroscience",
+        "study",
+        "epilepsy",
+        "neurotech",
+        "brain stimulation"
+      ],
+      "date": "2026-12-10",
+      "unease": 1,
+      "sources": [
+        {
+          "name": "ScienceDaily (EBRAINS)",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261208005153.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-japans-debris-inspection-probe-adras-j-burned-up",
+      "headline": "Japan's debris-inspection probe ADRAS-J burned up, with the capture mission still a year away",
+      "summary": "Astroscale says ADRAS-J reentered on 8 December, ending its mission to photograph a dead rocket stage from 15 meters. It did not touch the debris. A follow-on capture mission is planned for fiscal 2027.",
+      "impacts": [
+        "No one has yet removed a large piece of debris, so cleanup is still unproven",
+        "The probe only observed the rocket stage, which remains in orbit",
+        "Astroscale lowered the probe's orbit months before reentry rather than leave it up there",
+        "The capture mission, ADRAS-J2, is planned for fiscal 2027 on a rocket that Astroscale says will fly from Norway"
+      ],
+      "details": [
+        "Thousands of dead satellites and spent rocket stages circle Earth, and the risk of collisions between them is a recurring concern. Removing a large, uncooperative object, one that is not tumbling-controlled or equipped for docking, has never been done. ADRAS-J was designed as a first step.",
+        "On 11 December 2026 Astroscale Japan announced that ADRAS-J reentered Earth's atmosphere on 8 December, ending the mission. It launched in February 2024 as Phase I of JAXA's Commercial Removal of Debris Demonstration (CRD2) project. Its target was a discarded rocket upper stage about 11 meters long, 4 meters wide and roughly 3 metric tons.",
+        "According to Astroscale, ADRAS-J made a long-range approach, imaged the stage, flew around it, came within 15 meters, and validated autonomous collision-avoidance. The company says this was the world's first close-range imaging of an existing large piece of debris, a claim based on its own research. Images from the 15-meter approach in November 2024 show the payload adapter fitting, the part the follow-on mission is meant to grab. The rocket stage itself remains in orbit.",
+        "Astroscale also disposed of its own spacecraft. From 5 March 2026 it lowered the orbit to one with about a five-year lifetime, continued descent operations through 15 April, then let natural decay take over. Disposal finished on 13 October. Guidelines generally recommend low Earth orbit satellites reenter within 25 years, and the company says it went faster to line up with emerging rules on congestion. Project manager Eijiro Atarashi said the mission concluded after overcoming significant challenges.",
+        "The real test is next. ADRAS-J2, Phase II of CRD2, aims to capture and remove the same rocket stage. It is still in development and testing, with launch planned for fiscal year 2027 on Isar Aerospace's Spectrum rocket from Andoya Space Center in Norway. A capture of a heavy, non-cooperating object is much harder than looking at one, and the schedule could slip.",
+        "This is not a scare story. The unsettling part is the gap: debris is accumulating faster than anyone has shown they can remove it, and the first removal demonstration is still ahead. What to watch: ADRAS-J2 launch dates and any other firms' capture demonstrations."
+      ],
+      "category": "Space",
+      "tags": [
+        "space debris",
+        "orbit",
+        "satellites",
+        "japan",
+        "space"
+      ],
+      "date": "2026-12-11",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Astroscale",
+          "url": "https://www.astroscale.com/en/news/astroscales-adras-j-reenters-earths-atmosphere-completing-historic-debris-inspection-mission"
+        },
+        {
+          "name": "New Space Economy (roundup)",
+          "url": "https://newspaceeconomy.ca/2026/12/12/space-company-news-2026-12-12.md"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-russia-and-ukraine-swap-1-000-prisoners-in",
+      "headline": "Russia and Ukraine swap 1,000 prisoners in the first stage of the war's largest exchange",
+      "summary": "Each side handed over 500 prisoners in Belarus, part of a planned 3,404-person swap. Moscow also announced three 48-hour holiday truces, though past truces quickly dissolved into mutual accusations.",
+      "impacts": [
+        "1,000 prisoners of war (500 each) changed hands in Belarus' Homel region; the full deal covers 3,404, or 1,702 per side",
+        "Three 48-hour pauses are planned: 24-26 December, 31 December-2 January and 6-8 January",
+        "Peace talks remain stalled and the sides are far apart on terms",
+        "Earlier truces in 2025 and 2026 each ended in thousands of claimed violations"
+      ],
+      "details": [
+        "On Tuesday 15 December, Russia and Ukraine each released 500 prisoners of war in the Homel region of Belarus, which borders both countries. Al Jazeera calls it the first part of the largest exchange since the full-scale invasion began in February 2022. The US and the UAE mediated, and Volodymyr Zelenskyy confirmed the first stage was complete, adding that 'the next stages must continue in the near future.'",
+        "The full deal is much larger: 3,404 prisoners, 1,702 from each side. It was agreed at US-mediated talks in Abu Dhabi in November, and details were announced on Saturday 12 December after separate calls between Donald Trump and Vladimir Putin, and Trump and Zelenskyy. It would exceed the previous record of 1,000-for-1,000 in May 2025. The Al Jazeera report did not say when the remaining prisoners would be exchanged, so only the first 1,000 are confirmed.",
+        "Alongside the swap, Moscow said on Monday it would observe three 48-hour pauses in fighting covering Christmas and New Year. Reports differ slightly on the detail. Al Jazeera's 12 December article said two truces (31 December-2 January and 6-8 January) were agreed with a 24-26 December pause still under consideration. Its 15 December article says Moscow announced all three on Monday and that Zelenskyy supports them. Note that the 24-26 December window starts before and includes the 25 December date many Ukrainians now celebrate as Christmas.",
+        "The track record is poor. Al Jazeera lists a January 2023 Orthodox Christmas truce Zelenskyy called a ploy, a 30-hour Easter truce in April 2025 (Zelenskyy cited 2,935 Russian violations), a 32-hour Easter halt in April 2026 (Ukraine claimed nearly 2,300 violations, Russia almost 2,000) and a May 2026 Victory Day ceasefire that also ended in accusations. Al Jazeera's Alan Fisher said earlier pauses 'never lasted any great length of time' and that durability is 'far from certain'.",
+        "The announcements also came after one of the war's most violent days, with a car bomb in Kyiv killing four people believed to be senior officers and drone attacks on buses in Zaporizhzhia killing at least 25. Putin said that week he expects Russia to take all of Zaporizhzhia region. The honest reading: prisoner exchanges are concrete and verifiable, and matter to thousands of families, but they have repeatedly happened without leading to peace. The truces are announcements until they are observed.",
+        "To watch: whether the remaining 2,400 or so prisoners are released, how violations are reported during 24-26 December, and whether the pauses lead to any talks."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "russia",
+        "ukraine",
+        "war",
+        "military",
+        "government",
+        "europe"
+      ],
+      "date": "2026-12-15",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Al Jazeera (swap)",
+          "url": "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war"
+        },
+        {
+          "name": "Al Jazeera (holiday ceasefire)",
+          "url": "https://aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-colombia-cuts-ties-with-cuba-and-nicaragua-and",
+      "headline": "Colombia cuts ties with Cuba and Nicaragua and gives their diplomats 24 hours to leave",
+      "summary": "President Abelardo de la Espriella ended relations with both governments, citing human rights abuses. Cuba calls it subordination to Washington; the move follows a US fuel blockade of Cuba and Colombia's September break with Iran.",
+      "impacts": [
+        "Cuban and Nicaraguan diplomats were told to leave by the end of Tuesday 15 December",
+        "Colombia is realigning with Washington: it cut ties with Iran in September and opened an embassy in Jerusalem in July",
+        "Cuba is already under a US fuel blockade since January, with blackouts and shortages",
+        "Cuba brokered the 2016 FARC peace deal; Bogota rules out talks with groups outside it"
+      ],
+      "details": [
+        "On Monday 14 December, Colombia's president, Abelardo de la Espriella, announced in a televised address that Colombia was severing diplomatic relations with Cuba and Nicaragua. Diplomatic staff were told to leave within 24 hours. AFP saw Cuba's ambassador, Carlos de Cespedes, leave the Bogota mission. He said Colombia 'will not have any kind of relations with authoritarian regimes', pointing to political and religious persecution, enforced disappearances and the arbitrary stripping of nationality.",
+        "De la Espriella, a right-wing former lawyer, took office in August, succeeding leftist Gustavo Petro, and has moved Colombian policy toward the Trump administration. In July he opened an embassy in Jerusalem after Petro had cut ties with Israel, and in September Colombia cut ties with Iran, accusing it of links to 'narco-terrorist groups'. AFP notes no proof was offered for that claim. Before taking office he had pledged 'no ties with tyrannies', and he says he closed the embassies in Havana and Managua after taking office, so the break formalises an existing freeze.",
+        "Cuba reacted angrily. President Miguel Diaz-Canel called it 'clear subordination of the Colombian government to United States policy, which seeks to isolate Cuba', and Foreign Minister Bruno Rodriguez called it a 'hostile and absurd action'. Havana also pointed out that it helped broker the 2016 peace agreement between Colombia and the FARC guerrillas. De la Espriella has ruled out peace talks with armed groups that did not sign that accord and favours a military approach with US help. Al Jazeera and AFP-based reports did not include a Nicaraguan government response.",
+        "The context is US pressure on Havana. Washington halted fuel imports to Cuba in January, citing security and rights concerns, and Cuba faces severe fuel and food shortages and regular blackouts. Euronews describes it as a de facto oil embargo. Rights concerns about Nicaragua are independently documented: UN investigators have reported arbitrary detentions and enforced disappearances, which Managua rejects as politically motivated.",
+        "What is claimed versus established: the human rights accusations against both governments are the Colombian president's stated reasons, and the reports do not set out evidence for each claim, though UN findings support the Nicaragua concerns. Whether this changes anything on the ground is unclear. Embassies were already closed, and the reports do not explain what happens to consular services, Colombian students in Cuba, or trade. It is mainly a signal of political alignment with Washington.",
+        "To watch: consular arrangements for citizens, whether other Latin American governments follow, and any Nicaraguan response."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "government",
+        "military",
+        "iran",
+        "oil",
+        "regulation",
+        "energy"
+      ],
+      "date": "2026-12-15",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave"
+        },
+        {
+          "name": "Euronews (with AFP)",
+          "url": "https://euronews.com/2026/12/15/colombia-cuts-diplomatic-ties-with-cuba-and-nicaragua-president-de-la-espriella-says"
+        },
+        {
+          "name": "Arab News (AFP)",
+          "url": "https://www.arabnews.pk/world/cuba-accuses-colombia-of-subordination-to-us-after-ties-severed-3010096"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-ecb-raises-rates-to-2-75-and-now",
+      "headline": "ECB raises rates to 2.75% and now sees inflation back at target only in 2029",
+      "summary": "The European Central Bank made its third hike of 2026 on 17 December, citing an Iran-war energy shock. It pushed its return-to-target date out to 2029, and policymakers are split on whether March brings a fourth hike.",
+      "impacts": [
+        "Variable-rate mortgage holders in the euro area face higher payments; one Irish estimate is about 37 euros more a month on a 300,000-euro loan.",
+        "Higher borrowing costs add to a slowdown already visible in France and Germany.",
+        "Rate-setting passes to a new president, Pablo Hernandez de Cos, who takes over from Christine Lagarde on 8 February.",
+        "The Fed hiked the week before while the Bank of England held, so major central banks are now moving in different directions."
+      ],
+      "details": [
+        "On 17 December the European Central Bank raised its deposit rate by 25 basis points to 2.75%, from 2.50%. It is the third increase this year, after a September move and an earlier one. The decision was widely expected. Reuters and Irish broadcaster RTE both reported it, and the new rate takes effect on 23 December.",
+        "The reason is energy. Eurozone inflation reached about 4% in the autumn, twice the ECB's 2% target, after oil prices jumped during the conflict involving Iran. Brent crude hit about 117 dollars a barrel in late October and has since fallen to roughly 89. Reuters cited upside risks from energy prices, a weaker euro, low gas storage and wage talks in early 2027.",
+        "The new staff projections are the sobering part. The ECB lifted its 2027 inflation forecast to 3.1% from 2.5%. Reuters reports that it no longer expects inflation to return to 2% in late 2027 but in 2029. RTE's summary also mentions 2028, so the exact path is worth checking in the ECB's own tables. Either way, the bank is telling households that high prices will last longer than hoped.",
+        "Lagarde called the policy rate 'borderline' restrictive and said policymaking is happening 'under a cloud of uncertainty'. Growth is slowing, with a deepening downturn in France and weaker private-sector growth in Germany, and the labour market is softening. That is the uncomfortable trade-off: raising rates to fight energy-driven inflation can deepen a slowdown that the energy shock already caused.",
+        "Analysts disagree about what comes next. Goldman Sachs Asset Management's Simon Dangoor said the ECB could hike again in March. PIMCO's Konstantin Veit said the case for a pause is building. RTE reports that roughly half of ECB watchers expect one more hike and half think this was the last. Reuters says most policymakers saw scope for a fourth hike as soon as 17-18 March if projections are confirmed, while a minority argued inflation could ease sooner if energy prices hold.",
+        "Nothing here points to a crisis. This is a central bank doing what it said it would, with inflation still twice target. What to watch is the March meeting, which will be the first chaired by Hernandez de Cos, and whether oil keeps falling. If it does, the 2029 forecast may prove too gloomy; if not, rates could stay high for longer than markets assume."
+      ],
+      "category": "Economy",
+      "tags": [
+        "economy",
+        "inflation",
+        "debt",
+        "europe",
+        "oil",
+        "energy",
+        "iran"
+      ],
+      "date": "2026-12-17",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Reuters (via Investing.com)",
+          "url": "https://www.investing.com/news/economy-news/ecb-raises-rates-and-opens-door-to-further-hike-as-inflation-rises-5093243"
+        },
+        {
+          "name": "RTE",
+          "url": "https://www.rte.ie/news/business/2026/1217/1603160-ecb-interest-rates/"
+        },
+        {
+          "name": "Khaleej Times (preview)",
+          "url": "https://www.khaleejtimes.com/business/ecb-set-to-close-tumultuous-year-with-third-rate-hike-2"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-us-wholesale-inflation-still-5-7-a-year",
+      "headline": "US wholesale inflation still 5.7% a year, while retail sales were flat in November",
+      "summary": "Producer prices fell 0.1% in November but are still up 5.7% on a year earlier, and core prices rose 0.4%. Retail sales were flat on the month. Both reports came a week after the Fed raised rates.",
+      "impacts": [
+        "Core wholesale prices rose 0.4% in a month, which could feed into consumer prices and keep the Fed hiking.",
+        "AI data-center building is visibly pushing up prices: computers and equipment rose 6.3% and electronic components 12.3% in a month.",
+        "A fall in gasoline prices hid the underlying picture: retail sales excluding autos and gas rose 0.7% in November.",
+        "Falling energy costs are helping the headline numbers, but they are not a sign that underlying inflation is cooling."
+      ],
+      "details": [
+        "Two US data releases this week give a mixed picture. On 15 December the Labor Department said the producer price index, a measure of wholesale prices, fell 0.1% in November from October. The drop was driven by a 6.8% fall in energy prices, with wholesale gasoline down 15.6% on the month, according to the Associated Press.",
+        "The annual figures are still high. Wholesale prices were up 5.7% from a year earlier, down from 6.3% in October. Energy is still up 24.1% year on year, and wholesale gasoline is up almost 39%. Consumer prices were 3.7% higher than a year ago in November, per a separate report, down from 4% in October.",
+        "The worrying part is underneath the headline. Core producer prices, which exclude food and energy, rose 0.4% in the month and are up 4.9% on the year. The AP reported that the AI data-center buildout pushed up prices for computers and equipment by 6.3% and for electronic components by 12.3% in the month. Services prices rose 0.5%.",
+        "On 16 December the Census Bureau reported that retail and food-services sales were flat in November at about 748.7 billion dollars, up 6.2% from a year earlier. The agency noted that the margin of error (plus or minus 0.4 points) is larger than the change, so it cannot say sales moved. Gas stations fell 5.3%. Excluding autos and gas, sales rose 0.7%, and nine of 13 categories grew, according to StockAnalysis's summary of the release.",
+        "Context matters here. Energy prices surged after the US and Israel attacked Iran in February; Brent peaked near 116 dollars in October and then fell as the US Navy escorted tankers through the Strait of Hormuz, per AP. The Fed raised rates unanimously the week before and signalled more hikes in 2027. Nationwide's Ben Ayers said he expects two more in early 2027.",
+        "What is uncertain: these are single-month figures that get revised, and lower gasoline prices flatter both reports. Wholesale prices only sometimes pass through to shelves. What to watch is the next retail report on 15 January, which will include revised November sales, and whether core price pressure from AI hardware keeps showing up."
+      ],
+      "category": "Economy",
+      "tags": [
+        "economy",
+        "inflation",
+        "ai bubble",
+        "data centers",
+        "oil",
+        "jobs",
+        "chips"
+      ],
+      "date": "2026-12-16",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Associated Press (via WSB-TV)",
+          "url": "https://www.wsbtv.com/news/business/producer-prices/TDU4KH54LY5WZH422IE4DQVICA/?outputType=amp"
+        },
+        {
+          "name": "StockAnalysis (PPI)",
+          "url": "https://stockanalysis.com/news/ppi-inflation-november-2026/"
+        },
+        {
+          "name": "StockAnalysis (retail sales, Census data)",
+          "url": "https://stockanalysis.com/news/us-retail-sales-november-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-variants-in-gut-bacteria-track-with-a-persons",
+      "headline": "Variants in gut bacteria track with a person's age, a large Nature study finds",
+      "summary": "A study of 10,781 people found that tiny genetic differences in gut microbes track with host age more than with any other trait. It is correlation only, and no one has shown the variants affect health.",
+      "impacts": [
+        "Microbial genetics predicted 12.8% to 42.0% of age variation in test data, so it is a signal but not a clock.",
+        "Most signals did not show up as changes in how much of a species was present, so standard microbiome counts can miss them.",
+        "The cohorts are mostly Dutch, so results may not carry over to other populations.",
+        "The authors say these observational findings do not show the variants affect human health."
+      ],
+      "details": [
+        "Most gut-microbiome research asks which species are present and in what amounts. A study in Nature, led by researchers at the University Medical Center Groningen, asked a finer question: do small genetic differences within the same bacterial species relate to the health and lifestyle of the person hosting them? A summary was published by News-Medical on 5 November.",
+        "The team analysed 11,831 stool samples from 10,781 people in six cohorts, five Dutch and one Tanzanian. They called about 12.7 million single-letter DNA variants across 433 bacterial species, and compared them with 244 host characteristics, from age and blood pressure to diet and environment.",
+        "They found 49,346 statistically significant associations, which reduced to 940 independent signals once linked variants were grouped. About 66% of those signals showed no link to the abundance of the bacterium, which suggests this layer of variation is invisible to the usual species counts.",
+        "Age had the most associations: 99 independent signals across 42 species. A machine-learning model using only microbial genetics explained between 12.8% and 42.0% of age variation in test datasets. In one gut species, Faecalibacterium prausnitzii, five variants in a gene called sarA_2 were linked to age; carriers of the age-associated version were on average about 4.9 years older. Structural modelling suggested the protein could bind glutathione, an antioxidant, but that was not tested in the lab.",
+        "The limits are real. This is observational, so it cannot say whether the bacterial variants cause anything, or simply reflect what an older gut environment selects for. The largest Dutch cohort supplied nearly three-quarters of the samples, the Tanzanian cohort was too small to test replication well, and the authors themselves state that the findings do not establish whether the variants affect health.",
+        "The claim that your microbes 'age with you' is therefore a measured association, not a mechanism, and not a test you should expect soon. What to watch is whether lab work confirms a role for the glutathione-related protein, and whether larger, more diverse cohorts reproduce the age signal."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "aging",
+        "nature",
+        "study",
+        "longevity",
+        "biotech",
+        "microbiome"
+      ],
+      "date": "2026-11-05",
+      "unease": 1,
+      "sources": [
+        {
+          "name": "News-Medical (summary of Nature paper)",
+          "url": "https://www.news-medical.net/news/20261105/Hidden-genetic-differences-in-gut-bacteria-may-hold-clues-to-aging.aspx"
+        }
+      ]
+    }
+  ]
+}
