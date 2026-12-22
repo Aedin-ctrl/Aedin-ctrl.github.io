@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Narrator voices - New</title>
+<title>Pick a narrator - New</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=VT323&family=Inter:wght@400;600;800&display=block">
 <link rel="stylesheet" href="../../desk.css?v=617de10cb0">
 <style>.player{display:block;width:100%;max-width:420px;aspect-ratio:9/16;background:#000;border:1px solid #332e40;margin:22px 0}</style>
@@ -17,33 +17,139 @@
   <a href="../../lowpoly/">LOW-POLY</a>
   <span aria-current="page">NEW</span>
 </nav>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin:22px 0 90px}
+.vc{background:#1e1b26;border:1px solid #332e40;padding:16px;display:flex;flex-direction:column;gap:10px}
+.vc.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.vc .no{font-family:'Silkscreen',monospace;font-size:14px;color:var(--orange)}
+.vc h3{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;color:#e8e4dc}
+.vc .what{font-size:13px;color:#b6afc2}
+.vc blockquote{font-size:14px;color:#e8e4dc;border-left:3px solid var(--cyan);padding-left:10px;flex:1}
+.vc audio{width:100%}
+.pick{font-family:'Press Start 2P',monospace;font-size:9px;padding:11px;background:var(--face);color:#000;border:none;cursor:pointer;
+  box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--dk),inset 2px 2px 0 #dfdfdf,inset -2px -2px 0 var(--sh)}
+.pick[aria-pressed=true]{background:var(--green)}
+.pick:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.vc .src{font-family:'VT323',monospace;font-size:15px;color:#8d85a0}
+#chosen{position:fixed;left:0;right:0;bottom:0;background:#0a0618;border-top:2px solid var(--orange);padding:14px 16px;font-size:14px;text-align:center}
+#chosen b{color:var(--green)}
+</style>
 <header>
-  <h1>VOICES</h1>
-  <p class="sub">All free, all run on the Mac, all levelled to the same loudness. Tell Claude which one to use.</p>
+  <h1>PICK A NARRATOR</h1>
+  <p class="sub">Ten free voices, all American men, all running on the Mac. Each one reads a different line. Press play, then pick the one you want.</p>
 </header>
-<p>Line A: &quot;This robot cost nothing. No keys, no credits, just code.&quot;  <br>Line B: &quot;Wait... did that just work? It actually worked!&quot; (Orpheus `-Btag` files add `&lt;laugh&gt;` before &quot;It actually worked!&quot;)</p>
-<style>table{border-collapse:collapse;margin:18px 0}td{padding:8px 10px;border-top:1px solid #332e40;vertical-align:top}audio{height:32px;vertical-align:middle}</style>
-<table>
-  <tr><td><b>kokoro</b> am_michael</td><td><div>A <audio controls preload="none" src="kokoro-am_michael-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-am_michael-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> am_fenrir</td><td><div>A <audio controls preload="none" src="kokoro-am_fenrir-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-am_fenrir-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> am_puck</td><td><div>A <audio controls preload="none" src="kokoro-am_puck-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-am_puck-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> am_adam</td><td><div>A <audio controls preload="none" src="kokoro-am_adam-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-am_adam-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> af_heart</td><td><div>A <audio controls preload="none" src="kokoro-af_heart-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-af_heart-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> bm_george</td><td><div>A <audio controls preload="none" src="kokoro-bm_george-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-bm_george-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>kokoro</b> bm_fable</td><td><div>A <audio controls preload="none" src="kokoro-bm_fable-A.mp3"></audio></div><div>B <audio controls preload="none" src="kokoro-bm_fable-B.mp3"></audio></div></td><td>Apache-2.0</td></tr>
-  <tr><td><b>edge-tts</b> AndrewMultilingual</td><td><div>A <audio controls preload="none" src="edge-andrew-A.mp3"></audio></div><div>B <audio controls preload="none" src="edge-andrew-B.mp3"></audio></div></td><td>Microsoft online service, no licence for commercial use (reference only)</td></tr>
-  <tr><td><b>orpheus</b> leo</td><td><div>A <audio controls preload="none" src="orpheus-leo-A.mp3"></audio></div><div>B <audio controls preload="none" src="orpheus-leo-B.mp3"></audio></div></td><td>Apache-2.0 card; Llama 3.2 Community Licence (base model)</td></tr>
-  <tr><td><b>orpheus</b> dan</td><td><div>A <audio controls preload="none" src="orpheus-dan-A.mp3"></audio></div><div>B <audio controls preload="none" src="orpheus-dan-B.mp3"></audio></div></td><td>Apache-2.0 card; Llama 3.2 Community Licence (base model)</td></tr>
-  <tr><td><b>orpheus</b> tara</td><td><div>A <audio controls preload="none" src="orpheus-tara-A.mp3"></audio></div><div>B <audio controls preload="none" src="orpheus-tara-B.mp3"></audio></div></td><td>Apache-2.0 card; Llama 3.2 Community Licence (base model)</td></tr>
-  <tr><td><b>orpheus-tag</b> leo</td><td><div>B <audio controls preload="none" src="orpheus-tag-leo-B.mp3"></audio></div></td><td>Apache-2.0 card; Llama 3.2 Community Licence (base model)</td></tr>
-  <tr><td><b>pocket</b> marius</td><td><div>A <audio controls preload="none" src="pocket-marius-A.mp3"></audio></div><div>B <audio controls preload="none" src="pocket-marius-B.mp3"></audio></div></td><td>CC-BY-4.0 (attribution; per-voice licences: huggingface.co/kyutai/tts-voices)</td></tr>
-  <tr><td><b>pocket</b> javert</td><td><div>A <audio controls preload="none" src="pocket-javert-A.mp3"></audio></div><div>B <audio controls preload="none" src="pocket-javert-B.mp3"></audio></div></td><td>CC-BY-4.0 (attribution; per-voice licences: huggingface.co/kyutai/tts-voices)</td></tr>
-  <tr><td><b>pocket</b> jean</td><td><div>A <audio controls preload="none" src="pocket-jean-A.mp3"></audio></div><div>B <audio controls preload="none" src="pocket-jean-B.mp3"></audio></div></td><td>CC-BY-4.0 (attribution; per-voice licences: huggingface.co/kyutai/tts-voices)</td></tr>
-  <tr><td><b>pocket</b> alba</td><td><div>A <audio controls preload="none" src="pocket-alba-A.mp3"></audio></div><div>B <audio controls preload="none" src="pocket-alba-B.mp3"></audio></div></td><td>CC-BY-4.0 (attribution; per-voice licences: huggingface.co/kyutai/tts-voices)</td></tr>
-  <tr><td><b>pocket</b> fantine</td><td><div>A <audio controls preload="none" src="pocket-fantine-A.mp3"></audio></div><div>B <audio controls preload="none" src="pocket-fantine-B.mp3"></audio></div></td><td>CC-BY-4.0 (attribution; per-voice licences: huggingface.co/kyutai/tts-voices)</td></tr>
-  <tr><td><b>chatterbox-turbo</b> default</td><td><div>A <audio controls preload="none" src="chatterbox-turbo-default-A.mp3"></audio></div><div>B <audio controls preload="none" src="chatterbox-turbo-default-B.mp3"></audio></div></td><td>MIT (original); MLX port card says Apache-2.0</td></tr>
-</table>
+<div class="vgrid">
+  <article class="vc" id="v-qwen-design-d2">
+    <span class="no">01</span>
+    <h3>The Storyteller</h3>
+    <p class="what">Designed from a written description: rich, low, slow, with room between ideas.</p>
+    <blockquote>&ldquo;Every atom in your body is billions of years old. The hydrogen came from the Big Bang. Almost everything else was forged inside stars that died long before the Sun was born.&rdquo;</blockquote>
+    <audio controls preload="none" src="qwen-design-d2.mp3"></audio>
+    <button class="pick" type="button" data-id="qwen-design-d2" data-name="The Storyteller" aria-pressed="false">Pick this voice</button>
+    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-zonos3-wyatt">
+    <span class="no">02</span>
+    <h3>Wyatt</h3>
+    <p class="what">The deepest voice of the ten. Unhurried.</p>
+    <blockquote>&ldquo;Light from the Sun takes about eight minutes to reach you. So when you look up, you aren&#x27;t seeing the Sun as it is. You&#x27;re seeing it as it was. A tiny piece of the past.&rdquo;</blockquote>
+    <audio controls preload="none" src="zonos3-wyatt.mp3"></audio>
+    <button class="pick" type="button" data-id="zonos3-wyatt" data-name="Wyatt" aria-pressed="false">Pick this voice</button>
+    <span class="src">ZONOS3-Mini &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-qwen-ryan">
+    <span class="no">03</span>
+    <h3>Ryan</h3>
+    <p class="what">The most deliberate reader: slowest pace, five pauses in one line.</p>
+    <blockquote>&ldquo;Right now, your heart is beating about once a second. Over a lifetime, it will do that roughly three billion times. It never takes a day off. It never asks for one.&rdquo;</blockquote>
+    <audio controls preload="none" src="qwen-ryan.mp3"></audio>
+    <button class="pick" type="button" data-id="qwen-ryan" data-name="Ryan" aria-pressed="false">Pick this voice</button>
+    <span class="src">Qwen3-TTS CustomVoice &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-zonos3-thaddeus">
+    <span class="no">04</span>
+    <h3>Thaddeus</h3>
+    <p class="what">Mid-low and lively, with a lot of rise and fall.</p>
+    <blockquote>&ldquo;The deepest hole humans ever dug goes down about twelve kilometers. That sounds impressive, until you realize it barely scratched the skin of the planet.&rdquo;</blockquote>
+    <audio controls preload="none" src="zonos3-thaddeus.mp3"></audio>
+    <button class="pick" type="button" data-id="zonos3-thaddeus" data-name="Thaddeus" aria-pressed="false">Pick this voice</button>
+    <span class="src">ZONOS3-Mini &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-qwen-design-d4">
+    <span class="no">05</span>
+    <h3>The Nature Film</h3>
+    <p class="what">Designed: older, slightly textured, quiet awe. Very expressive pitch.</p>
+    <blockquote>&ldquo;Here&#x27;s a strange thought. For almost fourteen billion years, the universe had no idea it existed. Then, very slowly, some of it woke up, and started asking questions.&rdquo;</blockquote>
+    <audio controls preload="none" src="qwen-design-d4.mp3"></audio>
+    <button class="pick" type="button" data-id="qwen-design-d4" data-name="The Nature Film" aria-pressed="false">Pick this voice</button>
+    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-voxcpm2-d2">
+    <span class="no">06</span>
+    <h3>The Baritone</h3>
+    <p class="what">Designed: warm, low, a little playful. Studio-quality 48 kHz audio.</p>
+    <blockquote>&ldquo;There are more trees on Earth than stars in our galaxy. About three trillion of them. And every single one started as something small enough to lose in your pocket.&rdquo;</blockquote>
+    <audio controls preload="none" src="voxcpm2-d2.mp3"></audio>
+    <button class="pick" type="button" data-id="voxcpm2-d2" data-name="The Baritone" aria-pressed="false">Pick this voice</button>
+    <span class="src">VoxCPM2 &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-qwen-design-d3">
+    <span class="no">07</span>
+    <h3>The Explainer</h3>
+    <p class="what">Designed: friendly thirties explainer, quicker and brighter.</p>
+    <blockquote>&ldquo;So, what actually happens when you fall asleep? Your brain doesn&#x27;t switch off. In some ways, it gets busier. It&#x27;s tidying up the day, and deciding what to keep.&rdquo;</blockquote>
+    <audio controls preload="none" src="qwen-design-d3.mp3"></audio>
+    <button class="pick" type="button" data-id="qwen-design-d3" data-name="The Explainer" aria-pressed="false">Pick this voice</button>
+    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-qwen-aiden">
+    <span class="no">08</span>
+    <h3>Aiden</h3>
+    <p class="what">The most animated delivery of the ten.</p>
+    <blockquote>&ldquo;The phone in your pocket is millions of times more powerful than the computers that landed people on the Moon. And mostly, we use it to look at cats. Which, honestly, is fair.&rdquo;</blockquote>
+    <audio controls preload="none" src="qwen-aiden.mp3"></audio>
+    <button class="pick" type="button" data-id="qwen-aiden" data-name="Aiden" aria-pressed="false">Pick this voice</button>
+    <span class="src">Qwen3-TTS CustomVoice &middot; Apache-2.0, free for commercial use</span>
+  </article>
+  <article class="vc" id="v-orpheus-zac">
+    <span class="no">09</span>
+    <h3>Zac</h3>
+    <p class="what">Natural and conversational; can laugh or sigh on cue.</p>
+    <blockquote>&ldquo;Ants have been farming for tens of millions of years. Long before humans planted a single seed, they were growing gardens of fungus, underground, in the dark.&rdquo;</blockquote>
+    <audio controls preload="none" src="orpheus-zac.mp3"></audio>
+    <button class="pick" type="button" data-id="orpheus-zac" data-name="Zac" aria-pressed="false">Pick this voice</button>
+    <span class="src">Orpheus 3B &middot; Llama 3.2 licence, needs a &#x27;Built with Llama&#x27; credit</span>
+  </article>
+  <article class="vc" id="v-kokoro-am_michael">
+    <span class="no">10</span>
+    <h3>Michael (current)</h3>
+    <p class="what">The voice in the clay test right now, for comparison.</p>
+    <blockquote>&ldquo;Imagine you could shrink down to the size of a bacterium. Suddenly, water feels thick, like honey. And a single drop becomes an ocean, with no shore in sight.&rdquo;</blockquote>
+    <audio controls preload="none" src="kokoro-am_michael.mp3"></audio>
+    <button class="pick" type="button" data-id="kokoro-am_michael" data-name="Michael (current)" aria-pressed="false">Pick this voice</button>
+    <span class="src">Kokoro-82M &middot; Apache-2.0, free for commercial use</span>
+  </article>
+</div>
 <p><a href="../">&larr; all NEW videos</a></p>
+<div id="chosen" role="status" aria-live="polite"></div>
+<script>
+const bar = document.getElementById('chosen');
+function show(id, name) {
+  document.querySelectorAll('.pick').forEach(b => {
+    const on = b.dataset.id === id;
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Picked' : 'Pick this voice';
+    b.closest('.vc').classList.toggle('on', on);
+  });
+  bar.innerHTML = id ? `Picked <b>${name}</b>. Tell Claude: <code>use voice ${id}</code>` : 'Play a few, then pick one.';
+}
+document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+  localStorage.setItem('narrator', JSON.stringify([b.dataset.id, b.dataset.name])); show(b.dataset.id, b.dataset.name);
+}));
+document.querySelectorAll('audio').forEach(a => a.addEventListener('play', () =>
+  document.querySelectorAll('audio').forEach(o => o !== a && o.pause())));
+const saved = JSON.parse(localStorage.getItem('narrator') || 'null');
+show(...(saved && document.querySelector(`[data-id="${saved[0]}"]`) ? saved : ['', '']));
+</script>
 </div>
 </body>
 </html>
