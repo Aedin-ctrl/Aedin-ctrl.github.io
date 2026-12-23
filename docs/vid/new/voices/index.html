@@ -25,7 +25,13 @@
 .vc h3{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;color:#e8e4dc}
 .vc .what{font-size:13px;color:#b6afc2}
 .vc blockquote{font-size:14px;color:#e8e4dc;border-left:3px solid var(--cyan);padding-left:10px;flex:1}
-.vc audio{width:100%}
+.vc audio,.trio audio{width:100%}
+.vc ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.vc li blockquote{margin-bottom:6px;flex:none}
+.row{background:#1e1b26;border:1px solid #332e40;padding:16px;margin-bottom:14px}
+.row blockquote{font-size:15px;color:#e8e4dc;border-left:3px solid var(--orange);padding-left:10px;margin-bottom:12px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.who{display:block;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--cyan);margin-bottom:6px}
 .pick{font-family:'Press Start 2P',monospace;font-size:9px;padding:11px;background:var(--face);color:#000;border:none;cursor:pointer;
   box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--dk),inset 2px 2px 0 #dfdfdf,inset -2px -2px 0 var(--sh)}
 .pick[aria-pressed=true]{background:var(--green)}
@@ -36,100 +42,52 @@
 </style>
 <header>
   <h1>PICK A NARRATOR</h1>
-  <p class="sub">Ten free voices, all American men, all running on the Mac. Each one reads a different line. Press play, then pick the one you want.</p>
+  <p class="sub">Round 2: your three picks (7, 8 and 9). First the same lines in all three voices, then five lines each of their own. Press play, then pick one.</p>
 </header>
+<section>
+  <h2>SAME LINE, 3 VOICES</h2>
+  <div class="row">
+    <blockquote>&ldquo;Look up on a clear night, and almost every star you can see is bigger and brighter than our Sun. Some of that light left its star centuries ago, before your great-grandparents were born.&rdquo;</blockquote>
+    <div class="trio"><div><span class="who">The Explainer</span><audio controls preload="none" src="s1-qwen-design-d3.mp3"></audio></div><div><span class="who">Aiden</span><audio controls preload="none" src="s1-qwen-aiden.mp3"></audio></div><div><span class="who">Zac</span><audio controls preload="none" src="s1-orpheus-zac.mp3"></audio></div></div>
+  </div>
+  <div class="row">
+    <blockquote>&ldquo;Your brain is about two percent of your body weight, but it burns around twenty percent of your energy. Thinking is expensive. So, you know, maybe don&#x27;t think too hard about it.&rdquo;</blockquote>
+    <div class="trio"><div><span class="who">The Explainer</span><audio controls preload="none" src="s2-qwen-design-d3.mp3"></audio></div><div><span class="who">Aiden</span><audio controls preload="none" src="s2-qwen-aiden.mp3"></audio></div><div><span class="who">Zac</span><audio controls preload="none" src="s2-orpheus-zac.mp3"></audio></div></div>
+  </div>
+  <div class="row">
+    <blockquote>&ldquo;For most of history, a small cut could kill you. Not a war. Not a plague. A scratch. Then, in nineteen twenty-eight, a scientist noticed that some mold had killed the bacteria in a dish he forgot to clean.&rdquo;</blockquote>
+    <div class="trio"><div><span class="who">The Explainer</span><audio controls preload="none" src="s3-qwen-design-d3.mp3"></audio></div><div><span class="who">Aiden</span><audio controls preload="none" src="s3-qwen-aiden.mp3"></audio></div><div><span class="who">Zac</span><audio controls preload="none" src="s3-orpheus-zac.mp3"></audio></div></div>
+  </div>
+</section>
+<section>
+  <h2>EACH VOICE, ITS OWN LINES</h2>
 <div class="vgrid">
-  <article class="vc" id="v-qwen-design-d2">
-    <span class="no">01</span>
-    <h3>The Storyteller</h3>
-    <p class="what">Designed from a written description: rich, low, slow, with room between ideas.</p>
-    <blockquote>&ldquo;Every atom in your body is billions of years old. The hydrogen came from the Big Bang. Almost everything else was forged inside stars that died long before the Sun was born.&rdquo;</blockquote>
-    <audio controls preload="none" src="qwen-design-d2.mp3"></audio>
-    <button class="pick" type="button" data-id="qwen-design-d2" data-name="The Storyteller" aria-pressed="false">Pick this voice</button>
-    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
-  </article>
-  <article class="vc" id="v-zonos3-wyatt">
-    <span class="no">02</span>
-    <h3>Wyatt</h3>
-    <p class="what">The deepest voice of the ten. Unhurried.</p>
-    <blockquote>&ldquo;Light from the Sun takes about eight minutes to reach you. So when you look up, you aren&#x27;t seeing the Sun as it is. You&#x27;re seeing it as it was. A tiny piece of the past.&rdquo;</blockquote>
-    <audio controls preload="none" src="zonos3-wyatt.mp3"></audio>
-    <button class="pick" type="button" data-id="zonos3-wyatt" data-name="Wyatt" aria-pressed="false">Pick this voice</button>
-    <span class="src">ZONOS3-Mini &middot; Apache-2.0, free for commercial use</span>
-  </article>
-  <article class="vc" id="v-qwen-ryan">
-    <span class="no">03</span>
-    <h3>Ryan</h3>
-    <p class="what">The most deliberate reader: slowest pace, five pauses in one line.</p>
-    <blockquote>&ldquo;Right now, your heart is beating about once a second. Over a lifetime, it will do that roughly three billion times. It never takes a day off. It never asks for one.&rdquo;</blockquote>
-    <audio controls preload="none" src="qwen-ryan.mp3"></audio>
-    <button class="pick" type="button" data-id="qwen-ryan" data-name="Ryan" aria-pressed="false">Pick this voice</button>
-    <span class="src">Qwen3-TTS CustomVoice &middot; Apache-2.0, free for commercial use</span>
-  </article>
-  <article class="vc" id="v-zonos3-thaddeus">
-    <span class="no">04</span>
-    <h3>Thaddeus</h3>
-    <p class="what">Mid-low and lively, with a lot of rise and fall.</p>
-    <blockquote>&ldquo;The deepest hole humans ever dug goes down about twelve kilometers. That sounds impressive, until you realize it barely scratched the skin of the planet.&rdquo;</blockquote>
-    <audio controls preload="none" src="zonos3-thaddeus.mp3"></audio>
-    <button class="pick" type="button" data-id="zonos3-thaddeus" data-name="Thaddeus" aria-pressed="false">Pick this voice</button>
-    <span class="src">ZONOS3-Mini &middot; Apache-2.0, free for commercial use</span>
-  </article>
-  <article class="vc" id="v-qwen-design-d4">
-    <span class="no">05</span>
-    <h3>The Nature Film</h3>
-    <p class="what">Designed: older, slightly textured, quiet awe. Very expressive pitch.</p>
-    <blockquote>&ldquo;Here&#x27;s a strange thought. For almost fourteen billion years, the universe had no idea it existed. Then, very slowly, some of it woke up, and started asking questions.&rdquo;</blockquote>
-    <audio controls preload="none" src="qwen-design-d4.mp3"></audio>
-    <button class="pick" type="button" data-id="qwen-design-d4" data-name="The Nature Film" aria-pressed="false">Pick this voice</button>
-    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
-  </article>
-  <article class="vc" id="v-voxcpm2-d2">
-    <span class="no">06</span>
-    <h3>The Baritone</h3>
-    <p class="what">Designed: warm, low, a little playful. Studio-quality 48 kHz audio.</p>
-    <blockquote>&ldquo;There are more trees on Earth than stars in our galaxy. About three trillion of them. And every single one started as something small enough to lose in your pocket.&rdquo;</blockquote>
-    <audio controls preload="none" src="voxcpm2-d2.mp3"></audio>
-    <button class="pick" type="button" data-id="voxcpm2-d2" data-name="The Baritone" aria-pressed="false">Pick this voice</button>
-    <span class="src">VoxCPM2 &middot; Apache-2.0, free for commercial use</span>
-  </article>
   <article class="vc" id="v-qwen-design-d3">
-    <span class="no">07</span>
+    <span class="no">01</span>
     <h3>The Explainer</h3>
-    <p class="what">Designed: friendly thirties explainer, quicker and brighter.</p>
-    <blockquote>&ldquo;So, what actually happens when you fall asleep? Your brain doesn&#x27;t switch off. In some ways, it gets busier. It&#x27;s tidying up the day, and deciding what to keep.&rdquo;</blockquote>
-    <audio controls preload="none" src="qwen-design-d3.mp3"></audio>
+    <p class="what">Round 1 #7. Built from a description, then locked by cloning the take you heard, so it stays one voice.</p>
+    <ul><li><blockquote>&ldquo;So, what actually happens when you fall asleep? Your brain doesn&#x27;t switch off. In some ways, it gets busier. It&#x27;s tidying up the day, and deciding what to keep.&rdquo;</blockquote><audio controls preload="none" src="qwen-design-d3-1.mp3"></audio></li><li><blockquote>&ldquo;Octopuses have three hearts, and their blood is blue. Two of the hearts pump blood through the gills. The third one stops beating when they swim, which is why they&#x27;d rather crawl.&rdquo;</blockquote><audio controls preload="none" src="qwen-design-d3-2.mp3"></audio></li><li><blockquote>&ldquo;A day on Venus is longer than its year. The planet spins so slowly, and backwards, that the Sun rises in the west, and takes about two months to set.&rdquo;</blockquote><audio controls preload="none" src="qwen-design-d3-3.mp3"></audio></li><li><blockquote>&ldquo;Bananas are slightly radioactive. So are you. So is pretty much everything, really. The trick, as always, is the dose.&rdquo;</blockquote><audio controls preload="none" src="qwen-design-d3-4.mp3"></audio></li><li><blockquote>&ldquo;A teaspoon of a neutron star would weigh about as much as a mountain. Drop it, and it would fall straight through the Earth, as if the planet wasn&#x27;t even there.&rdquo;</blockquote><audio controls preload="none" src="qwen-design-d3-5.mp3"></audio></li></ul>
     <button class="pick" type="button" data-id="qwen-design-d3" data-name="The Explainer" aria-pressed="false">Pick this voice</button>
-    <span class="src">Qwen3-TTS VoiceDesign &middot; Apache-2.0, free for commercial use</span>
+    <span class="src">Qwen3-TTS &middot; Apache-2.0, free for commercial use</span>
   </article>
   <article class="vc" id="v-qwen-aiden">
-    <span class="no">08</span>
+    <span class="no">02</span>
     <h3>Aiden</h3>
-    <p class="what">The most animated delivery of the ten.</p>
-    <blockquote>&ldquo;The phone in your pocket is millions of times more powerful than the computers that landed people on the Moon. And mostly, we use it to look at cats. Which, honestly, is fair.&rdquo;</blockquote>
-    <audio controls preload="none" src="qwen-aiden.mp3"></audio>
+    <p class="what">Round 1 #8. The most animated delivery.</p>
+    <ul><li><blockquote>&ldquo;The phone in your pocket is millions of times more powerful than the computers that landed people on the Moon. And mostly, we use it to look at cats. Which, honestly, is fair.&rdquo;</blockquote><audio controls preload="none" src="qwen-aiden-1.mp3"></audio></li><li><blockquote>&ldquo;If you could fold a piece of paper in half forty-two times, it would be thick enough to reach the Moon. Of course, you can&#x27;t. But the math is real.&rdquo;</blockquote><audio controls preload="none" src="qwen-aiden-2.mp3"></audio></li><li><blockquote>&ldquo;Every time you remember something, you aren&#x27;t playing back a recording. You&#x27;re rebuilding it, from scratch. And every time you do, you change it, just a little.&rdquo;</blockquote><audio controls preload="none" src="qwen-aiden-3.mp3"></audio></li><li><blockquote>&ldquo;Wombats produce cube-shaped poop. Figuring out how took scientists years of careful study. And somewhere, a committee read that research proposal, and said yes.&rdquo;</blockquote><audio controls preload="none" src="qwen-aiden-4.mp3"></audio></li><li><blockquote>&ldquo;More than ninety-nine percent of all the species that ever lived are now extinct. Which makes everything alive today, including you, part of the very lucky one percent.&rdquo;</blockquote><audio controls preload="none" src="qwen-aiden-5.mp3"></audio></li></ul>
     <button class="pick" type="button" data-id="qwen-aiden" data-name="Aiden" aria-pressed="false">Pick this voice</button>
     <span class="src">Qwen3-TTS CustomVoice &middot; Apache-2.0, free for commercial use</span>
   </article>
   <article class="vc" id="v-orpheus-zac">
-    <span class="no">09</span>
+    <span class="no">03</span>
     <h3>Zac</h3>
-    <p class="what">Natural and conversational; can laugh or sigh on cue.</p>
-    <blockquote>&ldquo;Ants have been farming for tens of millions of years. Long before humans planted a single seed, they were growing gardens of fungus, underground, in the dark.&rdquo;</blockquote>
-    <audio controls preload="none" src="orpheus-zac.mp3"></audio>
+    <p class="what">Round 1 #9. Natural and conversational; can laugh or sigh on cue.</p>
+    <ul><li><blockquote>&ldquo;Ants have been farming for tens of millions of years. Long before humans planted a single seed, they were growing gardens of fungus, underground, in the dark.&rdquo;</blockquote><audio controls preload="none" src="orpheus-zac-1.mp3"></audio></li><li><blockquote>&ldquo;Honey never really spoils. Archaeologists have found pots of it in ancient Egyptian tombs, thousands of years old, and still, technically, edible.&rdquo;</blockquote><audio controls preload="none" src="orpheus-zac-2.mp3"></audio></li><li><blockquote>&ldquo;Sharks are older than trees. They were already swimming through the oceans long before the first forest ever grew on land.&rdquo;</blockquote><audio controls preload="none" src="orpheus-zac-3.mp3"></audio></li><li><blockquote>&ldquo;Deep beneath your feet, locked inside the rock, there might be as much water as there is in all of the oceans combined.&rdquo;</blockquote><audio controls preload="none" src="orpheus-zac-4.mp3"></audio></li><li><blockquote>&ldquo;Your body replaces most of its cells over the years. But not all of them. Some of the neurons in your brain are exactly as old as you are.&rdquo;</blockquote><audio controls preload="none" src="orpheus-zac-5.mp3"></audio></li></ul>
     <button class="pick" type="button" data-id="orpheus-zac" data-name="Zac" aria-pressed="false">Pick this voice</button>
     <span class="src">Orpheus 3B &middot; Llama 3.2 licence, needs a &#x27;Built with Llama&#x27; credit</span>
   </article>
-  <article class="vc" id="v-kokoro-am_michael">
-    <span class="no">10</span>
-    <h3>Michael (current)</h3>
-    <p class="what">The voice in the clay test right now, for comparison.</p>
-    <blockquote>&ldquo;Imagine you could shrink down to the size of a bacterium. Suddenly, water feels thick, like honey. And a single drop becomes an ocean, with no shore in sight.&rdquo;</blockquote>
-    <audio controls preload="none" src="kokoro-am_michael.mp3"></audio>
-    <button class="pick" type="button" data-id="kokoro-am_michael" data-name="Michael (current)" aria-pressed="false">Pick this voice</button>
-    <span class="src">Kokoro-82M &middot; Apache-2.0, free for commercial use</span>
-  </article>
 </div>
+</section>
 <p><a href="../">&larr; all NEW videos</a></p>
 <div id="chosen" role="status" aria-live="polite"></div>
 <script>
