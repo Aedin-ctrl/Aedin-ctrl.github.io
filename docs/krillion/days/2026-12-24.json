@@ -1,13 +1,13 @@
 {
   "date": "2026-12-24",
   "dayNumber": 162,
-  "probedAt": "2026-12-24T05:11:55.320Z",
+  "probedAt": "2026-12-24T14:09:08.695Z",
   "total": 595,
   "universal": {
     "input": "lakes",
-    "total": 315,
-    "covered": 4,
-    "deepcuts": 3,
+    "total": 230,
+    "covered": 3,
+    "deepcuts": 2,
     "prompts": [
       {
         "id": "p1",
@@ -39,10 +39,10 @@
       },
       {
         "id": "p5",
-        "answer": "Lac dye",
-        "accepted": true,
-        "tier": "deepcut",
-        "score": 85
+        "answer": "lakes",
+        "accepted": false,
+        "tier": null,
+        "score": 0
       },
       {
         "id": "p6",
@@ -63,20 +63,20 @@
   },
   "pair": {
     "inputs": [
-      "pikes",
-      "gates"
+      "lakes",
+      "holes"
     ],
-    "total": 355,
-    "covered": 6,
-    "deepcuts": 1,
+    "total": 290,
+    "covered": 4,
+    "deepcuts": 2,
     "prompts": [
       {
         "id": "p1",
-        "input": "pikes",
-        "answer": "Haribo P!k",
+        "input": "lakes",
+        "answer": "Gummy laces",
         "accepted": true,
-        "tier": "deepcut",
-        "score": 85
+        "tier": "rare",
+        "score": 60
       },
       {
         "id": "p2",
@@ -88,68 +88,60 @@
       },
       {
         "id": "p3",
-        "input": "gates",
-        "answer": "Main gate",
+        "input": "lakes",
+        "answer": "Pond",
         "accepted": true,
-        "tier": "rare",
-        "score": 60
+        "tier": "deepcut",
+        "score": 85
       },
       {
         "id": "p4",
-        "input": "pikes",
-        "answer": "Christopher Pike",
+        "input": "lakes",
+        "answer": "Lake",
         "accepted": true,
-        "tier": "rare",
-        "score": 60
+        "tier": "deepcut",
+        "score": 85
       },
       {
         "id": "p5",
-        "input": "gates",
-        "answer": "Milk",
-        "accepted": true,
-        "tier": "rare",
-        "score": 60
+        "input": null,
+        "answer": null,
+        "accepted": false,
+        "tier": null,
+        "score": 0
       },
       {
         "id": "p6",
-        "input": "gates",
-        "answer": "Gath",
+        "input": "holes",
+        "answer": "Holy of Holies",
         "accepted": true,
         "tier": "rare",
         "score": 60
       },
       {
         "id": "p7",
-        "input": "gates",
-        "answer": "Nanny",
-        "accepted": true,
-        "tier": "schooler",
-        "score": 30
+        "input": null,
+        "answer": null,
+        "accepted": false,
+        "tier": null,
+        "score": 0
       }
     ],
-    "clearsBar": true
+    "clearsBar": false
   },
   "prompts": [
     {
       "id": "p1",
       "text": "Name a chewy candy",
       "best": {
-        "input": "pikes",
-        "answer": "Haribo P!k",
+        "input": "races",
+        "answer": "Race",
         "accepted": true,
         "tier": "deepcut",
         "score": 85,
         "correction": null
       },
       "tried": [
-        {
-          "input": "pikes",
-          "answer": "Haribo P!k",
-          "accepted": true,
-          "tier": "deepcut",
-          "score": 85,
-          "correction": null
-        },
         {
           "input": "races",
           "answer": "Race",
@@ -412,6 +404,14 @@
           "accepted": true,
           "tier": "plankton",
           "score": 10,
+          "correction": null
+        },
+        {
+          "input": "pikes",
+          "answer": "pikes",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
           "correction": null
         },
         {
@@ -1265,14 +1265,6 @@
           "correction": null
         },
         {
-          "input": "holes",
-          "answer": "Hole",
-          "accepted": true,
-          "tier": "deepcut",
-          "score": 85,
-          "correction": null
-        },
-        {
           "input": "Boone",
           "answer": "Boone",
           "accepted": true,
@@ -1401,6 +1393,14 @@
           "correction": null
         },
         {
+          "input": "Quint",
+          "answer": "Quint",
+          "accepted": true,
+          "tier": "rare",
+          "score": 60,
+          "correction": null
+        },
+        {
           "input": "Boromir",
           "answer": "Boromir",
           "accepted": true,
@@ -1449,14 +1449,6 @@
           "correction": null
         },
         {
-          "input": "Quint",
-          "answer": "Quint",
-          "accepted": true,
-          "tier": "schooler",
-          "score": 30,
-          "correction": null
-        },
-        {
           "input": "Tommy DeVito",
           "answer": "Tommy DeVito",
           "accepted": true,
@@ -1489,6 +1481,30 @@
           "correction": null
         },
         {
+          "input": "Maximus",
+          "answer": "Maximus Decimus Meridius",
+          "accepted": true,
+          "tier": "schooler",
+          "score": 30,
+          "correction": null
+        },
+        {
+          "input": "Dobby",
+          "answer": "Dobby",
+          "accepted": true,
+          "tier": "schooler",
+          "score": 30,
+          "correction": null
+        },
+        {
+          "input": "Old Yeller",
+          "answer": "Old Yeller",
+          "accepted": true,
+          "tier": "schooler",
+          "score": 30,
+          "correction": null
+        },
+        {
           "input": "Mufasa",
           "answer": "Mufasa",
           "accepted": true,
@@ -1499,22 +1515,6 @@
         {
           "input": "Jack Dawson",
           "answer": "Jack Dawson",
-          "accepted": true,
-          "tier": "plankton",
-          "score": 10,
-          "correction": null
-        },
-        {
-          "input": "Maximus",
-          "answer": "Maximus Decimus Meridius",
-          "accepted": true,
-          "tier": "plankton",
-          "score": 10,
-          "correction": null
-        },
-        {
-          "input": "Dobby",
-          "answer": "Dobby",
           "accepted": true,
           "tier": "plankton",
           "score": 10,
@@ -1537,19 +1537,19 @@
           "correction": null
         },
         {
-          "input": "Old Yeller",
-          "answer": "Old Yeller",
+          "input": "Bambi's mother",
+          "answer": "Bambi's mother",
           "accepted": true,
           "tier": "plankton",
           "score": 10,
           "correction": null
         },
         {
-          "input": "Bambi's mother",
-          "answer": "Bambi's mother",
-          "accepted": true,
-          "tier": "plankton",
-          "score": 10,
+          "input": "holes",
+          "answer": "holes",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
           "correction": null
         },
         {
@@ -1582,22 +1582,14 @@
       "id": "p5",
       "text": "Name something you apply with a brush",
       "best": {
-        "input": "lakes",
-        "answer": "Lac dye",
+        "input": "Creosote",
+        "answer": "Creosote",
         "accepted": true,
         "tier": "deepcut",
         "score": 85,
         "correction": null
       },
       "tried": [
-        {
-          "input": "lakes",
-          "answer": "Lac dye",
-          "accepted": true,
-          "tier": "deepcut",
-          "score": 85,
-          "correction": null
-        },
         {
           "input": "Creosote",
           "answer": "Creosote",
@@ -1612,22 +1604,6 @@
           "accepted": true,
           "tier": "deepcut",
           "score": 85,
-          "correction": null
-        },
-        {
-          "input": "gates",
-          "answer": "Milk",
-          "accepted": true,
-          "tier": "rare",
-          "score": 60,
-          "correction": null
-        },
-        {
-          "input": "holes",
-          "answer": "Touch-up paint",
-          "accepted": true,
-          "tier": "rare",
-          "score": 60,
           "correction": null
         },
         {
@@ -1732,14 +1708,6 @@
           "accepted": true,
           "tier": "rare",
           "score": 60,
-          "correction": null
-        },
-        {
-          "input": "roses",
-          "answer": "Sauce",
-          "accepted": true,
-          "tier": "schooler",
-          "score": 30,
           "correction": null
         },
         {
@@ -1871,14 +1839,6 @@
           "correction": null
         },
         {
-          "input": "maces",
-          "answer": "Makeup",
-          "accepted": true,
-          "tier": "plankton",
-          "score": 10,
-          "correction": null
-        },
-        {
           "input": "Paint",
           "answer": "Paint",
           "accepted": true,
@@ -1892,6 +1852,46 @@
           "accepted": true,
           "tier": "plankton",
           "score": 10,
+          "correction": null
+        },
+        {
+          "input": "lakes",
+          "answer": "lakes",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
+          "input": "gates",
+          "answer": "gates",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
+          "input": "holes",
+          "answer": "holes",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
+          "input": "roses",
+          "answer": "roses",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
+          "input": "maces",
+          "answer": "maces",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
           "correction": null
         },
         {
@@ -2023,14 +2023,6 @@
         {
           "input": "panes",
           "answer": "Caesarea Philippi",
-          "accepted": true,
-          "tier": "rare",
-          "score": 60,
-          "correction": null
-        },
-        {
-          "input": "gates",
-          "answer": "Gath",
           "accepted": true,
           "tier": "rare",
           "score": 60,
@@ -2373,6 +2365,14 @@
           "correction": null
         },
         {
+          "input": "gates",
+          "answer": "gates",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
           "input": "pikes",
           "answer": "pikes",
           "accepted": false,
@@ -2504,22 +2504,6 @@
           "accepted": true,
           "tier": "rare",
           "score": 60,
-          "correction": null
-        },
-        {
-          "input": "roses",
-          "answer": "Nurse",
-          "accepted": true,
-          "tier": "schooler",
-          "score": 30,
-          "correction": null
-        },
-        {
-          "input": "gates",
-          "answer": "Nanny",
-          "accepted": true,
-          "tier": "schooler",
-          "score": 30,
           "correction": null
         },
         {
@@ -2704,6 +2688,22 @@
           "accepted": true,
           "tier": "plankton",
           "score": 10,
+          "correction": null
+        },
+        {
+          "input": "roses",
+          "answer": "roses",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
+          "correction": null
+        },
+        {
+          "input": "gates",
+          "answer": "gates",
+          "accepted": false,
+          "tier": null,
+          "score": 0,
           "correction": null
         },
         {
