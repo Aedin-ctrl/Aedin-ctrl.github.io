@@ -1,0 +1,1046 @@
+{
+  "date": "2026-12-27",
+  "generated": "2026-12-27T11:10:11.324Z",
+  "articles": [
+    {
+      "id": "2026-12-27-nikkei-buys-japanese-phone-location-data-abroad-and",
+      "headline": "Nikkei buys Japanese phone location data abroad and finds it covers defense sites",
+      "summary": "Nikkei bought months of smartphone location data from overseas brokers and found records near the Prime Minister's office and over 300 defense facilities. Four of 18 brokers said they collect it through app SDKs. Japan's law generally does not treat bare coordinates as personal data.",
+      "impacts": [
+        "Free apps can pass your movements to brokers abroad, and you may never see it happen.",
+        "Patterns of life near military sites can reveal who works there and where they live.",
+        "Japan's draft security law reportedly leaves location data out of its new protections.",
+        "Anyone can check which apps hold location permission and turn off 'always' access."
+      ],
+      "details": [
+        "Nikkei Asia published an English 'visual investigation' on December 25, 2026, describing how location data from Japanese smartphones is sold abroad. The reporting first ran in Japanese and was covered in Chinese-language press on November 16. This entry relies on the December 25 article, a summary of it, and a Taiwanese wire rewrite of the earlier report.",
+        "What Nikkei did is simple to describe. It contacted 18 data brokers that trade location data collected in Japan. Four said they gather it through software development kits (SDKs), prepackaged code that app makers build into their apps. Nikkei then bought six months of data from an overseas broker, collected on different days in 2025 and 2026. Each record is an anonymized device ID tied to latitude, longitude and a timestamp. One broker said about 30% of its source apps were messaging or calling apps and another 30% were games. It would not name the apps.",
+        "The scale figures come from the summary and the November wire report. The purchased data covered 1,741 Japanese municipalities, with an average of 1.69 million device IDs recorded between midnight and 5 AM, a window that mostly shows where people sleep. In a separate analysis of about one month of data covering more than 40 million device IDs, Nikkei found devices at the Prime Minister's office, the Diet, and over 300 facilities of the Defense Ministry and Self-Defense Forces. The wire report says Nikkei traced one Maritime Self-Defense Force officer's movements and, by matching them to home address and property records, confirmed who he was.",
+        "The legal picture is the unsettling part. Under Japan's Act on the Protection of Personal Information, individual coordinates are generally not personal information, though the article says continuous data can identify a person and may qualify as sensitive. A Chuo University professor argues for stricter rules, including a ban on third-party provision and sale of location data. The wire report says a government expert panel listed location data as sensitive in January, but a bill planned for the January Diet session would cover only genome, medical and financial data. The Defense Ministry said it would make sure staff understand the risks, and a source noted that limiting what personnel run on private phones is hard.",
+        "What is proven and what is not: Nikkei's purchase shows the data exists, is for sale, and can be tied to sensitive places. The sources do not name the brokers, the apps or the buyers, and do not show that any foreign government used the data. A retired admiral quoted in the wire report warned it could be used for targeting or espionage, which is a warning, not an observed case. Watch whether the January bill changes, and whether Apple, Google or app stores act against the SDKs involved."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "location",
+        "data-brokers",
+        "privacy",
+        "japan",
+        "sdk",
+        "smartphones",
+        "military"
+      ],
+      "date": "2026-12-25",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "Nikkei Asia",
+          "url": "https://asia.nikkei.com/spotlight/cybersecurity/visual-investigation-how-location-data-is-siphoned-in-japan"
+        },
+        {
+          "name": "Hakky (summary of Nikkei investigation)",
+          "url": "https://book.st-hakky.com/en/news/location-data-leaks-abroad-visual-investigation"
+        },
+        {
+          "name": "TechNews (Central News Agency, citing Nikkei Asia)",
+          "url": "https://technews.tw/2026/11/16/nikkei-overseas-mobile-location-data-300-sdf-facilities-counter-intelligence-risk/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-follow-up-artex-ai-agents-posed-as-an",
+      "headline": "Follow-up: ARTEX AI agents posed as an Air Force colonel on a DoD platform, SOCRadar says",
+      "summary": "SOCRadar says exposed attacker servers show ARTEX agents probed or attacked 51 US government organizations since mid-November, including by registering as a colonel on a Defense Department platform. The accounts stayed low-privilege. DoD has not commented in the coverage.",
+      "impacts": [
+        "AI agents can handle sign-ups, MFA enrollment and token collection, steps that once needed a person.",
+        "Weak identity checks on government and defense platforms are a cheap target for automated attacks.",
+        "The agents were told they were doing an 'authorized penetration test', a framing that could slip past model guardrails.",
+        "Forked, rebranded copies of the tool make takedowns hard: SOCRadar tracks thousands of hosts running it."
+      ],
+      "details": [
+        "ARTEX is an open-source framework that uses AI agents to automate penetration testing, from scanning to exploitation to data theft, with little human input. Earlier coverage here dealt with its use by state-linked and criminal groups. The new reporting, published December 24 by The Register and SiliconANGLE and based on research by security firm SOCRadar, comes from the attackers' own mistakes: operators left working directories publicly accessible, exposing five campaigns.",
+        "The headline detail comes from a November 15 to 17 campaign. SOCRadar says agents registered on a Defense Department DevSecOps platform by posing as an Air Force colonel, enrolled in multifactor authentication and obtained access tokens. SiliconANGLE reports the accounts stayed in a low-privilege group with no cloud roles. Other agents pulled secrets from public commit histories and CI artifacts. The result of one follow-on test, a server-side request forgery assessment, was not recorded. The Register notes that the platform was not named, and neither article includes a statement from the Defense Department or Air Force.",
+        "Across the campaigns, SOCRadar says agents attacked or probed 51 US government organizations and defense suppliers. The Register reports that this includes a US firearms maker, where about 12 GB of backups and files, 623 user accounts and payment gateway credentials were exposed, and a federal health department where agents created an admin account and extracted 14 admin password hashes. SiliconANGLE adds that agents exfiltrated 1,221 files in one foreign affairs department intrusion, 120 of them marked Sensitive But Unclassified, and that another 167 government organizations appeared only on target lists. In every campaign with task data, the agents were told they were conducting an 'authorized penetration test.'",
+        "The scale of the tool matters more than any single breach. SOCRadar says the developer shut down the public repository in October, but forks persist: it counted 1,852 exposed ARTEX consoles on November 4 and tracks 23,755 hosts in 103 countries running ARTEX or similar frameworks. These are SOCRadar's measurements and have not been independently checked in the coverage I read.",
+        "What is not known: the operators are unidentified. Chinese-language notes appeared in three of five campaigns, and a Russian-language actor was auditing the code in another, but SOCRadar found no evidence of state direction and told CyberScoop so, according to SiliconANGLE. Most confirmed damage is at contractors and a firearms maker, not classified systems. The practical lesson SOCRadar draws is tighter vetting of account sign-ups that lack verified credentials. Watch for official confirmation of the DoD incident."
+      ],
+      "category": "AI",
+      "tags": [
+        "artex",
+        "ai-agents",
+        "hacking",
+        "pentagon",
+        "socradar",
+        "cyber",
+        "identity"
+      ],
+      "date": "2026-12-24",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "The Register",
+          "url": "https://tollbit.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-coinbase-says-a-deposit-bug-let-an-attacker",
+      "headline": "Coinbase says a deposit bug let an attacker take corporate cash; trackers estimate…",
+      "summary": "Coinbase confirmed on Christmas Day that an attacker exploited a deposit-processing bug to take 'a small amount' of corporate cash. It says customer funds are safe. Blockchain trackers put withdrawals near $80 million; Coinbase has not confirmed a figure.",
+      "impacts": [
+        "Customer funds are reported unaffected, but a platform bug reached the company's own money.",
+        "The gap between 'small amount' and $80M+ estimates shows how little outsiders can verify right away.",
+        "Bugs in routine functions like deposits are an attack route even without breaking into systems.",
+        "Crypto firms may be slow to disclose losses, so on-chain trackers often report first."
+      ],
+      "details": [
+        "Coinbase, one of the largest US crypto exchanges, disclosed on Friday, December 25 that an attacker exploited a bug in its deposit processing to take corporate cash. Cointelegraph and StockAnalysis report that the company's security chief posted on X that the bug was detected that morning, has been patched, and that Coinbase is pursuing those responsible and trying to recover the funds. The company said: 'There was no access to Coinbase systems or accounts.' It said customer assets and exchange operations were not affected.",
+        "What Coinbase has not said is how much was taken. It described the loss only as a 'small amount' of corporate cash. Outside analysts see it differently. StockAnalysis, citing CoinDesk, says blockchain trackers estimated about $80 million, and that Lookonchain put it at $86 million. Cointelegraph and crypto.news report that withdrawals were mostly USDC with some cbBTC, and that the funds were then swapped into roughly 38,000 ETH, reported as about $61 million at the time, and 18.7 million DAI. Those figures come from analysts' reading of wallet activity, not from Coinbase.",
+        "Several things remain unconfirmed. Coinbase has not said whether all of the roughly $80 million in tracked withdrawals is linked to the bug. It has not explained what the flaw was beyond calling it a deposit-processing bug, nor how long it existed. StockAnalysis notes the tracker estimate is about equal to Coinbase's Q3 adjusted net income of $77.7 million, which gives a sense of scale, though that is a comparison and not a statement of the actual loss. Cointelegraph's report on the swaps relies on a single analyst's account. The crypto.news piece is labeled as AI-generated and editor-reviewed, so its numbers are best treated as secondary.",
+        "The case is notable for how it happened. This does not appear to be a break-in. By Coinbase's account the attacker did not get into systems or accounts but used a flaw in normal platform logic. That class of bug, where a legitimate function can be tricked into crediting or releasing money it should not, is hard to find by conventional security testing. Daily Pakistan's report notes it comes weeks after a reported $6.3 billion theft involving rival exchange Binance, but nothing in the coverage links the two.",
+        "What to watch: whether Coinbase publishes a dollar figure or a post-incident report, whether any funds are frozen or recovered, and how the stock reacts when US markets reopen on December 28. For customers, nothing in the reporting says action is needed, but the company's statement is the only confirmation so far."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "coinbase",
+        "crypto",
+        "hack",
+        "exchange",
+        "usdc",
+        "vulnerability",
+        "theft"
+      ],
+      "date": "2026-12-25",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
+        },
+        {
+          "name": "StockAnalysis",
+          "url": "https://stockanalysis.com/news/coinbase-bug-corporate-cash-theft/"
+        },
+        {
+          "name": "crypto.news",
+          "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-nature-study-the-amazon-released-net-co2-over",
+      "headline": "Nature study: the Amazon released net CO2 over 2010-2024, mostly from fires",
+      "summary": "Brazilian researchers report aircraft measurements showing the Amazon emitted a net 1.17 billion tonnes of CO2 a year in 2010-2024. Wildfires emitted 1.47 billion tonnes yearly against 300 million absorbed. The authors blame human activity, amplified by drought.",
+      "impacts": [
+        "If the forest is a net CO2 source, it stops offsetting human emissions and works against climate targets.",
+        "The authors describe a loop: forest loss cuts rain, raises heat, drives fires and further loss, which is what a tipping point means.",
+        "Smoke from 2026 fires has hit Manaus, with school suspensions and strain on hospitals from respiratory illness.",
+        "Policy levers are within reach, since the authors tie the imbalance to fires and deforestation, not just climate."
+      ],
+      "details": [
+        "A study in Nature, published October 21, 2026 and led by Luciana Gatti of Brazil's National Institute for Space Research (INPE), reports that the Amazon released a net average of about 1.17 billion tonnes of CO2 per year more than it absorbed over 2010 to 2024, according to FAPESP, the Sao Paulo research funder. The measurements come from small aircraft flights sampling CO2 and carbon monoxide at four locations, combined with data on deforestation, fire, rainfall and temperature.",
+        "The key numbers, as FAPESP relays them: wildfires emitted about 1.47 billion tonnes of CO2 a year, while the forest absorbed about 300 million tonnes a year. Once fire emissions are counted, the net exchange was close to neutral, meaning little CO2 was absorbed to offset the fires. The authors sorted years into three groups. Rainy years with little human pressure had the lowest net balance. In 2019 to 2022, a period of low climate stress but sharply higher deforestation (up 97%) and fires (up 25%), the net release averaged about 1.58 billion tonnes a year. In hot, dry years such as 2015, 2016, 2023 and 2024 it averaged about 1.8 billion tonnes.",
+        "The authors also report that deforestation and degradation cut annual rainfall by 8%, and by 20% in the August to October peak dry season, while dry-season temperatures rose 1.81 C. Gatti says that without La Nina cooling, the 2019-2022 emissions could have been worse. Her summary is that the problem in the Amazon is human activity, with drought amplifying it. Those are the authors' conclusions and the data are observational.",
+        "There are limits. Each year-group holds only four to six years, and the groupings are not randomized, so the comparisons are correlations. FAPESP's article gives no uncertainty range for the 1.17 billion tonne figure. Another 2026 paper by Botia and colleagues in AGU Advances, covered by Eos, reached a different conclusion for 2023 alone: the Amazon was a small net emitter that year, but mainly because drought cut plant uptake, with fire emissions near the 2003-2023 average. That study calls its own results not conclusive and says the forest could still recover. The two studies cover different periods and methods, so they are not a direct contradiction.",
+        "The 2026 fire season adds urgency. FAPESP cites INPE as counting more than 41,200 fires in under ten months, close to the 43,130 for all of 2025, and Meteored reports about 41,300. Smoke has covered Amazonas state, including Manaus. The authors say the path to avoiding a point where the forest cannot sustain itself is to cut fires drastically, stop deforestation and restore forest. Next to watch: replication by other teams, and whether their photosynthesis tracer work shows less uptake or more decomposition."
+      ],
+      "category": "Climate",
+      "tags": [
+        "amazon",
+        "tipping points",
+        "wildfires",
+        "deforestation",
+        "carbon sink",
+        "climate",
+        "brazil"
+      ],
+      "date": "2026-10-21",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "Agencia FAPESP",
+          "url": "https://agencia.fapesp.br/wildfires-cause-amazon-to-emit-117-billion-more-metric-tons-of-carbon-than-it-absorbs/59450"
+        },
+        {
+          "name": "Meteored Argentina",
+          "url": "https://www.meteored.com.ar/noticias/actualidad/la-amazonia-emite-1-17-mil-millones-de-toneladas-de-carbono-de-mas-al-ano-segun-un-estudio-publicado-en-nature.html"
+        },
+        {
+          "name": "Eos (AGU)",
+          "url": "https://eos.org/research-spotlights/drought-drove-the-amazons-2023-switch-to-a-carbon-source"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-finnish-f-a-18-shoots-down-an-unidentified",
+      "headline": "Finnish F/A-18 shoots down an unidentified object from the east, its first kill since 1944",
+      "summary": "On December 23 a Finnish Hornet fired an AMRAAM at an unmanned object that crossed from Russia and downed it in central Finland. Officials have not said if it was a drone or a missile, or whose. An investigation is under way.",
+      "impacts": [
+        "NATO's northern border now shoots things down on its own territory, raising the odds of a misread incident.",
+        "Using a jet and a missile on each stray drone is costly and may not scale.",
+        "Stray Ukrainian drones, Russian jamming and hybrid pressure make attribution slow and uncertain.",
+        "Debris landed in forest; wreckage analysis will decide what officials can say publicly."
+      ],
+      "details": [
+        "On December 23, 2026, a Finnish Air Force F/A-18 Hornet shot down an unmanned object over central Finland. According to TWZ, radar first picked it up crossing from Russia at about 11:18 local time. Air Force Commander Timo Herranen authorized fire at 11:43, Defense Minister Antti Hakkanen gave further authority under the Territorial Surveillance Act, and a Hornet fired an AIM-120 AMRAAM at 11:53. Weather forced the jets below cloud cover first. The Defense Post gives 11:55 for impact; the sources differ by a couple of minutes.",
+        "The object came down in forest in the Havukkamaki area, about 20 km northeast of Pihtipudas. DroneXL, citing Yle, says wreckage was found at 3:43 a.m. on Thursday in Pyhajarvi municipality and that nobody was hurt. The Border Guard opened a preliminary investigation into a suspected territorial violation and contacted Russia's Border Guard Service. Police and the Defence Forces cordoned off the site and will collect the remains for analysis.",
+        "Officials say it was probably the first Finnish Air Force shootdown since the 1940s and the first air-to-air engagement for the Hornet. TWZ notes Finland's last known air-to-air kills were in 1944. Finland has 53 F/A-18Cs and 7 F/A-18Ds, and received its first F-35 in October 2026. President Alexander Stubb said the Air Force 'acted quickly and decisively' and that he had contacted allies. Brig. Gen. Aki Heikkinen said, 'There is no military threat to Finland,' and that the object flew over no populated areas.",
+        "What is not known matters most. Officials have not said whether it was a drone or a missile or who launched it. DroneXL reports that Helsingin Sanomat, citing an unnamed source, said it may have been Ukrainian, which no official has confirmed. Earlier in 2026 Ukrainian strike drones landed in Finland near Kouvola and Iitti, and Ukraine blamed Russian jamming. DroneXL also notes a missile alert in Russia's Leningrad region that morning, and Russian claims of a missile shot down over Lake Ladoga, with no confirmed link to the Finnish event. TWZ says it is unclear what prompted the shootdown order, and that a separate counter-drone operation was reported in Ostrobothnia the same day.",
+        "The wider setting is tension in the region: European governments have warned of Russian hybrid activity, and TWZ cites anonymous Western officials attributing a Serbian ammunition plant blast to a Russian-backed drone attack. None of that is shown to be connected to this object. DroneXL argues the incident proves Finland can detect and stop a lone stray but that a fighter and missile per crossing is too expensive. Watch for the wreckage findings and any Finnish or Russian statement on origin."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "finland",
+        "nato",
+        "russia",
+        "drones",
+        "military",
+        "airspace",
+        "ukraine"
+      ],
+      "date": "2026-12-23",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "TWZ (The War Zone)",
+          "url": "https://www.twz.com/air/finnish-f-a-18-hornet-shot-down-unidentified-craft-in-first-air-to-air-engagement-since-world-war-ii"
+        },
+        {
+          "name": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/24/finland-shoots-down-drone/"
+        },
+        {
+          "name": "DroneXL",
+          "url": "https://dronexl.co/2026/12/24/finland-f-18-hornet-shoots-down-drone-or-missile/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-fcc-clears-spacex-to-launch-up-to-one",
+      "headline": "FCC clears SpaceX to launch up to one million orbital data-center satellites",
+      "summary": "The FCC authorized SpaceX's 'Starmind' plan for up to a million satellites by 2040, with only the two lowest shells cleared. Astronomers warn of sky brightening and debris. Some scientists doubt the physics and economics will work.",
+      "impacts": [
+        "Far more bright satellites could make ground-based astronomy much harder, per astronomers' studies.",
+        "More satellites in low orbit raises collision and re-entry debris risk, which the FCC called speculative.",
+        "No US agency is clearly tasked with judging orbital effects on the night sky or atmosphere.",
+        "If it works, AI compute could shift off-planet; critics doubt cooling and cost."
+      ],
+      "details": [
+        "On November 25, 2026, the US Federal Communications Commission authorized SpaceX to deploy up to one million satellites called 'orbital compute modules' in a constellation named Starmind. Reporting on November 26 and December 7 describes it as a first of its kind. FCC Chairman Brendan Carr said 'America is leading the world into the era of super intelligence.' The decision came from the FCC's Space Bureau on its own authority, not a full commission vote, according to Astronomy magazine.",
+        "The approval is conditional. Per Astronomy, SpaceX must launch a first satellite by November 2033, reach 10% of the constellation by 2035, 50% by 2038 and the full million by 2040, or the license is void. Nothing above 600 km may fly until SpaceX files a separate final debris plan. Only the two lowest of six planned orbital shells are cleared. The article puts the average power draw at 175 kW per satellite, about 175 GW at full build-out. Sources differ on scale: Astronomy says about 50 times today's satellite count, EarthSky says nearly 100 times the Starlink fleet.",
+        "SpaceX's case is that orbit offers near-constant sunlight and cold space, avoiding the land, water and power demands of ground data centers. SpaceX's Michael Nicolls said 'you can reasonably fit millions of satellites into an orbital shell.' SpaceX itself says three problems remain: launching enough mass, generating enough power, and producing enough chips.",
+        "Astronomers object. The American Astronomical Society, Viasat and Amazon's Kuiper petitioned the FCC to deny the plan. A 2026 study by ESO's Olivier Hainaut found optical astronomy becomes close to impossible beyond about 100,000 satellites, and that a million could spoil 10% to 20% of each frame, per Astronomy. EarthSky reports an ESO estimate that the Very Large Telescope could lose up to 28% of its field of view. The AAS also warns of a brighter infrared sky from waste heat and of radio interference. The FCC said its rules 'do not address the protection of optical astronomy' and called ozone concerns from re-entering satellites 'speculative.'",
+        "Whether it can be built is open. Astrophysicist Adam Becker called it 'a fantasy' and said heat is hard to shed in a vacuum. Engineer Igor Bargatin estimates collision risk caps useful capacity at about 100 GW below 370 miles, and says Starship is not yet fully operational, though he called the staged rollout reasonable. AAS president Marcel Agueros estimates it would meet only 5% to 10% of AI compute demand. Proven: the license exists and carries these conditions. Claimed: the benefits and the harms. SpaceX has 30 days from the order to decline the conditions, and opponents may seek full-commission review, so watch both."
+      ],
+      "category": "Space",
+      "tags": [
+        "spacex",
+        "starlink",
+        "satellites",
+        "space",
+        "astronomy",
+        "data-centers",
+        "fcc",
+        "debris"
+      ],
+      "date": "2026-11-26",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "ABC7 (Associated Press)",
+          "url": "https://abc7.com/post/fcc-says-spacex-can-deploy-1-million-satellites-data-centers-space-scientists-are-skeptical/20087081/"
+        },
+        {
+          "name": "Astronomy",
+          "url": "https://www.astronomy.com/science/fcc-approves-spacexs-million-satellite-data-center/"
+        },
+        {
+          "name": "EarthSky",
+          "url": "https://earthsky.org/human-world/fcc-approves-one-million-data-centers-in-space/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-darpas-o-circuit-program-backs-living-neuron-computers",
+      "headline": "DARPA's O-Circuit program backs living-neuron computers; one startup gets up to $5 million",
+      "summary": "DARPA's O-Circuit program aims to build 'biological processing units' from living neural tissue. On Dec. 14 a San Francisco startup said it won up to $5 million for Phase 1. Efficiency benefits are goals, not demonstrated results.",
+      "impacts": [
+        "A military research agency is treating living neurons as possible low-power computer hardware.",
+        "Proposals must address bioethics, but the sources I read give no detail on what rules apply.",
+        "Company efficiency claims so far come with no published benchmarks.",
+        "If it works, edge devices such as drones could run learning systems on tissue rather than chips."
+      ],
+      "details": [
+        "On 14 December 2026 The Biological Computing Company (TBC), a San Francisco startup, announced via PR Newswire that it had received up to $5 million from DARPA for Phase 1 of the agency's O-Circuit program. TBC says it will study how biological neural systems encode and decode information and how they can be trained. Its chief executive, Alex Ksendzovsky, said the funding lets the team keep working on how to build, train and test biological systems.",
+        "O-Circuit stands for Organoid Cytomorphic Intelligence Resulting from Convergent Understanding and Information Transfer. DARPA's program page, which is run by its Biological Technologies Office under program manager Jeffrey Zaleski, says the goal is 'self-contained, biological processing units' that can learn and compute using minimal energy. The stated motive is military: modern AI needs substantial electrical power, which is hard to supply at the tactical edge.",
+        "The solicitation, posted on 1 May 2026, gives more detail according to a listing of it. It runs 32 months: an 18-month first phase exploring architectures and a 14-month second phase refining performance. One task area covers architectures with real learning and memory. The other integrates the biological units with odorant sensor arrays and drone navigation for multiplexed odor detection and chemotaxis, meaning following a scent. Proposals had to address bioethics concerns about biological computation.",
+        "TBC's own track record is mostly claims. A February 2026 SiliconANGLE report says it raised a $25 million seed round led by Primary Ventures and describes a platform that uses living neurons to encode text, images and video and connects them to AI models through adapters. It names hybrid neuro-silicon clusters for cloud use as a 2027 target. The same report notes there are no benchmarks or peer-reviewed evidence for the claimed benefits, and an analyst quoted there says the company must prove the approach delivers and scales.",
+        "What is proven versus claimed: DARPA's interest and the award are documented. That living neurons can compute with far less energy than chips in practical systems is not shown by anything I read. I also could not confirm how many other teams DARPA has funded, since the sources name only TBC, and the solicitation page lists no awards.",
+        "Why it matters for an engineering reader: this moves biocomputing from lab demos and start-up pitches toward defence funding with a concrete application, an organism-like sensor-to-drone loop. The ethical questions about how the tissue is sourced and what it might experience are acknowledged in the solicitation, but not answered in the sources available."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "biocomputing",
+        "organoid",
+        "neurons",
+        "darpa",
+        "brain",
+        "biological-data-center",
+        "drones"
+      ],
+      "date": "2026-12-14",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "PR Newswire via Webull",
+          "url": "https://www.webull.com/news/16093299415925760"
+        },
+        {
+          "name": "DARPA",
+          "url": "https://www.darpa.mil/research/programs/o-circuit"
+        },
+        {
+          "name": "HigherGov (DARPA-PS-26-28 listing)",
+          "url": "https://www.highergov.com/contract-opportunity/organoid-cytomorphic-intelligence-resulting-from-c-darpa-ps-26-28-o-6fe9c/"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/02/12/ai-startup-biological-computing-co-raises-25m-swap-silicon-living-lab-grown-neurons/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-interpol-and-un-warn-police-brain-reading-tools",
+      "headline": "INTERPOL and UN warn police brain-reading tools are unproven and need binding laws",
+      "summary": "A joint INTERPOL and UN drugs-and-crime office report says EEG 'guilty knowledge' headsets and proposed neural lie detectors have not been shown to work reliably, and that law lags behind. Police in India and the UAE reportedly already use headsets.",
+      "impacts": [
+        "Brain-based evidence could reach courts before anyone has shown it is reliable.",
+        "Mental privacy and the right against self-incrimination are not covered by most criminal procedure laws.",
+        "Consumer EEG gear is getting cheaper, so the same ideas could spread beyond police use.",
+        "The report is a recommendation; it does not bind any police force."
+      ],
+      "details": [
+        "In November 2026 INTERPOL and the United Nations Office on Drugs and Crime jointly published a report on neurotechnology in criminal justice. It was summarised on 17-18 November by two Sydney Law School academics, Allan McCay and David Hamer, writing for The Conversation, and by a Kenyan news site. The headline finding is a gap: what these tools claim to do versus what has been shown to work.",
+        "Two kinds of tool are discussed. The first is the EEG headset used for 'guilty knowledge' testing: a suspect is shown crime-scene material while sensors look for a brain response that signals recognition. The second is the 'neural lie detector', which claims to spot brain activity linked to deception. According to the authors, neither has been scientifically proven effective, and they report no police use of neural lie detection.",
+        "Some use of the first kind is reported. The articles say police in the United Arab Emirates and India have used EEG headsets when questioning suspects. In India, a woman named Aditi Sharma was convicted of murder partly on the basis of a Brain Electrical Oscillations Signature test. In 2010 India's Supreme Court ruled that evidence obtained by involuntary use of such methods is inadmissible, although the authors say police reportedly still use them.",
+        "The report's main recommendation is that governments adopt clear, binding legal frameworks for any police use of neurotechnology, backed by what it calls 'robust, transparent and independently verifiable scientific standards'. It flags compulsory or coercive neural lie detection, memory retrieval, guilty-knowledge testing and neural tools for interrogation or behavioural compliance as practices that may breach fundamental rights, including privacy, protection against self-incrimination and freedom of thought.",
+        "Australia is the example the Sydney authors know best. They say there are no reported cases of police using the technology there, and whether neural evidence would be admitted is untested. A New South Wales law bans lie detectors regardless of consent, which would probably cover neural lie detection but not image-recognition testing. The Australian Human Rights Commission has recommended a moratorium pending review.",
+        "What is not established: nothing here shows that brain-reading interrogations are widespread, and the report's recommendations do not automatically bind local police or rewrite rules of evidence. The concern is anticipatory, namely that consumer and investigative neurotechnology is moving faster than the law. Both outlets I read summarise the report; I could not open the report itself, so details here come from those summaries."
+      ],
+      "category": "Neurotech",
+      "tags": [
+        "brain",
+        "neurotech",
+        "neural-data",
+        "police",
+        "privacy",
+        "eeg",
+        "interpol",
+        "lie-detector"
+      ],
+      "date": "2026-11-17",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "University of Sydney / The Conversation",
+          "url": "https://www.sydney.edu.au/news-opinion/news/2026/11/18/can-the-police-monitor-a-suspect-s-brain-during-interrogation-.html"
+        },
+        {
+          "name": "Streamline Feed",
+          "url": "https://streamlinefeed.co.ke/news/un-and-interpol-warn-police-against-brain-reading-interrogations"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-pentagons-new-cyber-strategy-would-hire-private-firms",
+      "headline": "Pentagon's new cyber strategy would hire private firms to carry out offensive operations",
+      "summary": "The Defense Department released a 15-page unclassified cyber strategy on December 24. Its central idea, 'cyber effects as a service,' would task a pre-qualified commercial consortium with offensive missions under department oversight. Who qualifies and who oversees it is not stated.",
+      "impacts": [
+        "Offensive hacking by contractors blurs the line between military action and private business.",
+        "Legal limits on who may conduct cyber operations for the US are not settled by public accounts.",
+        "The strategy names China less than the 2023 version and omits Russia, Iran and North Korea.",
+        "Faster, outsourced operations could raise the risk of mistakes or escalation, though no incident is reported."
+      ],
+      "details": [
+        "On Thursday, December 24, the Pentagon released an unclassified summary of its new cyber strategy, which replaces the 2023 version. The Record and Nextgov both report that the idea getting attention is 'cyber effects as a service.' Under it, the department would use Other Transaction Authorities, a flexible contracting route, to task 'pre-qualified' companies with cyber missions. Assistant Secretary Katie Sutton said: 'We define the target, and then industry brings its tradecraft, infrastructure and talent to execute under strict department oversight.'",
+        "Sutton gave Nextgov an example of rapid tasking to a vetted consortium: neutralizing malware that threatens a logistics network. She said the program is not 'hackbacks' or letters of marque, and that all actions fall under department authority and oversight. The Record frames it as a move from a 'defensive-centric posture' to a 'proactive, risk-tolerant approach,' and notes that a White House memo in August already allowed vetted tech companies to run state-approved attacks on cybercriminals under Homeland Security and Justice supervision.",
+        "The rest of the strategy is more conventional. Per Nextgov, it prioritizes 'CYBERCOM 2.0,' a plan to recruit, train and keep cyber personnel, integrates cyber with other military functions, stresses homeland defense and the Western Hemisphere, and calls for a denial defense against China along the First Island Chain. It proposes a Cyber Innovation Warfare Center. It takes no position on a separate cyber force, which a National Academies study advised against. Sutton cited Salt Typhoon and Volt Typhoon, and said the time from initial compromise to lateral movement is now 'measured in minutes and seconds' because of AI.",
+        "There are open questions, and the coverage points to several. Neither Sutton nor the strategy says which agency will oversee the program or which firms qualify, according to The Record. Nextgov reports the unclassified summary does not name Russia, Iran, North Korea or violent extremist groups, and mentions China less than in 2023; Sutton's office did not explain this. A former defense official called the omissions 'chilling' and hoped the classified version is fuller. Mark Montgomery of the Foundation for Defense of Democracies called industry partnership a possible big win if it works, and argued for a separate cyber force. Nextgov does not analyze the legal questions.",
+        "What is proven is limited to the document and the officials' statements: this is a stated plan, not a program with contracts or results. Whether companies will do offensive work for the government, how mistakes would be handled, and how this fits with existing law and international norms are all unanswered. Watch for the classified version, the first awards, and any congressional questions."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "pentagon",
+        "cyber",
+        "offensive-hacking",
+        "contractors",
+        "cybercom",
+        "china",
+        "strategy"
+      ],
+      "date": "2026-12-24",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking"
+        },
+        {
+          "name": "Nextgov",
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/pentagon-firms-cyber-operations-strategy/417985/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-follow-up-fisa-opinion-says-fbi-skipped-logging",
+      "headline": "Follow-up: FISA opinion says FBI skipped logging searches of Americans' data",
+      "summary": "The declassified March 2026 FISA Court opinion says the FBI used a 'filter' function on NSA data that skipped required justifications and logs, so Justice Department lawyers could not audit those searches. The number of violations is redacted.",
+      "impacts": [
+        "Searches of Americans' communications under Section 702 may have gone unaudited for a period, and the public cannot tell how many.",
+        "Congress renewed 702 only to June 2027, so the opinion will shape the next fight over warrants.",
+        "Release came more than three months past a legal deadline, which feeds doubts about oversight.",
+        "The FBI says new justification and logging rules now apply, but outsiders cannot yet check that."
+      ],
+      "details": [
+        "Section 702 of the Foreign Intelligence Surveillance Act lets the NSA collect communications of foreign targets without a warrant. The FBI and other agencies can then search that data using Americans' identifiers, which is the part that raises privacy concerns. We covered the Senate vote to extend 702 to June; the new reporting is what the long-withheld court opinion actually says.",
+        "According to The Intercept, which reported on the opinion on December 24, the Foreign Intelligence Surveillance Court found in March 2026 that the FBI repeatedly violated 702 privacy rules 'an untold number of times.' FBI agents used a function to 'filter' earlier searches of NSA data for information about Americans. The bureau did not require agents to justify or log those searches, so Justice Department attorneys could not audit them for legal compliance. The court said such searches should have triggered legal restrictions, and the Justice Department acknowledged this. The FBI turned the function off only after weeks of pressure from the court, following an email warning agents about it.",
+        "The timing is part of the story. The 2024 reform law required the opinion to be released by September 13, 2026. It was declassified in December, more than three months late, and only after Congress passed a law forcing its release. CyberScoop reported that the short-term extension, which runs through June 2027, requires the March opinion to be made public within 45 days and bars the court's certifications from keeping surveillance going past the law's expiration. The number of FBI violations is redacted in the public version, so the scale is unknown.",
+        "Reactions split along familiar lines. Jake Laperruque of the Center for Democracy and Technology called the delay a cover-up. Jeramie Scott of EPIC, which sued in November to force release, said the abuse continues. Senator Ron Wyden said the administration released the abuses only after Congress extended the authority. Glenn Gerstell, a former NSA general counsel, told CyberScoop the opinion should have been declassified anyway and called the extension better than the alternative. The Office of the Director of National Intelligence told The Intercept that new safeguards were adopted after the March opinion, including written justifications and audit logs for all such searches.",
+        "What is proven and what is not: the court's finding about the filter function and missing logs is stated in the declassified opinion as described by The Intercept. How many Americans were affected, and whether any of the data was misused, is not public. The ODNI's claim that the problem is fixed is a statement, not something outside reviewers have verified. The extension expires in June 2027, and the White House has said it wants to work on reforms, including limits on accessing the contents of Americans' communications without a judge. Watch for whether Congress adds a warrant requirement and whether the full opinion gets less redaction."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "fisa",
+        "surveillance",
+        "fbi",
+        "nsa",
+        "privacy",
+        "section-702",
+        "warrant"
+      ],
+      "date": "2026-12-24",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Intercept",
+          "url": "https://theintercept.com/2026/12/24/fisa-fbi-surveillance-violations-trump-secret/"
+        },
+        {
+          "name": "CyberScoop",
+          "url": "https://cyberscoop.com/fisa-section-702-temporary-six-month-reauthorization-june-2027/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-redwood-study-auditors-mostly-failed-to-catch-deliberately",
+      "headline": "Redwood study: auditors mostly failed to catch deliberately sabotaged AI safety research",
+      "summary": "In a test where a human expert secretly sabotaged AI-safety experiments, 25 human auditors barely beat chance at spotting it. The best AI auditors did somewhat better but still missed most mechanisms. No AI misbehaved; the saboteur was human.",
+      "impacts": [
+        "If AI systems ever do AI-safety research, quietly flawed results could pass review.",
+        "Human checking alone looks weak for long research logs; AI auditors help but missed most cases.",
+        "The test used one human saboteur and small projects, so it shows a risk, not a real incident.",
+        "Better auditing, or training that penalizes sabotage, may be needed before such delegation."
+      ],
+      "details": [
+        "On 16 November 2026 a team led by researchers linked to Redwood Research posted a paper to arXiv titled 'Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research' (revised 18 November). A companion post appeared on LessWrong on 20 November. The question is practical: if companies increasingly let AI systems do AI research, could a system sabotage safety work, and would anyone notice?",
+        "To test this without a misaligned AI, the authors used a human expert as a stand-in saboteur. The expert ran AI-safety experiments from scratch, producing 22 full research logs: 10 benign and 12 sabotaged. The sabotaged ones contained 33 separate sabotage mechanisms, 17 of them major. Auditors then tried to say which logs were sabotaged and how.",
+        "Humans did poorly. Twenty-five people completed 104 audits, with 90 minutes per log, access to frontier models and the ability to run experiments. Their discrimination score (AUROC) was 0.59, which the paper describes as not significantly better than chance. They fully identified 17% of the mechanisms they encountered and missed 74% entirely. Sixteen of the 33 mechanisms were never identified, even partially.",
+        "AI auditors did somewhat better. Nine models audited the same logs, without being able to run experiments. The best, listed as Claude Fable 5.1, reached an AUROC of 0.73 and GPT-6 Astra 0.74; the LessWrong post says these gaps over humans were not statistically significant. With half credit for partial identification, humans scored 21.9% against 37.1% and 32.6% for those two models. Even pooling every human and AI report, 13 of the 33 mechanisms were never fully identified.",
+        "Sabotage was harder to catch when the saboteur chose its targets: detection dropped to 0% for the two attacks the saboteur rated hardest to detect, so a saboteur could trade how often it attacks for stealth.",
+        "The limits are large, and the authors list them. All logs came from one researcher, confidence intervals are wide, the projects were small (the largest took about two weeks), and the saboteur knew the benign results in advance. Nothing here shows an AI actually sabotaging anything. The authors also see reasons for some optimism, such as AI auditors being cheap to run many times, and suggest that catching roughly 30% of mechanisms might help train sabotage away."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai",
+        "sabotage",
+        "ai-safety",
+        "audit",
+        "alignment",
+        "redwood",
+        "research",
+        "agents"
+      ],
+      "date": "2026-11-16",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2611.21832"
+        },
+        {
+          "name": "LessWrong (authors' companion post)",
+          "url": "https://lesswrong.com/posts/hJELtMx786Gyei63e/auditors-struggle-to-catch-sabotage-in-end-to-end"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-follow-up-new-hampshire-reviews-apple-watch-listening",
+      "headline": "Follow-up: New Hampshire reviews Apple Watch listening features over consent laws",
+      "summary": "404 Media reports New Hampshire's Data Privacy Unit is reviewing Apple Watch's Live Rewind and Siri Recap and has contacted Apple. Lawyers say all-party consent laws may apply. Apple says neither feature creates an audio file.",
+      "impacts": [
+        "Wearing one of these watches could put you at legal risk in all-party-consent states, according to lawyers quoted.",
+        "People near the wearer cannot opt out, and Siri Recap gives them no signal, per two reports.",
+        "A regulator's review could delay or reshape features before wide release; no action has been announced.",
+        "Always-on wearable AI sets a precedent for other makers of watches, glasses and earbuds."
+      ],
+      "details": [
+        "Follow-up to our 3 December item on 404 Media's test of Siri Recap. The new development, reported by 404 Media's Joseph Cox on 7 December 2026, is regulatory. New Hampshire's Department of Justice Data Privacy Unit told the outlet it is 'actively reviewing this matter' and has been in contact with Apple, and it said it will continue to evaluate it. Reports on 8 December add that Illinois' attorney general's office urged affected consumers to file complaints.",
+        "The two features are on the Apple Watch Series 12 and Ultra 4. Live Rewind transcribes roughly the last 15 seconds of nearby speech when the wearer double-presses the Digital Crown. Siri Recap produces AI summaries of conversations through the day, and can be limited to set hours or places. In 404 Media's tests the watch captured a cafe conversation the reporter was not part of and parts of a phone call in another room. MacRumors says its own testing found Siri Recap could not tell TV dialogue from real conversation and picked up all ambient speech nearby.",
+        "Apple's position, as reported, is that nothing is recorded in the usual sense. A TNW report from September describes Live Rewind as keeping a rolling audio buffer in the watch's Secure Exclave, sending the last 15 seconds to the iPhone for transcription on a button press, and discarding the raw audio. Siri Recap is described as using an on-chip model to detect speech, with recaps deleted after seven days unless saved. Apple's marketing chief said Apple never holds the audio. MacRumors says Apple states Siri Recap does not transcribe whole conversations, with the AI deciding what is worth noting.",
+        "The legal question is consent. Lawyers in California, Massachusetts, Pennsylvania and Washington told Bloomberg in September that the features may test state eavesdropping laws, which in many states require everyone's consent to record a private conversation. None was convinced Apple's design would protect a wearer. A Pennsylvania lawyer called the technology 'very close to being legal' while saying the opposite argument is plausible, and a Boston lawyer expected a case of first impression. The Electronic Frontier Foundation's litigation director said bystanders have no practical way to consent.",
+        "Design differences matter. Per TNW, Live Rewind plays a chime and shows an animation so bystanders can tell, while Siri Recap has no equivalent signal; MacRumors also says nothing tells people nearby that it is listening. Sources disagree slightly on status: both features are opt-in and in beta per 9to5Mac, and MacRumors expects them with watchOS 27.3. One search result suggested Apple had sidelined them after the report, but I could not confirm that.",
+        "What is proven: a state regulator is looking, and reporters' tests picked up speech the wearer was not party to. What is not: any finding of illegality, any enforcement action, or how courts would treat a buffer that is deleted. The 404 Media article is partly paywalled, so some details come from the other outlets."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "apple",
+        "apple-watch",
+        "siri",
+        "privacy",
+        "recording",
+        "surveillance",
+        "wearables",
+        "consent"
+      ],
+      "date": "2026-12-07",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "404 Media",
+          "url": "https://www.404media.co/state-attorneys-general-are-looking-into-apple-watchs-always-listening-ai-features/"
+        },
+        {
+          "name": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/07/new-hampshire-reviews-apple-watch-ai-features-over-recording-consent-concerns/"
+        },
+        {
+          "name": "MacRumors",
+          "url": "https://macrumors.com/2026/12/08/apple-watch-siri-recap-live-rewind-privacy-review"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/apple-watch-siri-recap-live-rewind-eavesdropping-laws"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-ransomware-hit-brazils-port-of-santos-for-weeks",
+      "headline": "Ransomware hit Brazil's Port of Santos for weeks; the port says cargo kept moving",
+      "summary": "A power failure at the Santos Port Authority on Nov. 6 was followed by a ransomware intrusion that erased data. Federal police are investigating. The authority says operations never stopped; industry users describe delays and manual workarounds.",
+      "impacts": [
+        "Ports run on IT for gate access, billing and truck booking, so an office-side attack can slow cargo without stopping a single ship.",
+        "Santos handles about 42% of Brazil's container throughput, so delays there reach exporters and importers across the country.",
+        "Recovery claims differ: the authority says over 90% restored, while terminal operators dispute which systems that figure counts.",
+        "Ransomware on industrial firms is common in South America, so this is a pattern rather than a one-off."
+      ],
+      "details": [
+        "The Santos Port Authority (APS) runs Brazil's busiest port. According to MercoPress, on November 6, 2026 a power fluctuation was detected and systems at one of APS's data centers failed to restart. Service was restored, but two days later computers lost access to data storage, which disconnected the central system. Maritime Executive and DredgeWire both report that when the servers were restarted, APS found an intrusion that had erased data and damaged administrative software.",
+        "The scope, as APS described it, was large. MercoPress reports that configuration files in shared storage were compromised, affecting about 170 virtual servers and 42 critical applications. Maritime Executive lists the affected systems as the electronic security access control system, the billing platform, the truck appointment scheduling platform and the digital document management system. Independently operated terminals and physical port operations were reported as unaffected. Many basic transactions, including gate security, were done on paper, and the port posted two guards at every entrance and checked every person and vehicle.",
+        "What is proven and what is disputed matters here. APS says port operations were not suspended, and at a Nov. 17 meeting with about 60 terminal and industry representatives it said cargo handling capacity was never affected, per DredgeWire. APS also says more than 90% of affected systems have been restored, with only internal and administrative systems such as corporate Wi-Fi and shared file servers still down. MercoPress reports that companies in the sector dispute this, saying cargo registration was handled manually, causing delays, queues and higher costs, and that automated billing and some registration processes were left out of APS's percentage.",
+        "Money and motive are less clear. MercoPress cites Folha de Sao Paulo, quoting company sources, putting losses above 100 million reais, a figure those sources called optimistic. APS says it recorded no financial losses. Brazil's Federal Police are investigating, and APS also brought in the Brazilian Intelligence Agency, the government CTIR cyber response team and the presidency's security office. APS denies that hackers demanded a ransom or that any payment was made. Public reporting so far does not name an attacker, and Maritime Executive's piece does not report a ransom amount.",
+        "The wider context is a steady rise in ransomware against industrial firms. Maritime Executive cites Dragos as counting at least 82 claimed ransomware attacks on industrial companies in South America in the third quarter alone, and that counts only known victims. The port is rebuilding, including moving servers to the cloud; work on the new architecture began November 26, according to MercoPress. Rafael Pedrosa of Santa Cecilia University told MercoPress that you do not need to stop a single vessel to undermine a port's efficiency.",
+        "What to watch: whether the Federal Police name a group, whether independent figures on the delays appear, and whether APS publishes a post-incident review. Until then, the headline facts are an erasure of data and weeks of degraded administrative systems, with cargo handling described by the authority as intact and by users as slowed."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "ransomware",
+        "critical infrastructure",
+        "port",
+        "brazil",
+        "cyberattack",
+        "maritime",
+        "supply chain"
+      ],
+      "date": "2026-12-16",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "MercoPress",
+          "url": "https://en.mercopress.com/2026/12/16/cyberattack-leaves-brazil-s-main-port-limping-during-several-days-in-november"
+        },
+        {
+          "name": "The Maritime Executive",
+          "url": "https://maritime-executive.com/article/cyber-incident-disrupts-it-systems-at-port-of-santos-for-weeks"
+        },
+        {
+          "name": "DredgeWire",
+          "url": "https://dredgewire.com/santos-port-authority-details-cyber-incident-to-terminals/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-follow-up-nyt-says-two-colossal-dire-wolves",
+      "headline": "Follow-up: NYT says two Colossal 'dire wolves' carry five edits, none from dire wolf DNA",
+      "summary": "A Dec. 18 New York Times investigation, per TechCrunch and Gizmodo, says two of Colossal's three first wolves carry five dog-based edits, not 20. Colossal denies the count and says the patents are demonstrations. Its edits remain unpublished.",
+      "impacts": [
+        "Claims of 'de-extinction' reach the public through press releases; here the main evidence, the animals' genotypes, is not published.",
+        "If the count is right, a celebrated biotech milestone was far smaller than advertised, which could erode trust in other gene-editing claims.",
+        "Cloned, edited animals showed sex reversal and skin lesions, a reminder that gene editing in mammals still produces unexpected outcomes.",
+        "The dispute turns on patents and a lawsuit, so it may be settled in court or by regulators rather than by peer review."
+      ],
+      "details": [
+        "In April 2025 Colossal Biosciences announced it had brought back the dire wolf by editing gray wolf cells at 20 sites and cloning the animals. Earlier coverage here noted that outside experts called the pups edited gray wolves. The new development is a New York Times investigation published December 18, 2026, which TechCrunch and Gizmodo summarize. This story relies on those summaries, not the Times article itself.",
+        "According to TechCrunch's summary, patent filings reviewed by the Times show two of the three original wolves, Romulus and Remus, carry only five edits, all from dog genetics and none from ancient dire wolf DNA. The third animal, Khaleesi, received dire-wolf-inspired edits. Gizmodo reports that she and a sister were engineered as male clones but underwent sex reversal in the womb and developed as females, and that both had skin sores. The sister died after 10 days. Gizmodo reports that Colossal says the death was not caused by a harmful mutation and that it was logged with its animal care committee in February 2025 and publicly reported in April 2025.",
+        "Colossal disputes the main claim. Gizmodo reports the company says none of its dire wolves has five edits, that each carries 9 to 28 edits across 20 sites (five coding and 15 regulatory), and that the patent applications were demonstrations rather than complete descriptions. It also says the sex reversal and lesions were disclosed to its animal care committee, board and investors, and it calls an omission from a USDA report a clerical error. The company will not publish per-animal genotypes, calling them proprietary. TechCrunch notes the company says it has not misled anyone.",
+        "There is also a legal fight. Both outlets report that James Kehler, a former executive who is a co-inventor on the patents, gave an on-record statement backing the Times findings and says the patents contain the full set of edits. Colossal sued him in November 2026 for alleged misuse of trade secrets, which he disputes. Gizmodo quotes co-founder George Church calling the Times reporting biased, and an anonymous former senior researcher, whose identity Gizmodo has not verified, saying the Times has it right.",
+        "What is established and what is not: the animals exist, and the company has announced two more pups, Baer and Ghost, in December. What cannot be checked from outside is the number and origin of the edits, because the genotypes are unpublished and the company's methods have not been peer reviewed, per Gizmodo. Until Colossal shares data or a regulator or court forces disclosure, the two accounts cannot be reconciled."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "colossal",
+        "de-extinction",
+        "dire wolf",
+        "gene editing",
+        "cloning",
+        "biotech",
+        "patents"
+      ],
+      "date": "2026-12-18",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/did-colossal-biosciences-misrepresent-its-dire-wolf-genetic-engineering-heres-what-we-know-2000855822"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-taiwan-finds-its-first-locally-caught-zika-case",
+      "headline": "Taiwan finds its first locally caught Zika case in 23 years, source unknown",
+      "summary": "A man in his 60s in Taichung with no travel history tested positive for Zika on Dec. 17. The source is unknown. By Dec. 22, 169 contacts and residents tested negative and 12 mosquitoes were negative, with 30 results pending.",
+      "impacts": [
+        "A local case implies a mosquito bit an infected person somewhere in Taiwan, even though the first trace of the source is still missing.",
+        "Zika in pregnancy can cause microcephaly, so even one local case triggers pregnancy-related travel and sex advice.",
+        "Asian tiger mosquitoes, the species caught in the area, also spread dengue, so local control work helps against more than Zika.",
+        "Warm-climate mosquito-borne viruses showing up in new places is a recurring pattern; this is one case, not an outbreak."
+      ],
+      "details": [
+        "Taiwan's Centers for Disease Control reported on December 17, 2026 that a man in his sixties in Taichung had tested positive for Zika virus. Focus Taiwan reports it is the first locally acquired case in Taiwan in 23 years. He had no overseas travel history, so it was classed as locally acquired. His symptoms began December 11, including body aches, fever, cough and sore throat. He was treated in hospital on December 12 and 13 and was still hospitalized on December 17. Laboratory testing at the CDC confirmed the infection.",
+        "Zika spreads mostly through mosquito bites, and also through sex and from mother to baby. In adults it usually causes mild illness, such as fever, rash and joint pain. Infection during pregnancy can cause microcephaly or fetal death. That is why Taiwan's CDC advises returning travelers to practice safe sex or abstain for months and not to donate blood for a month, according to Focus Taiwan.",
+        "The most important fact is what is not known: how he was infected. Both Focus Taiwan and the Taipei Times say the source is under investigation. Authorities sprayed insecticide, removed breeding sites around his home and places he visits, and put warning banners at trail entrances in Taiping District that remain until January 17, 2027. The Taipei Times reported on December 23 that expanded screening had tested 169 people with no further infections found, 30 results were pending and screening would be extended. Inspectors caught 12 Asian tiger mosquitoes in the investigation, all of which tested negative. Of 244 water-holding containers checked, 20 were breeding sites.",
+        "For scale, Taiwan has had 33 Zika cases since 2016, 32 of them imported, and three in 2026: two imported from Thailand and the Maldives and this one, according to the Taipei Times. The same article cites WHO as saying no large outbreak occurred this year, with the Americas the most affected region and more than 19,000 cases reported by eleven countries as of December 12.",
+        "What to watch: whether the pending tests turn up a second case, which would suggest local transmission is ongoing, and whether the investigation finds an infected traveler or mosquito. One case with no further spread would be a contained event, but an unexplained source means the virus may have been circulating undetected, and Zika infections are often mild or symptom-free."
+      ],
+      "category": "Health",
+      "tags": [
+        "zika",
+        "mosquito",
+        "taiwan",
+        "outbreak",
+        "public health",
+        "virus",
+        "disease vectors"
+      ],
+      "date": "2026-12-17",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Focus Taiwan (CNA)",
+          "url": "https://focustaiwan.tw/society/202612170018"
+        },
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/23/2003869973"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-gao-new-us-attack-submarines-average-three-years",
+      "headline": "GAO: new US attack submarines average three years late; missile-sub program also behind",
+      "summary": "A GAO report says delivery dates for the latest Virginia-class attack submarines slipped about three years on average. The first Columbia-class missile submarine is at least 18 months late, while the Ohio-class boats it replaces begin retiring in 2027.",
+      "impacts": [
+        "A late Columbia boat could leave a gap in sea-based nuclear deterrence, since Ohio-class retirements start in 2027.",
+        "Old Ohio-class boats are being kept in service longer, which adds maintenance strain and cost.",
+        "Slow shipyards limit how many Virginia-class boats the US can build or sell to Australia under AUKUS.",
+        "Taxpayers face rising bills: the Columbia program is $11.7 billion over budget."
+      ],
+      "details": [
+        "The US Government Accountability Office reported on Dec. 21 that the Navy's two biggest submarine programs keep slipping. Delivery dates for the first 10 Virginia-class attack submarines of the latest production block have slipped by an average of about three years, with delays as long as 47 months on the new Block V boats. GAO says estimated construction times for the most recent Virginia-class increment \"continued to worsen.\"",
+        "The Navy set a goal of two Virginia-class boats a year nine years ago and is building about half that. It has received 27 Virginia-class submarines since 2004. The missile submarines are late too: the first Columbia-class boat, USS District of Columbia, is due in 2029 and was at least 18 months behind its contracted date, based on program estimates as of July 2025. Total acquisition cost has risen by $11.7 billion, or 9 percent, as of July 2026. The Navy plans to spend more than $276 billion on the two classes, built by General Dynamics Electric Boat and HII's Newport News Shipbuilding.",
+        "The timing matters because the Ohio-class missile submarines begin retiring in 2027. The Navy says the lead Columbia boat must be ready for its first patrol in fiscal 2031 to avoid a gap in nuclear deterrence, and GAO warned late delivery \"could jeopardize\" that transition. The delays have already forced the Navy to keep Cold War-era Ohio-class boats in service longer.",
+        "GAO points to a hiring and training problem for trades such as welders, partly because of uncompetitive wages. It also cites suppliers who struggle to make large castings and forgings fast enough for two boats a year, and aging shipyards with limited space. The Pentagon has put more than $10 billion into the submarine industrial base since fiscal 2018, but GAO says it has not defined the full scope of investment needed or taken key oversight steps. GAO recommended a detailed plan showing how investments, including Australian-funded ones, could reach 2.33 boats per year by 2034. Under AUKUS, the US plans to sell up to five Virginia-class boats to Australia, subject to conditions.",
+        "What is and is not shown: this December report summarizes five earlier reviews, including a July study the Pentagon deemed sensitive, so it leaves out specific Virginia-class cost and schedule figures. This write-up relies on news coverage of the report, not the report itself. The coverage I read does not tie the delays to any particular move by China or Russia, and GAO does not say deterrence has failed. It says the risk is a possible gap. The Pentagon agreed with three of the five July recommendations and partly agreed with two, and the Navy says restoring submarine production \"is a top department priority.\" A submarine portfolio manager created in August 2025 is now tasked with the fixes, and GAO says it will monitor the effect. Worth watching: whether the 2029 Columbia date holds, and whether output moves toward two Virginia-class boats a year."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "submarines",
+        "navy",
+        "gao",
+        "aukus",
+        "nuclear deterrence",
+        "shipbuilding",
+        "defense"
+      ],
+      "date": "2026-12-21",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Defense News",
+          "url": "https://www.defensenews.com/industry/techwatch/2026/12/22/us-navys-virginia-class-submarines-are-3-years-behind-schedule/"
+        },
+        {
+          "name": "Stars and Stripes",
+          "url": "https://www.stripes.com/branches/navy/2026-12-22/navy-submarine-delays-mount-gao-23835335.html"
+        },
+        {
+          "name": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/23/virginia-class-submarines-late-gao/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-preprint-orbital-collision-rates-scale-with-object-count",
+      "headline": "Preprint: orbital collision rates scale with object count squared; cascade question open",
+      "summary": "A Nov. 25 arXiv preprint fits a formula in which collisions among non-maneuverable objects grow with the square of their number. It matches known collisions, but the authors call the results inconclusive on whether a runaway Kessler cascade is near.",
+      "impacts": [
+        "If the squared scaling holds, doubling dead satellites and debris would roughly quadruple collisions among them.",
+        "Dead satellites cannot dodge, so each failed disposal in a crowded orbit adds risk for working satellites.",
+        "Satellite services such as GPS, weather and communications depend on orbits that cleanup rules do not yet protect.",
+        "The paper does not show a cascade is imminent; it shows how hard the question is to settle."
+      ],
+      "details": [
+        "A preprint posted to arXiv on Nov. 25, 2026 by Ricardo García-Pelayo and colleagues asks a simple question: how often do objects that cannot maneuver, such as dead satellites and debris, hit each other? The authors estimate collision frequency for May 2016, May 2021 and May 2026 from the orbital parameters and sizes of tracked objects. They report that the computed frequencies are consistent with the frequency of collisions that are actually known.",
+        "From that they propose a semi-empirical formula: collision frequency is a linear function of the square of the number of non-maneuverable objects, multiplied by a term built from the average object size and the variation in size. The arXiv abstract gives no coefficients or collision rates, and this summary is based only on that abstract, not the full 30-page paper. If the squared scaling holds, doubling the number of such objects would roughly quadruple collisions among them. That is my reading of the formula as described, not a figure from the authors.",
+        "The key caveat is the authors' own. They say their results are inconclusive about whether orbit is approaching a Kessler cascade, the self-feeding chain of collisions that creates fragments that cause more collisions. They write that more conclusive results will need better, future or simulated inputs. The page does not indicate the paper has been peer reviewed, and the formula's general validity is not established by the abstract alone.",
+        "Other recent reporting gives a sense of the scale. A New Space Economy review dated Dec. 20, citing ESA, says there are about 1.5 million debris objects between 1 and 10 cm and about 230 million between 1 mm and 1 cm. A fragment around 1 cm can disable a spacecraft at orbital speed. The same article, attributing the data to ISRO, says 4,651 objects were added to orbit in 2025 while 1,911 cataloged objects reentered, roughly four returns for every ten additions.",
+        "The Secure World Foundation's year-end review, published Dec. 17, counted nearly 17,700 operational satellites and flagged proposed orbital data centers that could add hundreds of thousands more. It gave a hypothetical example: even a 99% disposal success rate across one million satellites would leave 10,000 failed disposals. That is a scenario, not a measured failure rate, and authorized or proposed constellations are not satellites in orbit. Taken together, these sources show growing traffic and an unsettled model of the risk, not a confirmed tipping point. Watch for peer review of this paper and for tests of its formula against future collisions."
+      ],
+      "category": "Space",
+      "tags": [
+        "space debris",
+        "kessler syndrome",
+        "satellites",
+        "collision",
+        "orbit",
+        "esa",
+        "preprint"
+      ],
+      "date": "2026-11-25",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2611.35037"
+        },
+        {
+          "name": "New Space Economy: Can space sustainability keep pace with the satellite boom?",
+          "url": "https://newspaceeconomy.ca/2026/12/20/can-space-sustainability-keep-pace-with-the-satellite-boom/"
+        },
+        {
+          "name": "New Space Economy: Secure World Foundation 2026 review",
+          "url": "https://newspaceeconomy.ca/2026/12/21/secure-world-foundation-2026-space-sustainability-review-orbital-data-centers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-follow-up-binance-moves-15b-in-bitcoin-and",
+      "headline": "Follow-up: Binance moves $15B in bitcoin and 17-year-old coins stir after quantum scare",
+      "summary": "After the NSA urged faster post-quantum migration, on-chain trackers saw Binance move about $15 billion of bitcoin and long-dormant coins move. Motives are unconfirmed, and no quantum computer can break bitcoin today.",
+      "impacts": [
+        "A security advisory alone helped push bitcoin to a two-year low, showing how markets price a threat that does not yet exist.",
+        "Holders of old-format wallets with exposed public keys are the ones most discussed as at risk if quantum machines arrive.",
+        "Bitcoin's slow, consensus-based upgrades make a fix harder to coordinate than at exchanges and wallet providers.",
+        "Exchanges and custodians can upgrade their own systems now without waiting for the bitcoin protocol to change."
+      ],
+      "details": [
+        "This follows our earlier coverage of the NSA's call for faster post-quantum cryptography and the bitcoin sell-off that came with it. The new reporting is about what coins did next. CNBC reported on Dec. 7, citing Galaxy Research, that Binance moved about 340,525 BTC, roughly $15 billion, into eight fresh SegWit addresses on Sunday. Binance said customer funds were unaffected and pledged at least $10 million toward post-quantum security.",
+        "Kairos Research counted 43,079 BTC, about $2 billion, that had been dormant for at least seven years and moved after Dec. 3. Only 9.7% reached wallets labeled as exchanges. Galaxy traced 15,400 BTC, about $714 million, to one early miner who had mined 308 block rewards in December 2009 and January 2010. Those coins moved for the first time in nearly 17 years. Galaxy ruled out Satoshi Nakamoto as that miner. It also said \"quantum-exposed\" bitcoin fell 3.7% in a week to under 7 million BTC.",
+        "The price backdrop: bitcoin fell below $50,000 for the first time in two years on Dec. 4, after crypto dropped on Dec. 3 following the NSA's warning, and hit its lowest level since January 2024 on Saturday before briefly topping $48,000 on Monday. Standard Chartered's Geoffrey Kendrick cut his year-end target to $60,000 from $100,000. Japan's Metaplanet changed its policy to allow selling up to 15% of its holdings, and Coinbase's CEO declared an internal \"Code Red\" on post-quantum work while writing that there is no immediate threat.",
+        "What is established: the transfers are visible on-chain and were tracked by two research firms. What is not: CNBC says the data does not show whether dormant holders moved coins out of quantum fear, because of the price drop, to sell, or to reorganize custody. The split of exposed coins, about 6.5 million BTC in older address formats with about 4.5 million at large custodians and about 2 million in self-custody, comes from Presidio Bitcoin estimates that CNBC did not independently verify.",
+        "On the threat itself, analysts agree it is not imminent. Yahoo Finance noted that quantum computers have not broken bitcoin wallets or other encryption. TD Cowen's Lance Vitanza said there is no public evidence bitcoin's cryptography has been compromised, and that the gap to a machine that could attack it remains substantial. Michael Saylor and Michael Terpin call the fear overblown. Google and DBS Bank research says newer wallet formats give only partial protection. The hard part is coordination: bitcoin's last major upgrade, in 2021, took three years. Nine developers, acting as individuals, aim to draft post-quantum signature proposals by the end of January 2027. Solana targets March 31, 2027 for its own upgrade."
+      ],
+      "category": "Economy",
+      "tags": [
+        "bitcoin",
+        "quantum",
+        "post-quantum",
+        "nsa",
+        "cryptography",
+        "crypto",
+        "encryption"
+      ],
+      "date": "2026-12-07",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "CNBC: Binance moves $15 billion in bitcoin",
+          "url": "https://www.cnbc.com/2026/12/08/binance-bitcoin-quantum-fears.html"
+        },
+        {
+          "name": "CNBC: Bitcoin faces a race against time",
+          "url": "https://www.cnbc.com/2026/12/04/bitcoin-faces-a-race-against-time-to-prepare-for-quantum-threat.html"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/article/why-fears-over-quantum-computing-are-tanking-crypto-token-prices-174059536.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-stanford-tiny-niobium-phosphide-wires-get-less-resistive",
+      "headline": "Stanford: tiny niobium phosphide wires get less resistive as they narrow, unlike copper",
+      "summary": "A Nature paper reports niobium phosphide nanoribbons about 5-6 nm wide whose resistivity falls as they thin, the reverse of copper. An outside expert says the result may owe more to a niobium seed layer than to exotic physics.",
+      "impacts": [
+        "Chip wiring resistance is a bottleneck; a metal that improves when thin could help future processors waste less power.",
+        "This is lab-scale single ribbons, not working chip wiring, so no near-term effect on phones or laptops.",
+        "If the seed layer turns out to matter, the result still points to a practical recipe, but not the exotic physics claimed.",
+        "Better interconnects would matter most for AI chips, where moving data costs much of the energy."
+      ],
+      "details": [
+        "As transistors shrink, the copper wires linking them become a problem. Copper's resistivity rises at tiny sizes because electrons scatter off surfaces and grain boundaries. AZoQuantum notes a modern chip can hold up to 100 km of copper wiring, with the thinnest wires over 1,000 times narrower than a human hair. A Stanford-led team, with senior author Eric Pop, reports in Nature (DOI 10.1038/s41586-026-11288-8) a material that goes the other way.",
+        "The material is niobium phosphide (NbP), a topological semimetal. Per Physics World, the team deposited a 3.4 nm niobium seed layer on sapphire, grew NbP on it, then patterned and etched the film into ribbons using a top-down process they describe as industry compatible. Ribbons 10 nm thick behaved conventionally, with resistivity rising as they narrowed. Ribbons 5 nm and 1.5 nm thick showed resistivity falling as they got narrower. Interesting Engineering reports ribbons 5-6 nm wide and about 1.5 nm thick, a cross-section near 9 nm squared, with resistivity of 18 plus or minus 4.1 microohm-cm at room temperature. The ribbons also became superconducting below 6 K.",
+        "The proposed explanation is that at a few nanometers, surface and edge states carry more of the current, and spin-momentum locking reduces electron backscattering. Pop was frank about the limits: \"We didn't come up with a better copper right away.\" The work covers isolated ribbons, not full multilayer interconnects, and long-term endurance, fabrication compatibility and behavior across temperatures are still being tested. Contributors included SLAC, Penn State, the Weizmann Institute and TSMC.",
+        "The sharpest caveat comes from Judy Cha, a Cornell researcher not involved in the study. She called the fabrication a very important technical breakthrough but doubts the interpretation. The supplementary data show NbP grown directly on sapphire has much higher resistance and does not improve as ribbons shrink, which suggests the niobium seed layer plays a key role. She also questions how a highly nanocrystalline material can still behave as a topological semimetal. One of the authors, Friðriksdóttir, said whether the ordering helps conduction is \"an open question.\"",
+        "So the proven part is a measurement: very thin NbP ribbons made this way show falling resistivity with width. The claimed part is the mechanism and its practical value. The team is testing other semimetals, other metal substrates such as tantalum, and whether the substrate can be removed. Pop notes that industry already uses niobium- and tantalum-based liners with copper, so a needed substrate may not be a deal-breaker. Watch for independent replication and tests in real interconnect stacks."
+      ],
+      "category": "Tech",
+      "tags": [
+        "chips",
+        "copper",
+        "interconnects",
+        "semiconductors",
+        "stanford",
+        "nature",
+        "materials"
+      ],
+      "date": "2026-11-25",
+      "unease": 1,
+      "sources": [
+        {
+          "name": "Physics World",
+          "url": "https://physicsworld.com/a/semimetal-nanoribbons-become-better-electrical-conductors-as-they-get-thinner/"
+        },
+        {
+          "name": "Interesting Engineering",
+          "url": "https://interestingengineering.com/innovation/stanford-niobium-phosphide-copper-chip-wires"
+        },
+        {
+          "name": "AZoQuantum",
+          "url": "https://www.azoquantum.com/News.aspx?newsID=11332"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-pnas-nexus-telling-people-an-ai-is-a",
+      "headline": "PNAS Nexus: telling people an AI is a 'human expert' makes its fact-checking work better",
+      "summary": "In a preregistered study of 1,730 Americans, the same GPT-4o chat shifted 33% to the more accurate belief when labeled a human expert, 29% as ChatGPT and 25% as a peer. Effects were measured only right afterward.",
+      "impacts": [
+        "A trust label, not the content, changed how well identical AI arguments worked, so labels are a lever for persuasion.",
+        "The same effect could be used to make AI-written claims look like they come from a person or expert.",
+        "Only evidence-backed claims were tested, so the study cannot say how well this works for falsehoods.",
+        "Whether any belief change lasts is unknown; certainty was measured just after the chat."
+      ],
+      "details": [
+        "A paper published on 22 December 2026 in PNAS Nexus, titled 'Artificial influence: Comparing the effects of AI and human source cues in reducing certainty in false beliefs', asks a narrow question: does it matter who people think they are talking to when an AI tries to correct them? The authors include Natasha Goel and Eric Merkley, from Cornell, the University of Toronto and other universities. The data were collected on 6 to 16 September 2024, and the paper was accepted on 22 October 2026.",
+        "Participants first named claims they believed that contradicted, or were not supported by, the best available evidence. Examples reported by Techlicious included claims of widespread 2020 voter fraud and beliefs about the dangers of nuclear power. Each person then had a text conversation of up to five rounds with GPT-4o, which was told to persuade them toward the better-supported view, with replies capped at six sentences.",
+        "The twist was the label. People were randomly told they were chatting with ChatGPT, with a human expert on the topic, or with another survey respondent who disagreed with them. All three groups talked to the same AI. Of 2,166 people recruited, 1,730 passed attention checks and held at least one false or unsupported belief, and those make up the analysis.",
+        "The results are modest but consistent. About 29% of participants overall switched to the more accurate belief: 33% in the expert condition, 29% for ChatGPT and 25% for the peer label. On a 0-10 certainty scale, certainty fell by 1.1 points with the expert label, 0.73 with ChatGPT and 0.48 with the peer label. The expert label beat both others. The gap between ChatGPT and the peer label was significant under the preregistered criterion but not under the final one (p = 0.065), so that smaller difference is less certain. Beliefs about COVID-19 vaccine safety and climate change showed no significant drop in certainty.",
+        "There are clear limits. The AI argued for evidence-supported positions, so the study does not show how well the same method would push people toward false claims. About 70% of people kept their original belief. Certainty was measured right after the chat, so durability is unknown. Only 74% of people passed the manipulation check in the expert group and 66% in the peer group, compared with 95% for ChatGPT, so many did not register the label; the authors treat intention-to-treat as the main analysis.",
+        "The authors conclude that AI's usefulness for fact-checking in contested political areas may depend on how credible people find the label on it. The unsettling reading is the flip side: the persuasive power came partly from a claim about the speaker, one that is easy to fake online. That is an inference, not something the experiment tested directly."
+      ],
+      "category": "AI",
+      "tags": [
+        "chatbots",
+        "persuasion",
+        "politics",
+        "misinformation",
+        "pnas",
+        "gpt-4o"
+      ],
+      "date": "2026-12-22",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "PNAS Nexus (Oxford Academic)",
+          "url": "https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgag399/9261422"
+        },
+        {
+          "name": "Techlicious",
+          "url": "https://www.techlicious.com/blog/ai-changing-political-beliefs-study/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-fda-approves-the-first-multi-cancer-blood-test",
+      "headline": "FDA approves the first multi-cancer blood test, which catches about a third of cancers",
+      "summary": "The FDA approved Grail's Galleri for adults 50 and older. It found 35% of cancers in a 35,000-person trial and 31.6% in a 140,000-person UK trial; about 77% of positives were real. No data yet shows it saves lives.",
+      "impacts": [
+        "A single blood draw may find cancers, such as pancreatic or ovarian, that have no recommended screening.",
+        "A negative result misses most cancers, so people could wrongly skip mammograms or colonoscopies.",
+        "Roughly 1 in 4 positive results was not cancer, which can mean anxiety and invasive follow-up tests.",
+        "At $799 and with no broad insurance coverage, access may favor people who can pay out of pocket."
+      ],
+      "details": [
+        "On Tuesday 15 December 2026 the FDA approved Galleri, a blood test from Grail of Sunnyvale, California, through its premarket approval pathway, the most rigorous device review. The agency says it is the first multi-cancer detection test to win approval. It is for adults 50 and older who are not already being checked for suspected cancer. FDA device chief Michelle Tarver called it a 'landmark moment for cancer screening'.",
+        "The test looks for cancer-specific methylation patterns in DNA fragments that cells shed into the blood, and if it sees a signal it predicts which organ it came from. MedTech Dive reported it covers about 100 cancer types and subtypes. Galleri has been sold since 2021 as a lab-developed test without FDA approval. Grail has now cut its self-pay price from $949 to $799.",
+        "The FDA cites two trials. In PATHFINDER 2, with about 35,000 adults in the US and Canada, the test identified 35% of cancers over 12 months, returned a negative result for 99.85% of people without cancer, and about 77% of positive results were confirmed as cancer. In the NHS-Galleri trial of more than 140,000 UK adults, it identified 31.6% of cancers with a 0.26% false-positive rate. Sensitivity was better for cancers without recommended screening and rose with stage.",
+        "That means the test misses roughly two of every three cancers. NHS-Galleri also missed its primary endpoint, which was a significant drop in combined stage III and IV diagnoses. Healio reports secondary analyses showed fewer stage IV cancers and a 25% drop in emergency presentations, but those are secondary results. An FDA panel in September voted 6 to 4 that the test is effective, and 7 to 2 with one abstention that benefits outweigh risks. It voted unanimously that it is safe.",
+        "Experts quoted by Healio split between enthusiasm and caution. Brian Druker of OHSU called it a landmark achievement. Shikha Jain said approval shows the test detects cancer signals, not that it extends survival, and that mortality data are years away. She also noted that clinics lack standard pathways for handling positive results, especially in rural areas. The FDA itself says a negative result does not rule out cancer and people should keep up routine screening.",
+        "What to watch: whether larger trials show fewer cancer deaths, how insurers and Medicare respond to a test that is still largely paid for out of pocket, and whether real-world use leads to overdiagnosis or people dropping standard screening. The approval is real and the performance figures come from the FDA; the claim that the test will save lives is still unproven."
+      ],
+      "category": "Health",
+      "tags": [
+        "cancer",
+        "blood test",
+        "fda",
+        "screening",
+        "grail",
+        "galleri",
+        "diagnostics"
+      ],
+      "date": "2026-12-15",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "FDA (via GovDelivery bulletin)",
+          "url": "https://content.govdelivery.com/accounts/USFDA/bulletins/436739f"
+        },
+        {
+          "name": "MedTech Dive",
+          "url": "https://www.medtechdive.com/news/grails-multi-cancer-blood-test-lands-fda-approval/886042/"
+        },
+        {
+          "name": "Healio",
+          "url": "https://www.healio.com/news/hematology-oncology/20261215/galleri-wins-landmark-fda-approval-as-first-multicancer-blood-test-for-adults-over-50"
+        },
+        {
+          "name": "Medical Xpress (AFP)",
+          "url": "https://medicalxpress.com/news/2026-12-blood-early-cancers.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-hackers-got-into-south-koreas-national-ai-data",
+      "headline": "Hackers got into South Korea's national AI data center through an Nvidia GPU driver flaw",
+      "summary": "NHN Cloud says an intruder used a flaw in Nvidia GPU drivers to reach a hypervisor at the Gwangju national AI data center from Nov. 29, installing malware. It reports no personal data leaked so far; the scope is unknown.",
+      "impacts": [
+        "GPU drivers on shared AI servers are now an entry point to the hypervisor and every customer virtual machine on it.",
+        "Some customer machines on the hypervisor were seen contacting outside systems, so tenants may need to check their own logs.",
+        "Leaked access credentials, not just data, were involved, and it is unclear when they were stolen.",
+        "Countries building national AI compute are concentrating risk in a few operators and a few shared drivers."
+      ],
+      "details": [
+        "NHN Cloud, which runs South Korea's designated national AI data center in Gwangju, posted a notice dated 6 December 2026 saying an outsider had breached its systems. According to The Next Web, the first intrusion attempt came at about 5:25 a.m. local time on 29 November, and unauthorized access and malware installation continued until 5 December. NHN Cloud reported the incident to the Korea Internet and Security Agency, as the law requires.",
+        "The company says the attacker used a vulnerability in some Nvidia GPU drivers to get into a container in its Gwangju region, then installed malware and compromised a hypervisor. The Register says NHN Cloud had not updated drivers known to be insecure. Neither outlet names the specific flaw or driver version. The Next Web notes that Digital Daily pointed to CVE-2026-47501, a similar driver flaw Nvidia patched in late September, but that outlet did not say it was the one used.",
+        "The effects are only partly described. Customer virtual machines on the compromised hypervisor showed signs of sending traffic to the open internet, and some nodes were used as 'attack relay points', which NHN powered off and isolated. NHN also deleted access credentials it believed had leaked. It asked customers to check logs for traffic to two IP addresses, 84.32.70.155 and 66.165.226.43, and opened a damage-claims channel.",
+        "What is claimed versus unknown matters here. NHN Cloud says it has found no leak of personal information so far. The Register's account says data leaked but not personal information. Neither gives a count of affected customers or the amount of data. It is not known how far the attack spread, whether other regions or public-sector services were touched, or whether the leaked credentials were taken during this intrusion or earlier. Rival Naver Cloud said it patched the relevant flaw after Nvidia's disclosure and has seen no similar attempts, and KT Cloud said an internal check found nothing so far.",
+        "The significance is structural rather than dramatic. GPU servers hand drivers deep access to hardware, and in a shared cloud that access sits next to many customers' workloads. Patching lag on those drivers is an old problem now applied to expensive AI hardware. Nothing in the sources says AI models or customer research were stolen; investigations are continuing.",
+        "Next steps to watch: NHN Cloud's final report on the scope, whether a CVE is named, whether the Ministry of Science and ICT or KISA issue findings, and whether other cloud providers report similar attempts."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "nvidia",
+        "cloud",
+        "south korea",
+        "data center",
+        "vulnerability",
+        "malware",
+        "gpu"
+      ],
+      "date": "2026-12-08",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/nhn-cloud-breach-nvidia-gpu-driver-korea-national-ai-data-centre"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/a/5315179"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-amazon-study-forest-loss-raises-rain-locally-but",
+      "headline": "Amazon study: forest loss raises rain locally but cuts it across whole regions",
+      "summary": "A satellite analysis of 2001-2023 found forest loss tied to slightly more rain at 10-50 km but less rain at 100-200 km. Wageningen researchers say the effect flips by scale, and most climate models got it wrong.",
+      "impacts": [
+        "Local rain gains after clearing can hide larger regional drying, so small-plot evidence may mislead policy.",
+        "At 100 km and above, a decrease showed up with as little as 5% forest loss, a low bar for regional drought risk.",
+        "Six of nine climate models overestimated the rainfall drop, so forecasts of Amazon water supply are less certain.",
+        "Less rain plus warming raises risks of drought, fires and freshwater shortages for farms and cities."
+      ],
+      "details": [
+        "Wageningen University & Research (WUR) announced on 21 December 2026 a study titled 'Observed shifts in precipitation from gains to losses as Amazon deforestation scales up'. The authors include Shuai Ma, Sha Zhou, Arie Staal, Adriaan Teuling and Yao Zhang. The WUR page does not name the journal; Carbon Brief's 22 December digest lists it as a Proceedings of the National Academy of Sciences study, and I could not open the paper itself.",
+        "The team combined detailed forest-loss data with seven satellite rainfall datasets for 2001 to 2023 and looked at six spatial scales from roughly 5 to 200 km. They then compared the observations with simulations from nine climate models. The question was simple: does cutting trees make it rain less, and does the answer depend on how big an area you look at?",
+        "It does. At the local scale of about 10 to 50 km, forest loss was associated with an average annual rainfall increase of 0.9 to 9.3 mm, compared with nearby largely intact forest. At the regional scale of about 100 to 200 km, rainfall fell by 6.4 to 32 mm, with the biggest changes in the wet season. The point where local rain turns from gain to loss was about 49% forest loss at 10 km, 40% at 25 km and 34% at 50 km, on average. At 100 km and above, a decrease appeared with as little as 5% loss, and the thresholds vary across the Amazon.",
+        "The authors offer explanations, which the WUR page presents as hypotheses rather than proven causes. Locally, cleared land heats more than forest, so rising warm air may pull in moist air from the nearby forest and form clouds, and that rain may partly be moved around rather than created. Regionally, fewer trees mean less evapotranspiration, so less moisture reaches the atmosphere to fall as rain later. As Ryan Teuling put it, 'less forest does not necessarily mean less rainfall straight away.'",
+        "A notable finding is about the models. Six of the nine climate models overestimated the rainfall reduction, and three predicted a large-scale increase that did not match the observations. The authors say the way models handle forest-atmosphere interactions across scales needs improvement. That cuts both ways for forecasts: some models may be too pessimistic, others miss the regional loss that was actually observed.",
+        "The comforting reading, that clearing does not immediately dry a place out, is the one the study warns against. The local gain is small compared with the regional loss, and gradual forest recovery does not necessarily reverse the effects. The authors say conserving existing forest should be a priority, with restoration as a complement. The WUR page says little about limitations, so watch for peer commentary and follow-up work."
+      ],
+      "category": "Climate",
+      "tags": [
+        "amazon",
+        "deforestation",
+        "rainfall",
+        "climate",
+        "forest",
+        "drought",
+        "satellite"
+      ],
+      "date": "2026-12-21",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Wageningen University & Research",
+          "url": "https://www.wur.nl/en/news/why-scale-amazon-deforestation-affects-rainfall"
+        },
+        {
+          "name": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/cited-22-december-2026-arctic-report-card-record-heat-in-2027-science-highlights-of-2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-ai-designed-gene-switches-and-a-recoded-yeast",
+      "headline": "AI-designed gene switches and a recoded yeast chromosome: two synthetic-DNA preprints",
+      "summary": "A Vienna team's diffusion model designs cell-type-specific regulatory DNA, but only on computer benchmarks. A USC preprint built a yeast chromosome with 13,502 recoded letters that grew normally in lab conditions. Neither is peer-reviewed lab-to-clinic proof.",
+      "impacts": [
+        "Gene therapies could someday switch on only in the right cells, if AI designs hold up in living tissue.",
+        "Designer chromosomes show whole-genome rewriting is getting more routine, in yeast first.",
+        "Both results are early: one is untested in cells, the other is an unreviewed preprint.",
+        "Tools that design DNA at scale will keep raising the biosecurity screening question."
+      ],
+      "details": [
+        "Two December 2026 reports show how far designing DNA has moved from reading it. Neither is a finished product, and the sources are careful to say so. This entry covers a NeurIPS 2026 paper released on December 7 and a bioRxiv preprint posted on December 16.",
+        "The first is DNA-CRAFT (DNA Cis-Regulatory Architecture & Function Tuner), from Animesh Awasthi and Christoph Bock's group at CeMM and the Medical University of Vienna. It is a diffusion model, the same family of generative AI used for images, trained on more than 3.2 million natural regulatory DNA sequences from humans and mice. Regulatory DNA acts like a switch that decides whether a gene is active. The model builds sequences step by step to maximize predicted activity in a chosen cell type and minimize it elsewhere. It was evaluated on three human cell lines and eight immune-cell types and, among the computational methods compared, gave the best overall balance of on-target activity, low off-target activity and similarity to natural DNA.",
+        "The catch is stated in the release: the designs have not been tested in living cells. The results are benchmark scores from computer predictions, which the release calls 'computational groundwork' for cell and gene therapies where off-target gene activity could reduce safety or effectiveness. Predictions of this kind can fail in real cells.",
+        "The second report is a preprint from Cara Hull, Daniel Lusk, Elizabeth Moore and Ian Ehrenreich at the University of Southern California. Yeast normally struggles to assemble synthetic copies of its own chromosomes, because incoming DNA fragments recombine with the matching native sequence instead of with each other. The team added many 'synonymous' changes, which alter the DNA letters but not the proteins, so the new DNA differs enough from the native one to avoid that. They built two versions of chromosome I from 55 synthetic fragments each, in one transformation: one with 13,502 substitutions and one with 25,134. Both assembled, but only the less-recoded one could replace the native chromosome. It used codons from a distant relative, S. eubayanus, and the resulting strain was euploid with no detectable growth impairment under standard lab conditions.",
+        "Limits apply here too. It is not peer-reviewed, only chromosome I was replaced, growth was checked under standard conditions only, and the abstract does not say why the heavier recoding failed. The authors note USC is considering a patent application. Taken together, the reports show design and building tools improving on both fronts, but neither shows a therapy or a new organism. Watch for lab tests of the DNA-CRAFT sequences and for peer review of the yeast work."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "synthetic-biology",
+        "dna",
+        "ai",
+        "yeast",
+        "gene-therapy",
+        "genome",
+        "biotech"
+      ],
+      "date": "2026-12-16",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Phys.org (CeMM release)",
+          "url": "https://phys.org/news/2026-12-grammar-life-ai-genetic.html"
+        },
+        {
+          "name": "EurekAlert",
+          "url": "https://www.eurekalert.org/news-releases/1154421"
+        },
+        {
+          "name": "bioRxiv (USC preprint)",
+          "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773977v1"
+        }
+      ]
+    }
+  ]
+}
