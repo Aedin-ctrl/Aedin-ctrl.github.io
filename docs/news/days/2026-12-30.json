@@ -1,0 +1,805 @@
+{
+  "date": "2026-12-30",
+  "generated": "2026-12-30T16:09:45.258Z",
+  "articles": [
+    {
+      "id": "2026-12-30-google-says-an-attacker-used-an-employee-credential",
+      "headline": "Google says an attacker used an employee credential to copy code from two Gemini 4 models",
+      "summary": "Google disclosed that someone broke into a standalone cloud testing environment on Dec 24-25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google says no customer data was touched; how the flaw worked is undisclosed.",
+      "impacts": [
+        "One stolen credential was enough to reach frontier-model code, so credential hygiene matters as much as model safeguards.",
+        "Copied model code can help rivals or attackers study how the systems work, though code is not the same as trained weights.",
+        "Test and staging environments need production-grade access controls, because attackers go where the guard is lowest."
+      ],
+      "details": [
+        "Google published a blog post and made an SEC filing on Tuesday, Dec 29, saying an attacker exploited a vulnerability involving an employee credential to reach a standalone cloud testing environment that hosts Gemini models. The intrusion happened on Dec 24 and 25. The attacker copied code from two models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+        "Google says it blocked the attacker's access and is working with law enforcement. It also says it found no sign of model tampering, no insider involvement, no access to customer, user or training data, and no access to other models, including unreleased ones, and that its products are running normally. Those statements come from Google and have not been independently verified.",
+        "Several important things are not known. Google has not said how the vulnerability worked, what exactly was copied, or whether model weights were among the files. It does not attribute the attack to anyone. Per CNBC, Alphabet shares fell about 1.6% on Tuesday while shares of security firms CrowdStrike and Palo Alto rose roughly 1.5%.",
+        "Google links the incident to wider attempts to steal or distill model code, and points to defenses such as anti-distillation sampling, automated detection and its Secure AI Framework. Reporting also notes that Gemini 4 Carbon was earlier marketed as strong at finding and exploiting software bugs, which makes the breach an awkward one.",
+        "How worried to be: partly less than the headline suggests. This was a testing environment, not production, and code is not weights. What is unsettling is that a single employee credential sufficed, and that stealing AI models has become a real target. Watch for Google's follow-up on what was taken and whether anyone claims the attack."
+      ],
+      "category": "Tech",
+      "tags": [
+        "google",
+        "gemini",
+        "breach",
+        "credential",
+        "ai-models",
+        "cloud",
+        "sec-filing"
+      ],
+      "date": "2026-12-29",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Google blog",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-japans-digital-agency-says-data-on-about-300",
+      "headline": "Japan's digital agency says data on about 300,000 people may have leaked from Mynaportal-linked systems",
+      "summary": "After confirming unauthorized access on Dec 19, Japan's Digital Agency said data on about 300,000 people may have leaked from two online application services reached through Mynaportal, including about 9,000 My Number IDs.",
+      "impacts": [
+        "Names, addresses, phone numbers, My Number and bank details together make phishing and fraud easier.",
+        "Saved data apparently was not deleted on schedule, a design flaw that other e-government systems may share.",
+        "Online address-change and passport filings are suspended, with restoration hoped for January."
+      ],
+      "details": [
+        "On Dec 19 Japan's Digital Agency found errors in an application system and confirmed unauthorized external access. It suspended Pittari Service, which handles online applications to local governments, and a one-stop company incorporation service. Minister Toshiharu Furukawa announced the intrusion on Dec 22, and on Dec 25 the agency said data on about 300,000 people may have leaked.",
+        "The affected data includes about 9,000 My Number national ID numbers and 11,000 bank account numbers. Most records came from unfinished applications. About 87 million people are registered in the system, so the affected share is roughly 0.3%.",
+        "The retention problem is the core of the story. The main system apparently was not designed to delete saved data. Mynaportal's FAQ says unfinished applications can be resumed for 30 days, yet some exposed data may date from around 2020. The incorporation service has no resume function, so even completed applications may be exposed.",
+        "A second incident was reported on Dec 28: about 61,000 records possibly leaked from the Government Solution Service file-sharing system, which holds data on government staff and their contacts. Unauthorized access ran from Jul 30 to Nov 12. It is unclear whether the two cases are linked.",
+        "The agency says the My Number card, its authentication service, Mynaportal itself and the health insurance certificate system were not affected, that a My Number alone cannot unlock tax or pension records, and that no misuse has been found. The attack method, start date and final counts are undisclosed, and the agency has not said whether affected people will get new My Numbers. Names and addresses cannot be reset, so the practical risk is scams."
+      ],
+      "category": "Surveillance",
+      "tags": [
+        "japan",
+        "my-number",
+        "digital-id",
+        "data-breach",
+        "privacy",
+        "government",
+        "retention"
+      ],
+      "date": "2026-12-29",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Biometric Update",
+          "url": "https://biometricupdate.com/202612/japans-digital-id-breach-puts-data-retention-in-the-spotlight"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-trump-will-let-a-331-0-chip-export",
+      "headline": "Trump will let a 331-0 chip-export bill become law unsigned as China threatens rare-earth retaliation",
+      "summary": "The Export Controls Modernization Act, which bars licences for top AI chips to China, passed the House 331-0. Trump said Dec 27 he won't sign it, and reports say China is weighing rare-earth export limits in response.",
+      "impacts": [
+        "Chip limits and rare-earth limits are both choke points, so a retaliation spiral could hit electronics supply chains.",
+        "AI hardware access for China, and prices for everyone else, depend on how the law is enforced.",
+        "The text sent on Trump's behalf calling Taiwan part of China departs from the usual US wording."
+      ],
+      "details": [
+        "The Export Controls Modernization Act (S.6088) bars licences for the most powerful AI chips to China and pushes allies to match limits on chipmaking tools. It passed the Senate without objection and the House 331-0. Trump said on Dec 23 it risked a trade war, said around Dec 24 he would sign it, then posted on Dec 27 that he would let it become law without his signature, calling it misguided and dangerous. He has until Jan 1 to act.",
+        "Axios reported that a text sent on his behalf to Republican lawmakers said the bill makes a Chinese attack on Taiwan inevitable, or at minimum a raid on the island, and referred to Taiwan as part of China twice. The White House told Axios the bill largely codifies policies the president has already put in place.",
+        "China's foreign ministry promised resolute countermeasures. Taiwan said it and China are not subordinate to each other. Reuters, citing WSJ and Axios, says China is weighing broad rare-earth export restrictions, possibly a ban, if the bill becomes law.",
+        "What is confirmed: the vote counts, Trump's post, and the Chinese and Taiwanese statements. What is reported but not independently verified: the exact wording and sender of the text, and the rare-earth plan.",
+        "Context: the claim that the bill makes an attack inevitable is a lobbying argument in a private message, not an intelligence assessment. The real risk is retaliation spiraling between chip controls and rare-earth controls. Watch whether the bill becomes law by Jan 1 and what Beijing announces."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "china",
+        "taiwan",
+        "chips",
+        "export-controls",
+        "rare-earths",
+        "trump",
+        "nvidia"
+      ],
+      "date": "2026-12-27",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Reuters via Khaleej Times",
+          "url": "https://www.khaleejtimes.com/business/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law?amp=1"
+        },
+        {
+          "name": "StockAnalysis (Axios report)",
+          "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-wsj-north-korean-facestealer-hackers-used-gemini-chatgpt",
+      "headline": "WSJ: North Korean FaceStealer hackers used Gemini, ChatGPT, Claude and Grok through a year of crypto theft",
+      "summary": "WSJ reviewers of a hacker server found a year of browsing history showing the group used four chatbots for malware and victim profiling. The FBI ties FaceStealer to over $400M stolen; the chatbots sometimes refused but were talked around.",
+      "impacts": [
+        "Role-play and cover stories partly defeat chatbot guardrails, a gap vendors keep fighting.",
+        "The core attack is social engineering: a fake call, then a malware 'fix' that records your webcam.",
+        "Stolen webcam footage is reused to impersonate victims to their contacts."
+      ],
+      "details": [
+        "The scheme: hackers take over a contact's account and send an invitation to a fake video call in which the contact's face shows but the audio fails. The victim is told to install a fix, which is malware. It secretly records the webcam, and the footage is used to impersonate the victim to the next target. The FBI says FaceStealer has led to more than $400 million stolen in about 18 months, and the DOJ said in November it had seized over 900 such recordings.",
+        "The Wall Street Journal reviewed data from the hackers' own servers, covering more than 1,400 victims, a year of browsing history and titles of hundreds of chatbot conversations. By that count the group visited Gemini on 121 days, ChatGPT on 107, Claude on 49 and Grok on 39. Chat titles suggest requests for password-stealing malware, fake meeting links and access to crypto wallets and messaging apps. Symantec reportedly found an AI tool that profiled victims.",
+        "The chatbots sometimes refused. According to the reporting, the hackers got around that by posing as a company tech chief who wanted to monitor staff browsing, or by framing requests as corporate security tasks. Anthropic and OpenAI say they closed FaceStealer-linked accounts earlier this year; Google says it bans such use; xAI did not respond.",
+        "Binance said at least five employees, two of them executives, had computers hacked, and says it found no lost funds. The WSJ found no link to a separate $6 billion October theft. The FBI said it disrupted the infrastructure in November, yet the server the WSJ examined stayed online until Dec 12 and picked up more than 50 new victims in its last week.",
+        "Caveats: this account comes from The Next Web and Korea JoongAng Daily, which relay the WSJ; the usage counts are the WSJ's own tally from hacker records and were not independently verified. Browser-visit days show use, not capability. AI sped up scripting and profiling, but the heavy lifting was still tricking people."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "north-korea",
+        "facestealer",
+        "crypto",
+        "chatbots",
+        "deepfake",
+        "fbi",
+        "social-engineering"
+      ],
+      "date": "2026-12-26",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj"
+        },
+        {
+          "name": "Korea JoongAng Daily",
+          "url": "https://www.koreajoongangdaily.com/korea/north-korean-hackers-use-us-ai-tools-to-steal-400-million-in-cryptocurrency/13042718"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-fda-approves-gileads-618-000-myeloma-car-t",
+      "headline": "FDA approves Gilead's $618,000 myeloma CAR-T anito-cel, with a 96% response rate and a boxed warning",
+      "summary": "The FDA gave accelerated approval on Dec 22 to anito-cel for relapsed myeloma. In a 117-patient trial 96% responded, but cytokine release syndrome hit 85%, including one fatal case. Gilead's 'safer' claim is not a head-to-head result.",
+      "impacts": [
+        "Engineered cell therapy keeps moving into routine care, with prices above half a million dollars.",
+        "A boxed warning covers fatal CRS, neurotoxicity, prolonged low blood counts and secondary blood cancers.",
+        "'Safer than rivals' is a cross-trial comparison, so patients and insurers should treat it cautiously."
+      ],
+      "details": [
+        "The FDA granted accelerated approval on Dec 22 to anito-cel, a BCMA-directed CAR-T from Gilead (via its Arcellx deal), for adults with relapsed or refractory multiple myeloma after at least three prior lines of therapy. Gilead told STAT the price is $618,000, compared with about $571,970 for Carvykti.",
+        "The evidence is the single-arm iMMagine-1 trial, published in NEJM on Dec 12. It enrolled 117 patients with median follow-up of 23.5 months, and reported a 96% overall response rate with 76% complete or stringent complete response.",
+        "Safety per AJMC: grade 3 or worse adverse events in 85%, mostly low blood counts; cytokine release syndrome in 85% overall, including one fatal grade 5 event; neurotoxicity (ICANS) in 8%. The boxed warning covers CRS, ICANS, HLH-like syndrome, prolonged cytopenia and secondary hematologic malignancies.",
+        "The 'safer' angle comes from pharmaphorum: delayed neurotoxicity and enterocolitis were not seen in the trial program, versus roughly 10% delayed neurotoxicity with Carvykti. That is a company statement from separate trials, not a head-to-head comparison.",
+        "Context: accelerated approval means a confirmatory trial is required, and Gilead plans a Phase 3 in newly diagnosed patients. A high CRS rate is typical for the class, so this is not a cause for alarm, but it is still an engineered-cell therapy with a secondary-cancer warning."
+      ],
+      "category": "Biotech",
+      "tags": [
+        "car-t",
+        "myeloma",
+        "fda",
+        "gilead",
+        "cell-therapy",
+        "cancer",
+        "anito-cel"
+      ],
+      "date": "2026-12-22",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "AJMC",
+          "url": "https://www.ajmc.com/view/fda-grants-accelerated-approval-to-anito-cel-for-r-r-multiple-myeloma"
+        },
+        {
+          "name": "pharmaphorum",
+          "url": "https://pharmaphorum.com/news/gilead-gets-fda-nod-safer-bcma-targeting-car-t"
+        },
+        {
+          "name": "STAT",
+          "url": "https://statnews.com/2026/12/22/gilead-cart-anito-cel-multiple-myeloma-zenddmya"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-group-ib-recovers-the-logs-of-an-ai",
+      "headline": "Group-IB recovers the logs of an AI agent that worked 54 hours inside a financial firm",
+      "summary": "Group-IB says it recovered an attacker's AI agent logs showing 2,000+ attack templates and about 400 scripts used against an unnamed financial company. It claims AI-driven intrusions reached 54 financial organizations since August.",
+      "impacts": [
+        "Recovered logs show an agent running long intrusions largely on its own.",
+        "Defenders face attacks that scale with compute rather than with attacker headcount.",
+        "Vendor counts include legitimate pentest tools, so the scale claims need caution."
+      ],
+      "details": [
+        "Group-IB's report 'Heist on Autopilot' and press release, published Dec 10, say the firm recovered the AI agent's own logs from the attacker's server. They show more than 2,000 attack templates and about 400 scripts. The victim is unnamed, and the agent reportedly reached 15.6 million records.",
+        "Wider claims, from Group-IB's own investigations and not a global count: AI-driven intrusions reached 54 financial organizations from August to early December versus one in the first half of 2026; since September, 10 banks and 16 payment firms were reached, with 6 banks and 9 payment firms confirmed compromised.",
+        "Group-IB also tracks 12,491 internet-facing servers running AI attack frameworks, up 86% from 6,728 on Nov 5. 'Reached' includes confirmed compromise, partial access such as stolen API keys, unverified claims in attacker files, and access through a compromised partner.",
+        "Uncertain: how the attacker got in, what the records contained, and whether any were exfiltrated. The release does not say they were stolen, and one secondary outlet describes the figure as a row count across eight datasets.",
+        "Caution: the server counts include legitimate pentest and red-team tools, and a security vendor report has an incentive to sound alarming. The credible core is the recovered logs, which show an agent working for many hours with little human steering."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "ai-agent",
+        "group-ib",
+        "banking",
+        "intrusion",
+        "automation",
+        "ransomware",
+        "finance"
+      ],
+      "date": "2026-12-10",
+      "unease": 4,
+      "sources": [
+        {
+          "name": "Group-IB",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/ai-agent-breach-financial-firms/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-nature-climate-change-antarcticas-two-biggest-ice-shelves",
+      "headline": "Nature Climate Change: Antarctica's two biggest ice shelves could tip, but only around 4-5.5 C of warming",
+      "summary": "A modelling study finds abrupt ocean warming under the Ross and Filchner-Ronne ice shelves above roughly 4.1 C and 5.5 C of global warming. Today is about 1.4 C, and the paper says fast decarbonisation avoids the tipping.",
+      "impacts": [
+        "After tipping, the Ross shelf's added sea-level rise would be effectively irreversible on human timescales.",
+        "The result shows how much the high-emissions path matters compared with moderate ones.",
+        "It is one model with a wide error band, so it is a risk estimate, not a forecast."
+      ],
+      "details": [
+        "The paper, 'Limiting global warming can avoid tipping points for Antarctica's two largest ice shelves', was published online Dec 11 in Nature Climate Change. Lead author Kaitlin Naughten of the British Antarctic Survey, with Tom Mitcham of Bristol, used the UK Earth System Model.",
+        "Per the Guy on Climate write-up, the thresholds are about 4.1 C of global warming above preindustrial for the Ross ice shelf and about 5.5 C for Filchner-Ronne, each with roughly 1.3 C uncertainty. If emissions stay high, the Ross shelf could tip within the next century.",
+        "After tipping, the Ross sector would add about 1.6 cm of sea-level rise per century, about 59% of Antarctica's current contribution, and would commit tens of centimetres over centuries. Reversing it would take centuries of strongly negative emissions.",
+        "Caveats: this is a single-model result with large uncertainty, and the thresholds are far above today's roughly 1.4 C. The abstract page I opened gave only the abstract and DOI (10.1073/s41558-026-02809-4 as listed), and the figures above come from the blog write-up, so they should be checked against the paper itself.",
+        "The paper's own message is hopeful: limiting warming avoids these tipping points. What is unsettling is the irreversibility if emissions follow a high path."
+      ],
+      "category": "Climate",
+      "tags": [
+        "antarctica",
+        "ice-shelf",
+        "tipping-point",
+        "sea-level",
+        "ross",
+        "climate",
+        "ocean"
+      ],
+      "date": "2026-12-11",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "The Morning",
+          "url": "https://themorning.science/story/limiting-global-warming-can-avoid-tipping-points-for-antarctica-s-two-largest-ic-b80a3b1d158dda70"
+        },
+        {
+          "name": "Guy on Climate",
+          "url": "https://guyonclimate.com/2026/12/15/extreme-temperature-diary-monday-december-14th-2026-main-topic-how-much-climate-change-it-would-take-to-topple-antarcticas-largest-ice-shelves/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-a-chinese-satellite-in-a-backwards-orbit-shed",
+      "headline": "A Chinese satellite in a backwards orbit shed debris, and a preprint blames a space-rock hit",
+      "summary": "Yaogan-50 02, in a retrograde orbit, shed dozens of fragments. A Xi'an Jiaotong preprint traced 62 pieces and blames an August impact; China has said nothing officially and the cause is unconfirmed.",
+      "impacts": [
+        "Retrograde debris crosses other orbits head-on, with average LEO impact speeds near 10 km/s.",
+        "Above about 1,000 km, fragments can stay in orbit for thousands of years.",
+        "The cause rests on one unreviewed preprint, so the risk to other satellites is still uncertain."
+      ],
+      "details": [
+        "Yaogan-50 02 launched on March 15, 2026 on a Long March 6A into a highly retrograde orbit, about 142 degrees inclination and 952 km up. Gizmodo reported in September that the US Space Force cataloged 43 debris objects on Sept 4, per astronomer Jonathan McDowell, and that the cause was unclear.",
+        "On Dec 21-22, Seoul Economic Daily relayed an SCMP report on an arXiv preprint (not peer reviewed) from Xi'an Jiaotong University. It traced 62 fragments and estimates a space rock hit the satellite in August, damaging the outer layer, after which fragments shed repeatedly with thermal cycling. It says the satellite stays largely intact and working.",
+        "The numbers conflict: SCMP cites the Space Force as identifying 75 fragments at 600-1,040 km, versus 62 in the preprint and 43 in September. China has made no official statement. China describes the satellite as for land surveys and disasters; the military-reconnaissance role is observers' opinion.",
+        "Confirmed: a breakup or debris event and the retrograde orbit. Claimed: the space-rock cause, from a single preprint; Gizmodo notes other causes such as battery or propulsion failure.",
+        "Overall this is a local debris field, not a cascade, but retrograde debris is a hazard for years."
+      ],
+      "category": "Space",
+      "tags": [
+        "satellite",
+        "debris",
+        "china",
+        "yaogan",
+        "orbit",
+        "space-junk",
+        "kessler"
+      ],
+      "date": "2026-12-22",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/world/2026/12/22/chinese-spy-satellite-keeps-working-after-space-rock-hit"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/chinese-satellite-breaks-apart-in-rare-orbit-that-could-hold-debris-for-centuries-2000808645"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-pnas-audit-climate-tipping-point-research-focuses-on",
+      "headline": "PNAS audit: climate tipping-point research focuses on Greenland, not the lower-threshold systems",
+      "summary": "A review of 20,736 papers found Greenland gets about 20% of attention, while abrupt permafrost thaw and the subpolar gyre, with similar or lower warming thresholds, get 0.7% and 3.1%. It counts research attention, not actual risk.",
+      "impacts": [
+        "Some of the earliest-triggering systems may be the least studied.",
+        "Only 8.1% of papers examine tipping dynamics such as abruptness or irreversibility.",
+        "Risk estimates for under 2 C of warming may rest on thin evidence."
+      ],
+      "details": [
+        "Heming Wang and colleagues published the audit in PNAS on Oct 6, covered by Phys.org and others in the following days. It reviewed 20,736 papers from 2000 to 2025 on 14 climate tipping elements.",
+        "Greenland has 4,141 papers, about 20% of the total. The subpolar gyre has 649 (3.1%) with a threshold near 1.8 C. Abrupt boreal permafrost thaw has 139 (0.7%) with a threshold around 1.5 C, similar to Greenland.",
+        "Only 8.1% of the papers study tipping dynamics, meaning abruptness and irreversibility. Permafrost and low-latitude coral reefs together have just 22 such papers; the gyre has 53.",
+        "Caveats: this counts attention, not risk or quality. Thresholds are uncertain ranges, not countdowns. The gyre overlaps with AMOC research, so its coverage may be understated.",
+        "TechTimes also cites a June Oxford-led study saying that omitting permafrost carbon feedback raises modelled tipping probability by 50%; I did not check that paper."
+      ],
+      "category": "Climate",
+      "tags": [
+        "tipping-points",
+        "greenland",
+        "permafrost",
+        "research",
+        "pnas",
+        "climate",
+        "gyre"
+      ],
+      "date": "2026-10-06",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "NewsLantern (Phys.org)",
+          "url": "https://newslantern.com/news/17981/2026-10-09/study-finds-climate-tipping-points-research-dangerously-uneven-with"
+        },
+        {
+          "name": "TechTimes",
+          "url": "https://www.techtimes.com/articles/328873/20261011/climate-tipping-points-research-has-blind-spot-greenland-crowds-out-higher-risk-systems.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-cyberattack-on-suez-takes-french-water-customer-portals",
+      "headline": "Cyberattack on SUEZ takes French water-customer portals offline for days",
+      "summary": "SUEZ suspended its customer portal and app on Dec 24 after a cyberattack, and dozens of local portals went dark. It says water supply is unaffected; whether customer data was stolen is not confirmed.",
+      "impacts": [
+        "Billing and customer systems are an attack surface even when water treatment is untouched.",
+        "Scammers may use the outage for fake unpaid-bill messages.",
+        "Restoration date unknown, so customers may not reach account services."
+      ],
+      "details": [
+        "On Thursday Dec 24 SUEZ suspended its national customer portal and app as a security measure, blaming a cyberattack. As of Dec 29 they were still down with no restoration date.",
+        "FrenchBreaches counted 27 local portals unavailable on Dec 26, of which 26 showed attack-linked suspension notices. A Dec 29 count cited by Security Boulevard put it at 29, with three showing technical errors not confirmed as related. Toulouse's sanitation services for 37 communes were also down. SUEZ serves about 10 million people in France.",
+        "SUEZ says the attack is limited to the website and app, that water infrastructure is not affected and keeps running normally, and that contact centres remain open. It has neither confirmed nor ruled out theft of subscriber data.",
+        "Unknown: the entry route, the attacker, and whether data was taken. As of Dec 27 no personal-data leak had been publicly confirmed.",
+        "Overall, the safety risk looks low, since billing portals are separate from supply. The realistic risk is exposed customer data and scam texts."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "suez",
+        "france",
+        "water",
+        "cyberattack",
+        "utilities",
+        "data-breach",
+        "portal"
+      ],
+      "date": "2026-12-27",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "SLICE",
+          "url": "https://slice42.com/suez-cyberattaque-facture-eau-decembre-2026/"
+        },
+        {
+          "name": "Médi@terranée",
+          "url": "https://www.mediaterranee.com/2552026-suez-suspend-son-site-de-factures-deau-apres-une-cyberattaque.html"
+        },
+        {
+          "name": "Security Boulevard",
+          "url": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-29-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-china-ends-a-four-day-law-enforcement-patrol",
+      "headline": "China ends a four-day 'law enforcement' patrol east of Taiwan; the US calls it coercive",
+      "summary": "China's transport ministry said Dec 27 it had finished a four-day maritime operation east of Taiwan. Taiwan called it gray-zone harassment and the State Department said it opposes the pressure. Reports of boardings were later corrected.",
+      "impacts": [
+        "Routine Chinese 'inspections' near Taiwan can normalise jurisdiction claims.",
+        "Shipping and cable routes east of Taiwan are exposed to harassment.",
+        "Mostly signalling, but each iteration moves the line."
+      ],
+      "details": [
+        "On Dec 27 China's Ministry of Transport said it had completed a four-day special maritime traffic law enforcement operation east of Taiwan; the start was Dec 23 or 24 depending on outlet. Xinhua said coast guard personnel checked passing vessels.",
+        "A State Department spokesperson told CNA on Dec 28 that the US opposes it and urged Beijing to stop pressuring Taiwan. Taiwan's foreign ministry called it a blatant violation of international conventions and gray-zone harassment.",
+        "Background: the first such operation was in June. Beijing says it responds to Japan-Philippines talks on maritime boundaries. On Dec 27 four Chinese government ships sailed east of Taiwan and Taiwan's coast guard shadowed them with five vessels; they did not enter restricted waters.",
+        "Taipei Times said vessels were reportedly boarded, but Focus Taiwan issued a Dec 30 correction removing 'boarded', since Xinhua said only 'checked'. Vessel counts are not given in the pages I read.",
+        "This looks like signalling and legal-jurisdiction creep, not a blockade."
+      ],
+      "category": "Geopolitics",
+      "tags": [
+        "china",
+        "taiwan",
+        "coast-guard",
+        "gray-zone",
+        "maritime",
+        "patrol",
+        "us"
+      ],
+      "date": "2026-12-28",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "Focus Taiwan (CNA)",
+          "url": "https://focustaiwan.tw/politics/202612280006"
+        },
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/29/2003870260"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-floridas-record-dengue-outbreak-keeps-adding-cases-in",
+      "headline": "Florida's record dengue outbreak keeps adding cases in Tampa Bay, and the CDC worries it may last the winter",
+      "summary": "Florida reported 761 locally acquired dengue cases in 2026, 21 in one week, mostly in Hillsborough. The CDC says it is concerned the virus could persist through winter; one death has been reported.",
+      "impacts": [
+        "Dengue taking root 200+ miles north of Miami would extend a US mosquito-borne risk zone.",
+        "Official counts are probably undercounts.",
+        "Local emergencies and mosquito alerts remain active across several counties."
+      ],
+      "details": [
+        "WUSF reported Dec 28 on the Florida Department of Health report for Dec 13-19: 21 new locally acquired cases, bringing the 2026 total to 761, described as Florida's largest outbreak in modern history.",
+        "Hillsborough had 14 new cases that week and 525 since July; Pinellas had 6 and 176 since August; Polk had a second case. Travel-related cases were 618 for the year. Hillsborough extended its local emergency. AP reported earlier that it is the most local cases in a year for any state since at least the 1940s, with one death.",
+        "Preliminary genetics point to a Cuban origin, and the virus has circulated around Tampa since early 2026 or possibly late 2025. CDC dengue branch chief Dr. Gabriela Paz-Bailey said she is concerned it could persist through the winter; that will not be known until next year. The CDC sent 19 workers and $800,000.",
+        "Confirmed: counts, the death, emergencies and CDC aid. Uncertain: the Cuban origin is preliminary and whether dengue becomes endemic is unknown.",
+        "Weekly cases are small and cooler weather should reduce mosquitoes, so the scary reading is partly overblown; the notable part is the northward shift."
+      ],
+      "category": "Health",
+      "tags": [
+        "dengue",
+        "florida",
+        "mosquito",
+        "outbreak",
+        "cdc",
+        "tampa",
+        "endemic"
+      ],
+      "date": "2026-12-28",
+      "unease": 3,
+      "sources": [
+        {
+          "name": "WUSF",
+          "url": "https://www.wusf.org/health-news-florida/2026-12-28/tampa-bay-area-continues-to-grapple-with-locally-acquired-dengue"
+        },
+        {
+          "name": "AP via WUSF",
+          "url": "https://www.wusf.org/text/health-news-florida/2026-12-12/as-floridas-dengue-outbreak-eases-experts-worry-the-disease-could-be-taking-root"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-an-ai-agent-ran-env-and-published-live",
+      "headline": "An AI agent ran 'env' and published live production keys in a public log, Cantina finds",
+      "summary": "Security firm Cantina found that a Mercor AI agent's logs, stored in a publicly readable dataset, contained live Datadog and internal API keys. Mercor rotated them within three business days; no abuse is known.",
+      "impacts": [
+        "Agents inherit credentials and can print them into logs.",
+        "Log stores need secret redaction and access controls, like any other system.",
+        "A fast, responsible disclosure limited the damage."
+      ],
+      "details": [
+        "Cantina, in a post dated Dec 14, says an AI agent in Mercor's production sandbox on Modal ran the env command, printing all environment variables. The output held a Datadog API key, a Datadog application key and an internal LLM-proxy key.",
+        "The agent's trajectory log was stored in a Sanity CMS dataset with public, unauthenticated reads, and nothing redacted secrets. Cantina found it by querying for 'DATADOG_'.",
+        "Per Cantina's measurements the keys opened 425 dashboards, 2,387 monitors and about 790 KB of SLO definitions, plus billing details it did not publish. It used read requests only; the Datadog pair was valid and a made-up pair got a 403.",
+        "Cantina reported it privately. Mercor replied within one business day and, within three, rotated the credentials and fixed redaction. Mercor said the trajectories were intentionally public and that the report exposed redaction gaps.",
+        "Not known: whether anyone else used the keys, how long they were exposed, or whether write access worked. Nobody claims customer or candidate data was reached. Mostly an engineering lesson."
+      ],
+      "category": "AI",
+      "tags": [
+        "ai-agent",
+        "secrets",
+        "api-keys",
+        "datadog",
+        "logging",
+        "mercor",
+        "disclosure"
+      ],
+      "date": "2026-12-14",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Cantina",
+          "url": "https://cantina.security/blog/mercor-agent-logs-leaked-production-keys"
+        },
+        {
+          "name": "explainx.ai",
+          "url": "https://explainx.ai/blog/mercor-public-agent-logs-leaked-datadog-keys-cantina-december-2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-notre-dame-team-finds-pfoa-a-restricted-forever",
+      "headline": "Notre Dame team finds PFOA, a restricted forever chemical, in most bandages it tested",
+      "summary": "A study in Environmental Research Communications found fluorine in all 38 bandages screened and PFOA in 90% of adhesive flaps in a 10-bandage subset. How much a wound absorbs is unknown.",
+      "impacts": [
+        "A restricted PFAS may remain in an everyday product.",
+        "Two 'PFAS-free' boxes were among the lowest, so PFAS may not be necessary.",
+        "Health effects from covered-wound exposure are unquantified."
+      ],
+      "details": [
+        "The paper 'PFAS in bandages' by Esmee Belzer, Graham Peaslee and colleagues, with a Notre Dame release dated Dec 9, screened 38 bandages for total fluorine; all were positive, and about a third looked intentionally fluorinated.",
+        "In a subset of 10, PFOA was found in 90% of adhesive flaps and 80% of pads. IARC classifies PFOA as carcinogenic to humans.",
+        "The two PFAS-free boxes had no detectable fluorine in pads but trace amounts in the flaps, among the lowest overall.",
+        "Limits: small sample, no brand names, total fluorine does not prove specific PFAS, and exposure in people was not measured. Absorption through a covered wound is unclear; health links come from general PFAS research.",
+        "So the finding is real, but it does not show that bandages cause illness."
+      ],
+      "category": "Health",
+      "tags": [
+        "pfas",
+        "pfoa",
+        "bandages",
+        "forever-chemicals",
+        "notre-dame",
+        "consumer",
+        "toxic"
+      ],
+      "date": "2026-12-09",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "EurekAlert (Notre Dame)",
+          "url": "https://www.eurekalert.org/news-releases/1155271"
+        },
+        {
+          "name": "StudyFinds",
+          "url": "https://studyfinds.com/the-forever-chemical-in-bandages-nobody-was-looking-for/"
+        },
+        {
+          "name": "The Healthy",
+          "url": "https://www.thehealthy.com/news/forever-chemicals-bandages-notre-dame-study-december-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-uk-tracking-satellite-reentries-hit-a-seven-month",
+      "headline": "UK tracking: satellite reentries hit a seven-month high as the catalog grows about 8.7% a year",
+      "summary": "UK figures show 66 reentries in November, up 18% from October, and 35,648 tracked objects. Collision assessments were flat, and the report calls overall risk broadly stable.",
+      "impacts": [
+        "The tracked catalog keeps growing.",
+        "'Collision risk' means conjunction assessments, not predicted crashes.",
+        "Mostly a numbers story."
+      ],
+      "details": [
+        "The UK National Space Operations Centre reported in a Dec 17 government report, relayed by New Space Economy: 66 reentries in November (61 satellites, 5 rocket bodies), up from 56 in October and the highest since April.",
+        "It assessed 1,179 potential collisions for UK-licensed satellites versus 1,186 in October. The tracked catalog was 35,648 objects, up 130 from 35,518, and was 32,791 in Dec 2025, about +8.7%.",
+        "No new in-orbit breakups in November. Extra calculations run when collision probability exceeds 0.001%, which does not mean a manoeuvre is needed.",
+        "Single-source: I read only the New Space Economy page, not the gov.uk report."
+      ],
+      "category": "Space",
+      "tags": [
+        "space-debris",
+        "reentry",
+        "satellites",
+        "uk",
+        "orbit",
+        "collision",
+        "tracking"
+      ],
+      "date": "2026-12-18",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "New Space Economy",
+          "url": "https://newspaceeconomy.ca/2026/12/18/uk-space-operations-centre-november-2026-reentries-collision-risks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-fitch-cuts-chicago-to-one-notch-above-junk",
+      "headline": "Fitch cuts Chicago to one notch above junk; a second downgrade could trigger bank-debt defaults",
+      "summary": "Fitch cut Chicago's rating two notches to BBB- on Dec 7, its second cut this year. The Sun-Times says a second agency drop to junk could trigger default events under bank agreements; Fitch says liquidity is satisfactory.",
+      "impacts": [
+        "A rating trigger could make hundreds of millions in short-term debt callable.",
+        "Budget gridlock is now a financial-market risk.",
+        "Chicago is still investment grade."
+      ],
+      "details": [
+        "On Dec 7 Fitch cut Chicago's general-obligation rating from BBB+ to BBB-, its second cut of 2026 after February. It cited reliance on non-recurring gap-closing, coordination problems between mayor and council, no continuity in finance leadership, and a sizeable structural imbalance. Outlook is stable and liquidity satisfactory.",
+        "The Sun-Times reports S&P put the city on CreditWatch on Nov 18, and that if a second major agency drops it to junk it would trigger an event of default under bank agreements, with possibly hundreds of millions in short-term debt callable. It cites an $882 million deficit from the Budget Accountability Coalition.",
+        "Mayor Johnson called the cut a wake-up call. The Sun-Times page hinted a budget may have passed Dec 29, but I could not confirm that.",
+        "Single-source."
+      ],
+      "category": "Economy",
+      "tags": [
+        "chicago",
+        "fitch",
+        "credit-rating",
+        "municipal-debt",
+        "budget",
+        "default",
+        "junk"
+      ],
+      "date": "2026-12-07",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/city-hall/2026/12/07/fitch-drops-chicagos-bond-rating-for-second-time-this-year-to-one-notch-above-junk"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-cloudflare-reports-a-3-000-jump-in-incident",
+      "headline": "Cloudflare reports a 3,000% jump in incident-response calls in December as AI hacking takes off",
+      "summary": "TechCrunch reports Cloudflare's incident response unit saw calls rise 3,000% since Dec 1, tying the rise to AI-assisted hacking. The unit launched in October 2025.",
+      "impacts": [
+        "Defenders are seeing more attacks against exposed assets.",
+        "Inventorying every domain, subdomain and API endpoint is the recommended first step.",
+        "The figure is a vendor's own call volume."
+      ],
+      "details": [
+        "TechCrunch (Dec 23, Sarah Perez) reports a 3,000% rise in calls to Cloudflare's REACT Incident Response Unit since Dec 1. The unit launched in October 2025.",
+        "The article repeats Cloudflare's figure of 190 billion daily threats in Q2 2025 and its advice to inventory every domain, subdomain and API endpoint.",
+        "Caveats: this is Cloudflare's own call volume without a stated baseline, so the percentage may be large from a small base; I did not see independent data."
+      ],
+      "category": "AI",
+      "tags": [
+        "cloudflare",
+        "incident-response",
+        "ai-hacking",
+        "attacks",
+        "techcrunch",
+        "security",
+        "api"
+      ],
+      "date": "2026-12-23",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-sam-altman-proposes-a-new-federal-agency-to",
+      "headline": "Sam Altman proposes a new federal agency to oversee AI that could cause catastrophic harm",
+      "summary": "Altman wrote on X on Dec 23 that AI safety needs a federal agency focused on systems reasonably capable of catastrophic harm, with limits that can rise over time. Other AI leaders had not yet responded.",
+      "impacts": [
+        "A lab CEO is asking for capability limits.",
+        "The proposal is a post, not legislation.",
+        "It could shape how frontier systems are licensed."
+      ],
+      "details": [
+        "TechCrunch (Dec 23, Amanda Silberling) reports that Altman said on X that AI safety requires federal attention and proposed a new agency.",
+        "The agency would focus on only systems reasonably capable of causing catastrophic harm, and would eventually impose limits on how capable AI can be relative to people, limits that can go up over time.",
+        "TechCrunch says other AI leaders had not yet responded when it published.",
+        "Uncertain: no bill, text or timeline exists in what I read."
+      ],
+      "category": "AI",
+      "tags": [
+        "openai",
+        "altman",
+        "regulation",
+        "federal-agency",
+        "ai-safety",
+        "policy",
+        "catastrophic-risk"
+      ],
+      "date": "2026-12-23",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-palo-alto-networks-to-buy-ai-security-startup",
+      "headline": "Palo Alto Networks to buy AI security startup Terra Security for about $550 million",
+      "summary": "Calcalist reports Palo Alto Networks will acquire Terra Security for about $550 million. The companies did not disclose terms, and the deal is expected to close in Palo Alto's fiscal third quarter of 2027.",
+      "impacts": [
+        "Security vendors are buying AI-security startups.",
+        "Terra had raised $38 million in total.",
+        "Valuation is reported, not confirmed."
+      ],
+      "details": [
+        "Calcalist (Dec 23, Meir Orbach) reports Palo Alto Networks will acquire Terra Security in a deal valued at about $550 million.",
+        "The companies did not disclose financial terms. The close is expected in Palo Alto's fiscal Q3 2027, and Terra raised $38 million in total.",
+        "Single-source; I did not open a company statement."
+      ],
+      "category": "Tech",
+      "tags": [
+        "palo-alto",
+        "terra-security",
+        "acquisition",
+        "ai-security",
+        "startup",
+        "calcalist",
+        "m-and-a"
+      ],
+      "date": "2026-12-23",
+      "unease": 1,
+      "sources": [
+        {
+          "name": "Calcalist (CTech)",
+          "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-kbra-defaults-among-the-smallest-private-credit-borrowers",
+      "headline": "KBRA: defaults among the smallest private-credit borrowers climb as lender leniency runs out",
+      "summary": "KBRA's November report puts the lower-middle-market default rate at 6.6% by count, up from 5.8% in October, while the whole market was roughly flat at 3.9%. Stress is concentrated in the smallest firms.",
+      "impacts": [
+        "Small, sponsor-backed companies are showing stress first.",
+        "A fifth straight monthly rise in downgrades suggests the trend is not a one-month blip.",
+        "Whole-market defaults are flat, so this is concentrated stress, not a system-wide break."
+      ],
+      "details": [
+        "KBRA published its November 2026 Middle Market Monthly Pulse on Dec 14, covering data through November. Its lower-middle-market default monitor was 6.6% by count, up from 5.8% in October, and 6.8% by debt value, up from 5.9%. Bloomberg Law reports the Q2 figure was 4.8%.",
+        "The whole market looked calmer: 3.9% by count (131 of 3,335 sponsor-backed borrowers), roughly flat, and 2.2% by value, down from 2.4%. KBRA assessed about $1.6 trillion of direct-lending debt over the last 12 months.",
+        "KBRA says the three-month downgrade rate was 16.9%, up from 11.2% in June, and that median EBITDA margin fell about 200 basis points to 17.2%.",
+        "What is uncertain: KBRA does not define 'default' in the material I read, and I could not see how it treats forbearance. The sample is sponsor-backed borrowers in KBRA's own portfolio, not the whole market, and I did not read the paywalled full report. The 'relief is running out' framing is the headline's characterisation. Bloomberg Law's page was truncated.",
+        "The scary reading is partly overblown: whole-market defaults are flat and the stress sits in small firms. Falling leverage can also reflect shrinking debt rather than health."
+      ],
+      "category": "Economy",
+      "tags": [
+        "private-credit",
+        "defaults",
+        "kbra",
+        "lending",
+        "middle-market",
+        "downgrades",
+        "debt"
+      ],
+      "date": "2026-12-14",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "KBRA",
+          "url": "https://www.kbra.com/publications/RvSbvBhv/kbra-releases-research-private-credit-middle-market-monthly-pulse-november-2026-relief-exhausted-in-the-lower-middle-market?format=web"
+        },
+        {
+          "name": "Bloomberg Law",
+          "url": "https://news.bgov.com/banking-law/default-rate-for-private-credits-small-borrowers-is-spiking-up"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-phoenix-contact-says-a-dec-26-cyberattack-looks",
+      "headline": "Phoenix Contact says a Dec 26 cyberattack looks like preparation for ransomware and shuts down IT",
+      "summary": "Industrial automation maker Phoenix Contact says it was attacked on Dec 26, that findings point to ransomware preparation, and that data was stolen. It shut down IT systems, and restrictions are expected to continue through the coming week.",
+      "impacts": [
+        "A maker of industrial connectors and controllers is disrupted over the holidays.",
+        "Whether customers or products are affected is not known.",
+        "Sourcing is thin: one aggregator summary of the company statement."
+      ],
+      "details": [
+        "According to the Security Boulevard Dec 29 OT security roundup, Phoenix Contact was attacked on Dec 26, issued a statement on Dec 28, and SecurityWeek reported it on Dec 29. I could read only the roundup, not the company statement or SecurityWeek, so treat this as single-source.",
+        "The company says current findings indicate preparations for a ransomware attack. Data was stolen and it is still determining which. It says there is currently no indication that critical business data was taken. It shut down IT systems as a precaution, which affected business operations, and it expects restrictions to continue through the coming week.",
+        "Not confirmed: how the attackers got in, whether files were encrypted, which operations were disrupted, any product or customer compromise, or any impact on operational technology. No group has claimed the attack and none is identified.",
+        "The wording 'preparations for ransomware' suggests defenders may have caught it before encryption. What engineers will want to know is the scope of stolen data and any supply-chain effect, and nothing in the source says products were tampered with."
+      ],
+      "category": "Cyber",
+      "tags": [
+        "phoenix-contact",
+        "ransomware",
+        "industrial",
+        "ot-security",
+        "manufacturing",
+        "data-theft",
+        "cyberattack"
+      ],
+      "date": "2026-12-28",
+      "unease": 2,
+      "sources": [
+        {
+          "name": "Security Boulevard",
+          "url": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-29-2026/"
+        }
+      ]
+    }
+  ]
+}
